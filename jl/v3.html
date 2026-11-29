@@ -971,7 +971,7 @@ profile(id,tab='Photos'){const u=people[id],own=id==='me';const links=own?S.even
  else if(tab==='Links')body=links.map(row).join('')||'<div class="empty">No Links yet.</div>';else body=ps.map(post).join('')||'<div class="empty">No posts yet.</div>';
  return top+`<div style="display:flex;align-items:center;gap:18px;padding:10px 20px 0"><div class="ring"><img src="${u.img}" alt=""></div><div class="col" style="gap:4px"><span style="font-size:20px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(u.name)}${vTick(id,17)}${badgePill(id)}</span>${u.vibe?`<span style="font-size:14px;color:#2A7A4B;font-weight:500">${esc(u.vibe)}</span>`:''}</div></div>
  <div style="padding:12px 20px 0;display:flex;flex-direction:column;gap:4px">${u.bio?`<div style="font-size:14px;line-height:1.45">${esc(u.bio)}</div>`:''}<div style="font-size:14px;font-weight:600;color:#A5391C">IG @${esc(u.ig||u.h)}</div></div>
- <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 20px 0">${acts}</div>
+ ${['lyssa','simi'].includes(id)&&!S.friends[id]&&!(S.declined||{})[id]?`<div style="margin:14px 20px 0;padding:12px 14px;border-radius:16px;background:#FDF0E8;display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:14px"><b>${esc(u.name.split(' ')[0])}</b> sent you a friend request</span><button class="btn sm" data-act="accept2" data-id="${id}">Accept</button><button class="btn sm grey" data-act="decline2" data-id="${id}">Decline</button></div>`:''} <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 20px 0">${acts}</div>
  ${affil(id)}
  <div class="ptabs">${['Photos','Links','Posts'].map(t=>`<button class="${t===tab?'on':''}" data-go="${own?'me':'profile'}" data-id="${id}" data-tab="${t}" data-replace>${t}</button>`).join('')}</div>${body}`;},
 settings(){const li=(k,t,act,go,extra='')=>`<button class="li" ${go?`data-go="${go}"`:`data-act="${act}"`}>${ic(k,22)}<span style="flex:1">${t}</span>${extra}${ic('chev',18,'#B8B8BE',2.2)}</button>`;
@@ -1352,6 +1352,7 @@ screenEl.addEventListener('click',e=>{
   looktog(){saveForm();S.lookOpen=!S.lookOpen;keepScroll();},
   npillgo(){S.pillSeen=1;S.chats.forEach(c=>c.u=false);S.unreadNotif=false;S.notifs=S.notifs||[];S.allRead=1;go('inbox');},
   openprof(){closeSheet();go('profile',id);},
+  accept2(){S.friends[id]=true;keepScroll();say('You and '+people[id].name+' are friends');},decline2(){S.declined=S.declined||{};S.declined[id]=1;keepScroll();},
   manual(){try{saveForm();}catch(e){}S.draft.manual=true;keepScroll();},
   afterrsvp(){try{saveForm();}catch(e){}S.draft.afterRsvp=!S.draft.afterRsvp;keepScroll();},
   ltype(){try{saveForm();}catch(e){}S.draft.ltype=v==='keep'?'kept':v;if(v==='meet')S.draft.manual=true;else if(v==='mine'&&!S.draft.imported)S.draft.manual=false;keepScroll();},
