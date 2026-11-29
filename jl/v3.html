@@ -255,6 +255,31 @@ input,textarea,select{font:inherit;color:inherit}
 @media (max-width:780px){.side{width:100%;max-width:414px}}
 @media (max-width:520px){body{background:#F0ECE9}.side{display:none}.wrap{padding:0;display:block}.phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none;transform:none!important;margin:0!important}.screen{width:100vw;height:100vh;height:100dvh;border-radius:0}}
 @keyframes npdrop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
+
+/* polish pass Nov 28 */
+:root:not([data-theme="dark"]) .view{background:radial-gradient(120% 38% at 50% 0%,#FBE3D6 0%,rgba(251,227,214,0) 70%),linear-gradient(#F6F1ED,#EFE9E4 60%)!important;background-attachment:local}
+:root:not([data-theme="dark"]) .bar,:root:not([data-theme="dark"]) .hdr{background:rgba(250,238,231,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.list{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px rgba(80,40,20,.06);border:1px solid rgba(165,57,28,.06)}
+.li{border-bottom-color:#F3EEEA}
+.li>svg:first-child{flex:0 0 36px;width:36px;height:36px;padding:7px;border-radius:12px;background:#FBEDE5;box-sizing:border-box}
+.post{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 8px 24px rgba(80,40,20,.07);border:1px solid rgba(165,57,28,.05)}
+.fld{box-shadow:0 2px 8px rgba(80,40,20,.04)}
+.btn{box-shadow:0 6px 16px rgba(165,57,28,.18)}
+.btn.grey,.btn.soft{box-shadow:none}
+.flab,.sec{letter-spacing:1.3px}
+[data-theme="dark"] .li>svg:first-child{background:#2A1C15}
+
+[data-theme="dark"] .view{background:radial-gradient(120% 38% at 50% 0%,rgba(165,57,28,.28) 0%,rgba(20,17,16,0) 70%),#141110!important}
+[data-theme="dark"] .bar,[data-theme="dark"] .hdr{background:rgba(24,18,16,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="dark"] .list,[data-theme="dark"] .post{border-color:rgba(255,255,255,.05);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.evbg{position:absolute;left:-40px;right:-40px;top:-40px;height:900px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.8);opacity:.42;pointer-events:none;z-index:0}
+.sheetbody.ev .list{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)}
+[data-theme="dark"] .sheetbody.ev .list{background:rgba(30,24,22,.55);border-color:rgba(255,255,255,.08)}
+.list .li{background:transparent}
+.btn{transition:transform .15s cubic-bezier(.3,1.4,.6,1)}.btn:active,.li:active,.post:active{transform:scale(.97)}
+.sheetbody.ev{background:transparent!important;position:relative}
+.sheetbody.ev>*:not(.evbg){position:relative;z-index:1}
+:root:not([data-theme="dark"]) .list,:root:not([data-theme="dark"]) .post{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
 </style>
 
 <div class="wrap">
@@ -918,7 +943,7 @@ search(q=''){return bar('Search')+`<div class="search"><span>${ic('search',20,'#
  <button class="row" data-act="askai" style="width:calc(100% - 32px);margin-top:12px"><span style="width:44px;height:44px;border-radius:14px;background:#F6DED3;display:flex;align-items:center;justify-content:center;flex:0 0 44px">${ic('spark',22,'#A5391C',2)}</span><div class="col"><span class="t15">Ask JoinLinks AI</span><span class="s13" id="aihint">Tell it what you are in the mood for</span></div>${ic('chev',18,'#B8B8BE',2.2)}</button>
  <div id="res"></div>`;},
 event(id){const e=ev(id);if(!e)return V.home();const on=S.going[e.id],c=e.comm&&cm(e.comm);
- return `<div class="hero" style="height:auto"><img src="${e.img}" alt="" style="height:auto;max-height:560px;aspect-ratio:auto;object-fit:cover"><div style="position:absolute;left:0;right:0;bottom:0;padding:70px 20px 34px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff"><div style="font-family:${FONTS[e.font||'Classic']||'inherit'};font-size:${e.font==='Script'?36:34}px;font-weight:800;line-height:1.05;letter-spacing:${e.font==='Bold'?'.5px':'-.3px'};text-wrap:balance">${esc(e.t)}</div>${e.song?`<div style="display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:13px;font-weight:600"><span style="color:#1ED760">●</span>♫ ${esc(e.song)}</div>`:''}</div><div class="tb"><button class="ib gl glass" data-back aria-label="Back">${ic('back',24,'#111',2.2)}</button><div style="display:flex;gap:8px"><button class="ib gl glass" data-act="share" aria-label="Share">${ic('share',22,'#111',2)}</button><button class="ib gl glass" data-act="save" data-id="${e.id}" aria-label="Save">${ic('save',22,'#111',2,S.saved[e.id]?'#111':'none')}</button>${e.hostedByMe||e.host==='me'?`<button class="ib gl glass" data-act="evmenu" data-id="${e.id}" aria-label="More">${ic('dots',22,'#111',2)}</button>`:''}</div></div></div><div class="sheetbody" style="--acc:${e.accent||'#A5391C'}">
+ return `<div class="hero" style="height:auto"><img src="${e.img}" alt="" style="height:auto;max-height:560px;aspect-ratio:auto;object-fit:cover"><div style="position:absolute;left:0;right:0;bottom:0;padding:70px 20px 34px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff"><div style="font-family:${FONTS[e.font||'Classic']||'inherit'};font-size:${e.font==='Script'?36:34}px;font-weight:800;line-height:1.05;letter-spacing:${e.font==='Bold'?'.5px':'-.3px'};text-wrap:balance">${esc(e.t)}</div>${e.song?`<div style="display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:13px;font-weight:600"><span style="color:#1ED760">●</span>♫ ${esc(e.song)}</div>`:''}</div><div class="tb"><button class="ib gl glass" data-back aria-label="Back">${ic('back',24,'#111',2.2)}</button><div style="display:flex;gap:8px"><button class="ib gl glass" data-act="share" aria-label="Share">${ic('share',22,'#111',2)}</button><button class="ib gl glass" data-act="save" data-id="${e.id}" aria-label="Save">${ic('save',22,'#111',2,S.saved[e.id]?'#111':'none')}</button>${e.hostedByMe||e.host==='me'?`<button class="ib gl glass" data-act="evmenu" data-id="${e.id}" aria-label="More">${ic('dots',22,'#111',2)}</button>`:''}</div></div></div><div class="sheetbody ev" style="--acc:${e.accent||'#A5391C'};background:var(--bg)!important;overflow:hidden"><div class="evbg" style="background-image:url(${e.img})"></div>
  <div class="fact">${ic('cal',22,'#A5391C')}<span>${e.tbd?'Date TBD':esc(e.date)}${e.tent?` <span style="font-size:10.5px;font-weight:800;letter-spacing:.4px;color:#B0761F;background:#FBF0DC;padding:2px 7px;border-radius:7px;vertical-align:2px">TENTATIVE</span>`:''}<small>${e.tbd?'The host has not picked a date yet. Follow it and we tell you first.':e.tent?'The host may still move this. RSVP and we tell you if it changes.':(e.repeat||'Add to calendar')}</small></span></div>${e.tent&&e.hostedByMe?`<button class="btn soft full" data-act="lockin" data-id="${e.id}">${ic('check',18,'#A5391C',2.6)}Lock in this time</button>`:''}
  <div class="fact">${ic('pin',22,'#A5391C')}<span>${esc(e.where)}<small>${on?'Address: shared in the Link chat':'Exact address shared after you RSVP'}</small></span></div>
  <button class="fact" ${e.host?`data-go="profile" data-id="${e.host}"`:''}>${e.host?av(e.host,40):`<div class="ini" style="width:40px;height:40px;background:#8a6a55;font-size:16px">${esc(e.hostName[0])}</div>`}<span style="font-weight:600">${esc(e.hostName)}<small>Host${c?' · '+esc(c.n):''}</small></span></button>
