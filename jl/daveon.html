@@ -1,5 +1,6 @@
 <!doctype html>
 
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F0ECE9">
@@ -293,6 +294,15 @@ input,textarea,select{font:inherit;color:inherit}
 [data-theme="dark"] .pick button.on,.pick button.on{background:#A5391C!important;color:#fff!important}
 [data-theme="dark"] #st-ig{background:#2A1D45!important;color:#D9C6FF!important}
 .hdr,.bar{position:relative!important}
+
+@media (max-width:640px){
+ html,body{height:100%;overflow:hidden}
+ .side{display:none!important}
+ .wrap{padding:0!important;gap:0!important;display:block!important}
+ .phone{width:100vw!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:transparent!important;transform:none!important}
+ .screen{width:100vw!important;height:100dvh!important;border-radius:0!important}
+ .hdr{padding-top:max(14px,env(safe-area-inset-top))!important}
+}
 </style>
 
 <div class="wrap">
