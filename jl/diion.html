@@ -1078,7 +1078,7 @@ profile(id,tab='Photos'){const u=people[id],own=id==='me';const links=own?S.even
  <div style="padding:12px 20px 0;display:flex;flex-direction:column;gap:4px">${u.bio?`<div style="font-size:14px;line-height:1.45">${esc(u.bio)}</div>`:''}<div style="font-size:14px;font-weight:600;color:#A5391C">IG @${esc(u.ig||u.h)}</div></div>
  ${['lyssa','simi'].includes(id)&&!S.friends[id]&&!(S.declined||{})[id]?`<div style="margin:14px 20px 0;padding:12px 14px;border-radius:16px;background:#FDF0E8;display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:14px"><b>${esc(u.name.split(' ')[0])}</b> sent you a friend request</span><button class="btn sm" data-act="accept2" data-id="${id}">Accept</button><button class="btn sm grey" data-act="decline2" data-id="${id}">Decline</button></div>`:''} <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px 20px 0">${acts}</div>
  ${affil(id)}
- <div class="ptabs">${['Photos','Links','Posts'].map(t=>`<button class="${t===tab?'on':''}" data-go="${own?'me':'profile'}" data-id="${id}" data-tab="${t}" data-replace>${t}</button>`).join('')}</div>${body}`;},
+ <div class="ptabs">${['Photos','Links','Posts'].map(t=>`<button class="${t===tab?'on':''}" data-go="profile" data-id="${id}" data-tab="${t}" data-replace>${t}</button>`).join('')}</div>${body}`;},
 settings(){const li=(k,t,act,go,extra='')=>`<button class="li" ${go?`data-go="${go}"`:`data-act="${act}"`}>${ic(k,22)}<span style="flex:1">${t}</span>${extra}${ic('chev',18,'#B8B8BE',2.2)}</button>`;
  return bar('Settings')+`<div style="height:10px"></div><div class="list">
  ${li('save','Saved and liked',null,'saved')}
