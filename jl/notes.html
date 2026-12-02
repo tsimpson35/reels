@@ -71,13 +71,19 @@ const P={
   eriniis:{file:'eriniis.html',name:'Eriniis',img:'img/eriniis.jpg',sub:'You are signed in as Eriniis'},
   ruth:{file:'ruth.html',name:'Ruth',img:'img/ruth.jpg',sub:'You are signed in as Ruth'},
   monica:{file:'monica.html',name:'Monica',img:'img/monica.jpg',sub:'You are signed in as Monica'},
-  brance:{file:'brance.html',name:'Brance',img:'img/brance.jpg',sub:'You are signed in as Brance'}
+  brance:{file:'brance.html',name:'Brance',img:'img/brance.jpg',sub:'You are signed in as Brance'},
+  jamiquela:{file:'jamiquela.html',name:'Jamiquela',img:'img/jamiquela.jpg',sub:'You are signed in as Jamiquela'},
+  terey:{file:'terey.html',name:'Terey',img:'img/terey.jpg',sub:'You are signed in as Terey'},
+  dee:{file:'dee.html',name:'Dee',img:'img/dee.jpg',sub:'You are signed in as Dee'},
+  christian:{file:'christian.html',name:'Christian',img:'img/christian.jpg',sub:'You are signed in as Christian'},
+  pyureti:{file:'pyureti.html',name:'Pyureti',img:'img/pyureti.jpg',sub:'You are signed in as Pyureti'},
+  emma:{file:'emma.html',name:'Emma',img:'img/emma.jpg',sub:'You are signed in as Emma'}
 };
 const as=(new URLSearchParams(location.search).get('as')||'v3').toLowerCase();
 const me=P[as]||P.v3;
 const link=(S,stack)=>me.file+'#'+encodeURIComponent(JSON.stringify({S:Object.assign({pillSeen:1},S),stack}));
 document.getElementById('who').innerHTML=`<img src="${me.img}" alt=""><div><b>${me.name==='Terence'?'JoinLinks 3.0 test notes':'Testing as '+me.name}</b><span>${me.sub?me.sub+". ":""}<a href="${link({},[['home']])}" style="color:#A5391C;font-weight:600">Open the full prototype</a></span></div>`;
-const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal',jelani:'ie',bri:'sisterbooks'}[as]||'ybo';
+const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal',jelani:'ie',bri:'sisterbooks',terey:'mgla',dee:'ybo',christian:'ybo',pyureti:'wlk',emma:'collective'}[as]||'ybo';
 const F=[
  {k:'link',t:'Create a Link',steps:['Tap the orange + at the bottom and pick Link','Add a name, a time and a place','Post it, then open it and share it'],go:link({},[['home'],['create','Link']])},
  {k:'commpost',t:'Post to your community',steps:['Tap your photo (bottom right), then your communities, and open one you lead','Write a post or share a photo with the group','Check it shows up in the community feed'],go:link({},[['home'],['community',CM]])},

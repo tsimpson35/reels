@@ -1268,7 +1268,7 @@ function sw(on){return `<div class="sw glass">${['Link','Community','Marketplace
 /* ---------- render / router ---------- */
 const TABS={explore:'explore',map:'home',home:'home',feed:'feed',comms:'comms',me:'me'};
 let dir='in';
-let __povDone=0;function __pov(){if(__povDone||!S.comms)return;__povDone=1;const L=null;if(L&&!S.comms.find(x=>x.id===L.id))S.comms.unshift(Object.assign(L,{joined:true,mine:true}));S.comms.forEach(c=>{if(L&&c.id===L.id)return;c.mine=false;c.joined=["ybo", "bls", "hike", "caff"].includes(c.id);});}
+let __povDone=0;function __pov(){if(__povDone||!S.comms)return;__povDone=1;const L=null;const A=null;if(A&&!S.comms.find(x=>x.id===A.id))S.comms.unshift(Object.assign(A,{joined:true,mine:false}));if(L){const e=S.comms.find(x=>x.id===L.id);if(e){Object.assign(e,{joined:true,mine:true});S.comms.splice(S.comms.indexOf(e),1);S.comms.unshift(e);}else S.comms.unshift(Object.assign(L,{joined:true,mine:true}));}S.comms.forEach(c=>{if(L&&c.id===L.id)return;c.mine=false;c.joined=["ybo", "bls", "hike", "caff"].includes(c.id);});}
 function render(){__pov();const [name,a,b]=stack[stack.length-1];const html=V[name](a,b);const tab=TABS[name]||(['event','search','community','notifs','inbox'].includes(name)?null:null);
  const showNav=(['home','feed','comms','explore','me','community','profile','notifs','event','venues','explore','links','map'].includes(name)&&name!=='event')&&!(name==='venues'&&stack.length>1);
  const composerOn=name==='thread'&&!((S.frozen||{})[a]);
