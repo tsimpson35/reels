@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JL 3.0 Tester Responses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, utilitarian, like Google Forms' Responses tab
+   IDEA the Forms responses screen: Summary / Question / Individual
+   PICTURE a pie per flow (Easy / Okay / Confusing) with the notes listed under it
+   COLOUR JoinLinks orange header band on a warm pale ground, white cards
+   TYPE Google Sans titles, Roboto body; LAYOUT one 760px column of cards */
+:root{color-scheme:light dark;--bg:light-dark(#f6efe9,#16120f);--card:light-dark(#fff,#221c18);--ink:light-dark(#202124,#ece6e1);--mute:light-dark(#5f6368,#a89f98);--line:light-dark(#e3dbd4,#3a312b);--acc:#E2552D;--row:light-dark(#f6f3f0,#2b2420);--easy:#2FB45A;--okay:#F5C542;--conf:#E5383B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-top:12px}
+.head{border-top:10px solid var(--acc)}
+h1{font:500 30px/1.15 'Google Sans',Roboto,sans-serif;margin:0 0 4px;text-wrap:balance}
+h2{font:500 17px/1.3 'Google Sans',Roboto,sans-serif;margin:0}
+.sub{color:var(--mute);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.count{font:400 28px/1 'Google Sans',Roboto,sans-serif}
+.tabs{display:flex;margin:18px -24px -22px;border-top:1px solid var(--line)}
+.tabs button{flex:1;background:none;border:0;padding:14px 4px 12px;font:500 14px 'Google Sans',Roboto;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pie{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:14px 0 6px}
+.pie svg{width:132px;height:132px;flex:none}
+.leg{display:grid;gap:8px;font-size:14px}.leg span{display:inline-block;width:11px;height:11px;border-radius:6px;margin-right:8px;vertical-align:-1px}
+.leg b{font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums}
+.notes{display:grid;gap:6px;margin-top:12px}
+.note{background:var(--row);border-radius:6px;padding:9px 12px;font-size:14px}
+.note i{font-style:normal;color:var(--mute);font-size:12px;display:block}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:10px;color:#fff;margin-left:8px;vertical-align:2px}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select{font:16px Roboto;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;max-width:100%}
+.nav{background:none;border:1px solid var(--line);border-radius:22px;width:44px;height:44px;font-size:18px;color:var(--ink);cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.status{font-size:12px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.card{padding:18px 16px}.tabs{margin:16px -16px -18px}h1{font-size:24px}}
+</style></head><body>
+<div class="wrap">
+  <div class="card head">
+    <h1>JoinLinks 3.0 Tester Notes</h1>
+    <div class="sub">Responses from the prototype notes sheet. Internal: Terence, Jelani, Matt.</div>
+  </div>
+  <div class="card">
+    <div class="top"><div class="count" id="count">Loading…</div><div class="sub" id="fresh"></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-summary" aria-selected="true" data-v="summary">Summary</button>
+      <button role="tab" id="t-question" aria-selected="false" data-v="question">Question</button>
+      <button role="tab" id="t-individual" aria-selected="false" data-v="individual">Individual</button>
+    </div>
+  </div>
+  <div id="view"></div>
+</div>
+<script>
+{
+const FLOWS=['Create a Link','Post to your community','Post a story','Find something to do this weekend','Find a new community to join','Make a new friend','Find a venue to book','Log out and sign back in'];
+const OV='Notes? What do you like, what do you hate, what is potentially confusing?';
+const COL={Easy:'var(--easy)',Okay:'var(--okay)',Confusing:'var(--conf)'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],view='summary',q=0,ix=0;
+const $=id=>document.getElementById(id);
+function pie(counts){const tot=Object.values(counts).reduce((a,b)=>a+b,0);if(!tot)return '<div class="sub">No ratings yet</div>';let a=-Math.PI/2,p='';const keys=['Easy','Okay','Confusing'];
+ for(const k of keys){const v=counts[k];if(!v)continue;const f=v/tot;if(f===1){p+=`<circle cx="66" cy="66" r="62" fill="${COL[k]}"/>`;break}const a2=a+f*2*Math.PI,x1=66+62*Math.cos(a),y1=66+62*Math.sin(a),x2=66+62*Math.cos(a2),y2=66+62*Math.sin(a2);p+=`<path d="M66 66L${x1.toFixed(2)} ${y1.toFixed(2)}A62 62 0 ${f>.5?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${COL[k]}"/>`;a=a2}
+ return `<div class="pie"><svg viewBox="0 0 132 132" role="img" aria-label="Ratings">${p}</svg><div class="leg">${keys.map(k=>`<div><span style="background:${COL[k]}"></span>${k}<b>${counts[k]} (${Math.round(counts[k]/tot*100)}%)</b></div>`).join('')}</div></div>`}
+function flowCard(f,showRaters){const c={Easy:0,Okay:0,Confusing:0};rows.forEach(r=>{if(c[r[f]]!==undefined)c[r[f]]++});const ns=rows.filter(r=>r[f+' notes']);
+ return `<div class="card"><h2>${esc(f)}</h2><div class="sub">${rows.filter(r=>r[f]).length} ratings · ${ns.length} notes</div>${pie(c)}<div class="notes">${ns.map(r=>`<div class="note"><i>${esc(r.Name)}${r[f]?' · '+esc(r[f]):''}</i>${esc(r[f+' notes'])}</div>`).join('')}</div></div>`}
+function overallCard(){const ns=rows.filter(r=>r[OV]);return `<div class="card"><h2>Notes?</h2><div class="sub">What do you like, what do you hate, what is potentially confusing? · ${ns.length} responses</div><div class="notes">${ns.map(r=>`<div class="note"><i>${esc(r.Name)}</i>${esc(r[OV])}</div>`).join('')}</div></div>`}
+function render(){
+ $('count').textContent=rows.length+(rows.length===1?' response':' responses');
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view));
+ const v=$('view');
+ if(!rows.length){v.innerHTML='<div class="card empty">No responses yet.</div>';return}
+ if(view==='summary'){v.innerHTML=`<div class="card"><h2>Who responded</h2><div class="notes">${rows.map(r=>`<div class="note"><i>${esc(r.Timestamp)}</i>${esc(r.Name)}</div>`).join('')}</div></div>`+FLOWS.map(f=>flowCard(f)).join('')+overallCard();return}
+ if(view==='question'){const opts=[...FLOWS,'Notes?'];v.innerHTML=`<div class="card ctl"><button class="nav" id="qp" aria-label="Previous question">‹</button><select id="qs" aria-label="Question">${opts.map((o,i)=>`<option value="${i}"${i===q?' selected':''}>${esc(o)}</option>`).join('')}</select><button class="nav" id="qn" aria-label="Next question">›</button></div>`+(q<FLOWS.length?flowCard(FLOWS[q]):overallCard());
+  $('qs').onchange=e=>{q=+e.target.value;render()};$('qp').disabled=q===0;$('qn').disabled=q===opts.length-1;$('qp').onclick=()=>{q--;render()};$('qn').onclick=()=>{q++;render()};return}
+ ix=Math.min(ix,rows.length-1);const r=rows[ix];
+ v.innerHTML=`<div class="card ctl"><button class="nav" id="ip" aria-label="Previous response">‹</button><select id="is" aria-label="Tester">${rows.map((x,i)=>`<option value="${i}"${i===ix?' selected':''}>${esc(x.Name)}</option>`).join('')}</select><span class="sub">${ix+1} of ${rows.length}</span><button class="nav" id="in" aria-label="Next response">›</button></div>
+ <div class="card"><h2>${esc(r.Name)}</h2><div class="sub">Submitted ${esc(r.Timestamp)}</div></div>`+FLOWS.map(f=>`<div class="card"><h2>${esc(f)}${r[f]?`<span class="pill" style="background:${COL[r[f]]||'#888'}">${esc(r[f])}</span>`:''}</h2><div class="notes"><div class="note">${r[f+' notes']?esc(r[f+' notes']):'<span class="sub">No notes</span>'}</div></div></div>`).join('')+`<div class="card"><h2>Notes?</h2><div class="notes"><div class="note">${r[OV]?esc(r[OV]):'<span class="sub">No notes</span>'}</div></div></div>`;
+ $('is').onchange=e=>{ix=+e.target.value;render()};$('ip').disabled=ix===0;$('in').disabled=ix===rows.length-1;$('ip').onclick=()=>{ix--;render()};$('in').onclick=()=>{ix++;render()};
+}
+function go(v){view=v;try{history.replaceState(null,'','#'+v)}catch(e){}render()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+const h=location.hash.slice(1);if(['summary','question','individual'].includes(h))view=h;
+render();
+const timer=setTimeout(()=>{if(!rows.length)$('count').textContent='Could not load responses'},10000);
+(async()=>{const db=await claude.use('db');if(!db){clearTimeout(timer);$('count').textContent='Sign in to see responses';return}
+ db.collection('responses').onSnapshot(s=>{clearTimeout(timer);const list=(s.docs||s).map(d=>typeof d.data==='function'?d.data():d.data||d);rows=list.filter(Boolean).sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));$('fresh').textContent='Live';render()},e=>{clearTimeout(timer);$('count').textContent='Could not load responses'})})();
+}
+</script>
+</body></html>

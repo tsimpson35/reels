@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0;background:#EFEAE6;font-family:Poppins,system-ui,sans-serif;color:#1B1716}
+.b{width:1500px;height:1000px;box-sizing:border-box;padding:44px 48px;display:grid;grid-template-columns:minmax(0,1fr) 330px 330px;gap:36px}
+.sec{font-size:15px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#8A7F78}
+h1{font-size:40px;line-height:1.12;margin:14px 0 0;letter-spacing:-.6px}
+.pill{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:6px 13px;border-radius:11px;margin-top:22px}
+.fix{background:#FBE5E3;color:#B3261E}.simp{background:#FBF0DC;color:#8A5F1B}.new{background:#EEE9FB;color:#5B3FB8}.keep{background:#E3F4EA;color:#1B7F4B}
+.box{border-radius:22px;padding:20px 24px;font-size:20px;line-height:1.5;margin-top:22px;background:#fff}
+.box small{display:block;font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8A7F78;margin-bottom:6px}
+.want{background:#F6DED3}.want small{color:#A5391C}
+figure{margin:0;display:flex;flex-direction:column;gap:12px;align-items:center}
+figure img,.no{width:330px;height:714px;object-fit:cover;object-position:top;border-radius:30px;border:2px solid #D9D0C9;background:#fff;box-sizing:border-box}
+.no{display:flex;align-items:center;justify-content:center;border-style:dashed;color:#8A7F78;font-size:18px}
+figcaption{font-size:15px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#8A7F78}
+.nw figcaption{color:#A5391C}
+.num{position:absolute;right:48px;bottom:30px;font-size:14px;color:#8A7F78}
+</style><div class="b" id="b"></div><script>
+fetch('boards.json').then(r=>r.json()).then(G=>{const flat=[];G.forEach(g=>g[1].forEach(r=>flat.push([g[0]].concat(r))));
+const i=+location.hash.slice(1)||0;const [sec,k,f,h,a,b,n]=flat[i];const L={fix:'Fix',simp:'Simplify','new':'New',keep:'Keep'};
+const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('b').innerHTML=`<div><div class="sec">${e(sec)}</div><h1>${e(h)}</h1><span class="pill ${k}">${L[k]}</span>
+<div class="box"><small>Old · Matt's build</small>${e(a)}</div><div class="box want"><small>New · what we want</small>${e(b)}</div></div>
+<figure>${f?`<img src="matt/m_${f}.jpg">`:`<div class="no">Not in his build</div>`}<figcaption>Old mockup</figcaption></figure>
+<figure class="nw"><img src="new/n_${n}.jpg"><figcaption>New mockup</figcaption></figure><div class="num">${i+1} of ${flat.length}</div>`;});
+</script>

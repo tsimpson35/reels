@@ -1,0 +1,763 @@
+<title>JoinLinks Web</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+ --o:#D95A1E;--ol:#FBE3D4;--oink:#9C3E10;
+ --ink:#171310;--sub:#6E645C;--faint:#9C918A;
+ --bg:#F4F1EE;--card:#FFFFFF;--line:#E7E0D9;--chip:#ECE7E2;
+ --good:#1B7F4B;--goodl:#E3F4EA;--warn:#B0761F;--warnl:#FBF1DC;--bad:#C0392B;
+ --ins:#7A3FD1;--insl:#F1E9FC;
+ --shadow:0 2px 14px rgba(0,0,0,.06);--shadow2:0 10px 30px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --o:#F0803F;--ol:#3A2115;--oink:#F0A878;
+ --ink:#F3EEE9;--sub:#A79C94;--faint:#7E736B;
+ --bg:#131110;--card:#1D1917;--line:#2E2825;--chip:#272220;
+ --good:#5CBE88;--goodl:#16291F;--warn:#E0AB58;--warnl:#2C2314;--bad:#E8756A;
+ --ins:#B994F0;--insl:#241A33;
+ --shadow:0 2px 14px rgba(0,0,0,.4);--shadow2:0 12px 34px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+ --o:#F0803F;--ol:#3A2115;--oink:#F0A878;
+ --ink:#F3EEE9;--sub:#A79C94;--faint:#7E736B;
+ --bg:#131110;--card:#1D1917;--line:#2E2825;--chip:#272220;
+ --good:#5CBE88;--goodl:#16291F;--warn:#E0AB58;--warnl:#2C2314;--bad:#E8756A;
+ --ins:#B994F0;--insl:#241A33;
+ --shadow:0 2px 14px rgba(0,0,0,.4);--shadow2:0 12px 34px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,"Trebuchet MS",system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+img{display:block;max-width:100%}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+@media(max-width:1000px){.app{grid-template-columns:72px minmax(0,1fr)}}
+/* rail */
+.rail{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--card);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+.brand img{width:30px;height:30px}
+.brand b{font-size:18px;letter-spacing:-.4px}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;font-size:15px;font-weight:500;color:var(--sub);position:relative}
+.nv:hover{background:var(--chip)}
+.nv.on{background:var(--ol);color:var(--o);font-weight:700}
+.nv .dot{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:var(--o);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.railbtn{margin:14px 4px 6px;height:46px;border-radius:23px;background:var(--o);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px rgba(217,90,30,.3)}
+.railfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.me{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px}
+.me:hover{background:var(--chip)}
+.me img{width:34px;height:34px;border-radius:17px;object-fit:cover}
+.me .n{font-size:14px;font-weight:600;line-height:1.15}
+.me .h{font-size:12px;color:var(--sub)}
+@media(max-width:1000px){.rail{padding:16px 10px}.brand b,.nv span.lbl,.me .n,.me .h,.railbtn span{display:none}.nv{justify-content:center;padding:11px}.railbtn{margin:14px 0 6px}}
+/* main */
+.main{min-width:0;padding:0 34px 70px;max-width:1320px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);padding:18px 0 10px;display:flex;align-items:center;gap:14px}
+.search{flex:1;max-width:520px;height:46px;border-radius:23px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 18px;color:var(--sub);font-size:15px}
+.iconbtn{width:46px;height:46px;border-radius:23px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 46px}
+.tabs3{display:flex;gap:20px;padding:6px 2px 2px}
+.tabs3 button{font-size:13.5px;font-weight:500;color:var(--faint)}
+.tabs3 button.on{font-weight:700;color:var(--ink)}
+.h1{font-size:30px;font-weight:700;letter-spacing:-.7px;margin:14px 0 0;line-height:1.1}
+.sub{color:var(--sub);font-size:15px;margin-top:4px}
+.rule{height:1px;margin:30px 0 0;background:linear-gradient(90deg,transparent,var(--line) 8%,var(--line) 92%,transparent)}
+.eyebrow{display:flex;align-items:center;gap:8px;padding:20px 0 0;font-size:10.5px;font-weight:800;letter-spacing:1.3px;color:var(--oink);text-transform:uppercase}
+.eyebrow i{display:block;width:18px;height:2px;border-radius:1px;background:var(--o)}
+.sech{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 0}
+.sech h2{font-size:21px;font-weight:700;letter-spacing:-.4px;margin:0}
+.seeall{display:flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--o);background:color-mix(in srgb,var(--o) 10%,transparent);padding:7px 12px;border-radius:16px}
+.grid{display:grid;gap:16px;margin-top:16px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+/* event card */
+.ec{cursor:pointer}
+.ec .ph{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow2);aspect-ratio:3/4;background:var(--chip)}
+.ec .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ec:hover .ph img{transform:scale(1.04)}
+.bdg{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:10px;font-size:10px;font-weight:800;letter-spacing:.4px;background:rgba(18,18,20,.5);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.sv{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:16px;background:rgba(18,18,20,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.ec .t{font-size:15px;font-weight:700;line-height:1.25;margin-top:10px}
+.ec .m{font-size:13px;color:var(--sub)}
+.ec .p{font-size:13px;color:var(--faint)}
+/* generic cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.pad{padding:16px 18px}
+.vc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.cc .cv{width:100%;aspect-ratio:2/1;object-fit:cover}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chiprow span{font-size:11.5px;font-weight:600;color:var(--sub);background:var(--chip);border-radius:9px;padding:4px 9px}
+.blurb{font-size:13.5px;line-height:1.5;color:var(--sub);margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btn{height:42px;padding:0 20px;border-radius:21px;background:var(--o);color:#fff;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.soft{background:var(--ol);color:var(--o)}
+.btn.grey{background:var(--chip);color:var(--ink)}
+.btn.sm{height:34px;padding:0 14px;font-size:13px;border-radius:17px}
+.btn.full{width:100%}
+.btn.yes{background:var(--good)}
+.badge{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:.4px;padding:3px 7px;border-radius:8px}
+.b-Insider{background:var(--insl);color:var(--ins)}
+.b-Plug{background:var(--warnl);color:var(--warn)}
+.b-Regular{background:var(--goodl);color:var(--good)}
+.b-Floater{background:var(--chip);color:var(--sub)}
+/* two col */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media(max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}.aside{display:none}}
+.aside{position:sticky;top:86px;display:flex;flex-direction:column;gap:16px}
+.asec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.asec h3{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+.arow{display:flex;align-items:center;gap:11px;padding:8px 0;cursor:pointer}
+.arow img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:0 0 42px}
+.arow .t{display:block;font-size:14px;font-weight:600;line-height:1.2}
+.arow .s{display:block;font-size:12.5px;color:var(--sub)}
+.me .n,.me .h{display:block}
+.ec .ph img{width:100%;height:100%}
+/* post */
+.post{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;box-shadow:var(--shadow)}
+.who{display:flex;align-items:center;gap:10px}
+.who img{width:42px;height:42px;border-radius:21px;object-fit:cover}
+.who .n{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+.who .tm{font-size:12.5px;color:var(--sub);margin-left:auto}
+.body{font-size:15.5px;line-height:1.55;margin-top:12px;white-space:pre-wrap}
+.media{width:100%;border-radius:16px;margin-top:12px;max-height:520px;object-fit:cover}
+.att{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:16px;background:var(--ol)}
+.att img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.acts{display:flex;align-items:center;gap:22px;margin-top:14px;font-size:14px;color:var(--sub)}
+.acts button{display:flex;align-items:center;gap:7px}
+.proof{display:flex;align-items:center;gap:7px;margin-right:auto;font-size:13.5px;color:var(--sub);cursor:pointer;min-width:0}
+.proof>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proof .f{display:flex}
+.proof .f img{width:22px;height:22px;border-radius:11px;object-fit:cover;border:2px solid var(--card)}
+.proof .f img+img{margin-left:-9px}
+.proof b{color:var(--ink);font-weight:600}
+/* stories */
+.stories{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.sb{flex:0 0 72px;text-align:center;cursor:pointer}
+.sb .r{width:66px;height:66px;border-radius:33px;padding:2.5px;background:linear-gradient(135deg,var(--o),#F2A65A);margin:0 auto}
+.sb .r.seen{background:var(--line)}
+.sb .r img{width:100%;height:100%;border-radius:31px;object-fit:cover;border:2.5px solid var(--card)}
+.sb .lb{font-size:11.5px;color:var(--sub);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* detail */
+.hero{position:relative;border-radius:26px;overflow:hidden;max-height:460px;background:var(--chip)}
+.hero img{width:100%;max-height:460px;object-fit:cover}
+.fact{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fact .t{display:block;font-size:15px;font-weight:600}
+.fact .s{display:block;font-size:13px;color:var(--sub)}
+.buybar{position:sticky;bottom:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow2);margin-top:22px}
+/* forms */
+.fld{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px;height:54px;margin-top:10px}
+.fld input,.fld textarea{flex:1;border:0;outline:none;background:none;font-size:15px}
+.fld.ta{height:auto;align-items:flex-start;padding:14px 16px}
+.fld.ta textarea{resize:vertical;min-height:92px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--chip);border-radius:16px;margin-top:12px}
+.seg button{flex:1;height:40px;border-radius:13px;font-size:14px;font-weight:600;color:var(--sub)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.li{display:flex;align-items:center;gap:14px;padding:15px 18px;background:var(--card);border-bottom:1px solid var(--line);width:100%;font-size:15px}
+.li:last-child{border-bottom:0}
+.list{border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:12px}
+.flab{font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--faint);text-transform:uppercase;padding:20px 0 0}
+/* toast + modal */
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(14px);background:#1B1614;color:#F7F3F0;padding:13px 22px;border-radius:22px;font-size:14.5px;opacity:0;pointer-events:none;transition:.22s;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.scrim{position:fixed;inset:0;background:rgba(10,8,7,.5);backdrop-filter:blur(3px);z-index:100}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);max-height:86vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:26px;z-index:101;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 4px;font-size:20px;font-weight:700}
+.mhdr{display:none}
+.empty{text-align:center;color:var(--sub);padding:60px 20px;font-size:15px}
+.tabsbar{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:22px}
+.tabsbar button{padding:0 0 12px;font-size:15px;font-weight:500;color:var(--sub)}
+.tabsbar button.on{color:var(--o);font-weight:700;box-shadow:inset 0 -2.5px 0 var(--o)}
+.note{background:var(--ol);border-radius:18px;padding:14px 18px;font-size:14px;margin-top:16px}
+
+/* ================= phone: become the mobile app ================= */
+@media(max-width:760px){
+ body{font-size:15px}
+ .app{grid-template-columns:minmax(0,1fr)}
+ /* left rail becomes the bottom dock */
+ .rail{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;height:66px;width:auto;
+  flex-direction:row;align-items:center;justify-content:space-around;gap:0;padding:0 6px;
+  border:1px solid var(--line);border-radius:33px;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(0,0,0,.16);z-index:60}
+ .rail .brand,.rail .railfoot{display:none}
+ .nv{flex:1;flex-direction:column;gap:3px;padding:6px 0;border-radius:16px;background:none!important}
+ .nv span.lbl{display:block;font-size:10px;font-weight:600;line-height:1;white-space:nowrap}
+ .nv.on{background:none!important;color:var(--o)}
+ .nv .dot{position:absolute;top:2px;right:calc(50% - 20px);margin:0;min-width:17px;height:17px;border-radius:9px;font-size:10px}
+ .nv[data-go="home"]{order:1}.nv[data-go="feed"]{order:2}.railbtn{order:3}
+ .nv[data-go="comms"]{order:4}.nv[data-go="venues"]{order:5}.nv[data-go="inbox"]{display:none}
+ .railbtn{flex:0 0 54px;width:54px;height:54px;border-radius:27px;margin:0 2px}
+ .railbtn span{display:none}
+ /* main column */
+ .main{padding:0 16px 120px;max-width:none}
+ .top{padding:12px 0 6px;gap:9px}
+ .search{height:44px;font-size:14px;padding:0 14px;max-width:none;white-space:nowrap;overflow:hidden}
+ .search span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .search svg{flex:0 0 20px}
+ .iconbtn{width:44px;height:44px;flex:0 0 44px}
+ .iconbtn[data-act="theme"],.iconbtn[data-go="inbox"]{display:none}
+ .tabs3{justify-content:center;gap:18px;padding:4px 0 0}
+ .tabs3 button{font-size:12.5px}
+ .h1{font-size:24px;margin-top:12px}
+ .sub{font-size:14px}
+ .rule{margin-top:22px}
+ .eyebrow{padding-top:14px;font-size:10px}
+ .sech h2{font-size:18px}
+ .seeall{font-size:12px;padding:5px 9px}
+ .grid{gap:12px;margin-top:12px}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g3,.g2{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr);gap:0}
+ .aside{display:none}
+ .ec .t{font-size:14px}.ec .m,.ec .p{font-size:12.5px}
+ .card{border-radius:20px}
+ .post{padding:15px 16px;border-radius:20px}
+ .body{font-size:15px}
+ .media{max-height:420px}
+ .hero{border-radius:20px;max-height:340px}
+ .hero img{max-height:340px}
+ .stories{gap:11px;margin:0 -16px;padding:4px 16px 6px}
+ .sb{flex:0 0 64px}.sb .r{width:60px;height:60px;border-radius:30px}.sb .r img{border-radius:28px}
+ .sb .lb{font-size:11px}
+ .tabsbar{gap:0;margin-top:18px}
+ .tabsbar button{flex:1;text-align:center;font-size:14px}
+ .fld{height:50px}
+ .modal{width:100%;max-width:none;left:0;right:0;top:auto;bottom:0;transform:none;border-radius:26px 26px 0 0;max-height:88vh;padding:22px 18px calc(26px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(94px + env(safe-area-inset-bottom));font-size:14px;padding:11px 18px}
+ .buybar{bottom:calc(88px + env(safe-area-inset-bottom))}
+ /* sticky action bar on detail pages, like the app */
+ .chead{flex-direction:column;align-items:flex-start!important;gap:12px!important;margin-top:-32px!important;padding:0!important}
+ .chead>img{width:78px!important;height:78px!important;border-radius:39px!important;border-width:4px!important}
+ .chead>div{width:100%;padding-bottom:0!important}
+ .chead .cname{font-size:22px}
+ .chead>div:last-child{display:flex;gap:10px}
+ .chead>div:last-child .btn{flex:1}
+ .hrail{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:12px;margin:12px -16px 0;padding:0 16px 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .hrail::-webkit-scrollbar{display:none}
+ .hrail>*{flex:0 0 168px;scroll-snap-align:start}
+ .hrail>.post{flex:0 0 300px}
+ .hrail>.card{flex:0 0 256px}
+ .mhdr{display:flex;align-items:center;justify-content:space-between;padding:12px 0 2px}
+ .mhdr img{width:36px;height:36px;border-radius:18px;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--o)}
+ .mhdr .lg{width:30px;height:30px;border-radius:0;box-shadow:none}
+ .mhdr .ndot{position:absolute;top:-3px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--o);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+ .top{padding:8px 0 6px}
+ .stickybuy{position:fixed;left:10px;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:55;
+  background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);
+  border:1px solid var(--line);border-radius:26px;padding:12px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+}
+@media(min-width:761px){.stickybuy{display:none}}
+
+</style>
+<div class="app">
+ <aside class="rail" id="rail"></aside>
+ <main class="main" id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<div id="layer"></div>
+<script>
+(()=>{
+const people={
+ me:{name:'Terence',h:'mindofterence',img:'terence.jpg',vibe:'Friendly and outgoing, say hi!',bio:'Building JoinLinks. Always down for a new spot.',photos:['terence.jpg','me0.jpg','me1.jpg']},
+ dee:{name:'Dee',h:'in2pink',badge:'Plug',verified:true,img:'dee0.jpg',vibe:'Friendly and outgoing, say hi!',bio:'Educator in Inglewood. Building Young, bLAck, & Outside. Hiking, outdoors, volunteering.',photos:['dee0.jpg','dee1.jpg','dee2.jpg','dee3.jpg','dee4.jpg','dee5.jpg'],friend:true},
+ erin:{name:'Erin Wilson',h:'erinwilson',badge:'Insider',verified:true,img:'av_erin.jpg',bio:'Founder of Craft Pass.',photos:['po_erin.jpg','ln_gourd.jpg']},
+ carla:{name:'Carla MEd',h:'carlamed',badge:'Regular',verified:true,img:'av_carla.jpg',bio:'Sunday workouts and pool hangs.',photos:['ln_pool.jpg']},
+ jen:{name:'JenniferL',h:'jenniferl',badge:'Insider',verified:true,img:'av_jen.jpg',bio:'',photos:['po_jen.jpg']},
+ simi:{name:'Simi',h:'simi',img:'av_simi.jpg',bio:'',photos:[]},
+ ryz:{name:'Ryzshaud',h:'ryzshaud',badge:'Regular',img:'av_ryz.jpg',bio:'Soundroom house music series.',photos:['po_ryz.jpg']},
+ karaoke:{name:'WeLoveKaraoke',h:'welovekaraoke',badge:'Plug',verified:true,img:'av_karaoke.jpg',bio:'Every week is a different experience.',photos:['ln_galore.jpg']},
+ lyssa:{name:'Lyssa Janel',h:'lyssajanel',badge:'Floater',img:'av_lyssa.jpg',bio:'The Pour Before.',photos:[]},
+ jelani:{name:'Jelani King',h:'jelaniking',badge:'Insider',verified:true,img:'jelani.jpg',bio:'Co-founder at JoinLinks.',photos:['jelani.jpg']}};
+const E0=[
+ {id:'mingle',tiers:[{n:'Free RSVP',p:0},{n:'Table for 4',p:40}],t:'Mingle and Plei IE Game Night',when:'Fri 7:00 PM',date:'Friday, Sep 11 · 7:00 to 10:00 PM',day:'Tonight',where:'Inland Empire',img:'ev_mingle.jpg',going:45,price:0,host:'jelani',hostName:'Mingle and Plei',comm:'ie',desc:'Game night in the IE. Card games, board games and good music. Come solo or bring your crew.'},
+ {id:'caff',donate:true,t:'Caffeinated Fridays (Coworking)',when:'Fri 9:00 AM',date:'Friday, Sep 11 · 9:00 AM to 4:00 PM',day:'Tonight',where:'Los Angeles',img:'ev_caff.jpg',going:4,price:0,hostName:'Christian Cambridge',repeat:'Every Friday',desc:'A weekly coworking meetup for Black professionals. Work, collaborate and network over great coffee.'},
+ {id:'freq',t:'Frequencies',when:'Fri 6:00 PM',date:'Friday, Sep 11 · 6:00 PM',day:'Tonight',where:'Los Angeles',img:'ev_freq.jpg',going:1,price:0,hostName:'Frequencies',desc:'Music, people and a good frequency.'},
+ {id:'rocks',t:'Black Rocks',when:'Fri 7:00 PM',date:'Friday, Sep 11 · 7:00 PM',day:'Tonight',where:'Los Angeles',img:'ev_rocks.jpg',going:3,price:0,hostName:'Black Rocks',desc:'Climbing night. All levels welcome.'},
+ {id:'angels',t:'106 & Angels',when:'Fri 7:00 PM',date:'Friday, Sep 11 · 7:00 PM',day:'Tonight',where:'Los Angeles',img:'ev_angels.jpg',going:2,price:0,hostName:'106 & Angels',desc:'Throwback night.'},
+ {id:'vinyl',t:'Bring Your Own Vinyl Night',when:'Fri 8:00 PM',date:'Friday, Sep 11 · 8:00 PM',day:'Tonight',where:'Palmdale',img:'ev_vinyl.jpg',going:0,price:0,hostName:'Palmdale Nights',desc:'Bring a record, play a song, tell us why.'},
+ {id:'fest',t:'Caribbean Heritage Festival',when:'Sat 11:00 AM',date:'Saturday, Sep 12 · 11:00 AM',day:'Saturday',where:'Los Angeles',img:'po_jen.jpg',going:18,price:0,host:'jen',hostName:'JenniferL',desc:'Free tickets. Food, music and culture all day.'},
+ {id:'pool',cap:12,t:'Chill by the Pool',when:'Sun 2:00 PM',date:'Sunday, Sep 13 · 2:00 PM',day:'Sunday',where:'Los Angeles',img:'ln_pool.jpg',going:12,price:0,host:'carla',hostName:'Carla MEd',desc:'Sunday workout, then a pool hangout. Sign up and pull up.'},
+ {id:'galore',t:'Love Galore: UNFILTERED',when:'Tue 8:00 PM',date:'Tuesday, Sep 15 · 8:00 PM',day:'Next week',where:'Los Angeles',img:'ln_galore.jpg',going:9,price:0,host:'karaoke',hostName:'WeLoveKaraoke',desc:'The mic is open to poets and spoken word artists. No cover.'},
+ {id:'sound',t:'Soundroom:002 House Music',when:'Sat Sep 19 · 7:00 PM',date:'Saturday, Sep 19 · 7:00 to 10:00 PM',day:'Next week',where:'Leimert Park',img:'po_ryz.jpg',going:14,price:0,host:'ryz',hostName:'Ryzshaud',desc:'House music at Lorebookstore in Leimert Park.'},
+ {id:'gourd',tiers:[{n:'Free RSVP',p:0},{n:'General Admission',p:25},{n:'VIP',p:60,locked:true}],t:"Oh My Gourd, It's Fall!",when:'Sat Sep 26 · 12:00 PM',date:'Saturday, Sep 26 · 12:00 PM',day:'Later',where:'Los Angeles',img:'ln_gourd.jpg',going:22,price:25,host:'erin',hostName:'Erin Wilson',desc:'Craft Pass turns one. Crafts, pumpkins and good people.'}];
+const C0=[
+ {id:'ybo',money:{mode:'Donate'},about:'We started in 2023 with four people and a trail map. Every month we do one hike, one service day and one thing that has nothing to do with either. Most people show up by themselves the first time and leave with three numbers in their phone. No fitness level required, we wait at the top.',n:'Young, bLAck, & Outside',area:'Greater LA',tag:'Outdoors',m:'1.2k',cv:'ybo.jpg',lg:'hike.jpg',desc:'Helping Black adults across LA make genuine friendships through outdoor adventures, culture, wellness and service. Most members come solo.'},
+ {id:'bls',about:'For Black singles who are done with the apps. We do dinners, day parties and a monthly mixer where nobody is allowed to talk about work for the first hour. Come alone, that is the whole point.',n:'Black Living Single',area:'Greater LA',tag:'Networking',m:'951',cv:'bls.jpg',lg:'bls.jpg',desc:'A safe space for thriving Black singles. No pressure. No matchmaking. Just connection, community, and growth.'},
+ {id:'mgla',n:'MyGirlfriendsLA',area:'DTLA',tag:'Creative',m:'735',cv:'mgla.jpg',lg:'mgla.jpg',desc:'A growing sisterhood for women in their 20s and 30s looking to spark genuine friendships offline.',joined:true},
+ {id:'ie',n:'Inland Empire Community',area:'Inland Empire',tag:'Nightlife',m:'519',cv:'ie.jpg',lg:'ie.jpg',desc:'Because gas is high and LA county is far lol. Let\'s see what the IE has to offer.',joined:true},
+ {id:'supper',money:{mode:'Paid',amt:12},about:'One long table, one menu, once a month. We rotate between member homes and restaurants across Orange County. Membership covers the room and the deposit so the host is never out of pocket.',n:'Black Supper Club Society',area:'Orange County',tag:'Dining',m:'478',cv:'supper.jpg',lg:'dinner.jpg',desc:'Elevated dining, soulful connection, and unforgettable nights out.'},
+ {id:'ibs',n:'Inglewood Bible Study',area:'South LA',tag:'Faith',m:'8',cv:'dinner.jpg',lg:'ch_bible.jpg',desc:'Tuesday night Bible study in Inglewood. Come as you are.',joined:true,mine:true,setup:{leaders:1,join:1,cadence:1,wpost:1,share:1,cad:'Weekly',joinTxt:'You approve requests · 1 question',j:{mode:'I approve requests',q:['What brings you here?'],ver:false,hide:false,age:''}},reqs:[{by:'simi',a:'Looking for a Bible study close to home'},{by:'lyssa',a:'A friend told me about it'},{by:'jen',a:'I want to grow in my faith with other people'}]},
+ {id:'hike2',n:'The Saturday Hike Crew',area:'Greater LA',tag:'Hiking',m:'212',cv:'hike.jpg',lg:'hike.jpg',desc:'Trails every Saturday, all paces welcome.',joined:true,mine:true,setup:{leaders:1,join:1,cadence:1,wpost:1,share:1,cad:'Weekly',joinTxt:'Anyone can join'},reqs:[{by:'carla',a:'My friend put me on'}]},
+ {id:'supperclub2',n:'Sunday Supper Club',area:'South LA',tag:'Dining',m:'46',cv:'dinner.jpg',lg:'dinner.jpg',desc:'One long table, every other Sunday.',joined:true,mine:true,setup:{leaders:1,join:1,cadence:1,cad:'Every other week',joinTxt:'You approve requests'},reqs:[]},
+ {id:'blackout',n:'The Blackout Game Night',area:'South LA',tag:'Game Night',m:'387',cv:'blackout.jpg',lg:'blackout.jpg',desc:'A celebration of Black joy powered by a library of over 60 Black-owned games.',joined:true}];
+const VN=[
+ {id:'v1',blurb:'Bright corner studio with big windows. Good for workshops, shoots and small mixers.',n:'Vermont Square Studio',type:'Studio',area:'Vermont Square',g:30,sq:'850',min:2,pr:55,img:'vn1.jpg',am:['Natural light','Tables and chairs','Wi-Fi']},
+ {id:'v2',blurb:'Ballroom-size hall with a stage and a real kitchen. Built for the big one.',n:'Century Park Hall',type:'Hall',area:'Century City',g:180,sq:'4,200',min:4,pr:150,img:'vn2.jpg',am:['Stage','Sound system','Parking','Catering kitchen']},
+ {id:'v3',blurb:'Dim, cozy wine room with a bar. Perfect for tastings and grown folk conversation.',n:'The Slauson Wine Room',type:'Wine room',area:'South LA',g:45,sq:'1,100',min:2,pr:85,img:'vn3.jpg',am:['Bar','Lounge seating','Sound system']},
+ {id:'v4',blurb:'Downtown loft with skyline views and room to dance. Bring your own DJ.',n:'The Figueroa Loft',type:'Loft',area:'Downtown LA',g:110,sq:'3,000',min:3,pr:120,img:'vn4.jpg',am:['City views','Sound system','Bar area']},
+ {id:'v5',blurb:'Walled garden under string lights. Daytime picnics, showers and dinners outside.',n:'The Gramercy Garden',type:'Garden space',area:'Gramercy Park',g:70,sq:'2,000',min:3,pr:65,img:'vn5.jpg',am:['Outdoor','String lights','Tables and chairs']},
+ {id:'v6',blurb:'Leimert Park loft with a sound system and a projector. Creative nights live here.',n:'The Crenshaw Loft',type:'Loft',area:'Leimert Park',g:120,sq:'2,400',min:3,pr:85,img:'vn6.jpg',rating:'5.0',am:['Sound system','Bar area','Projector']},
+ {id:'v7',blurb:'Mirrored studio close to the Forum. Dance classes, rehearsals and small shoots.',n:'Inglewood Studio Space',type:'Studio',area:'Inglewood',g:40,sq:'900',min:2,pr:65,img:'vn7.jpg',am:['Natural light','Wi-Fi','Mirrors']},
+ {id:'v8',blurb:'Gallery walls and open floor in Watts. Art shows, pop-ups and markets.',n:'Watts Art Collective',type:'Creative space',area:'Watts',g:60,sq:'1,200',min:2,pr:55,img:'vn8.jpg',am:['Gallery walls','Tables and chairs']},
+ {id:'v9',blurb:'Rooftop looking over the Baldwin Hills. Sunsets, day parties and birthdays.',n:'Baldwin Hills Rooftop',type:'Rooftop',area:'Baldwin Hills',g:80,sq:'1,800',min:3,pr:110,img:'vn9.jpg',am:['Views','Outdoor','Sound system']},
+ {id:'v10',blurb:'Koreatown rooftop with heaters and a bar. Runs late, stays warm.',n:'The Koreatown Rooftop',type:'Rooftop',area:'Koreatown',g:120,sq:'2,600',min:3,pr:130,img:'vn10.jpg',am:['Views','Bar','Heaters']},
+ {id:'v11',blurb:'Raw warehouse with a loading dock. Big sound, big crowd, few rules.',n:'Hawthorne Warehouse',type:'Warehouse',area:'Hawthorne',g:150,sq:'5,200',min:4,pr:95,img:'vn11.jpg',am:['Open floor','Loading dock','Parking']},
+ {id:'v12',blurb:'Lounge with deep seating in Hyde Park. Listening sessions and low-key nights.',n:'The Hyde Park Social',type:'Lounge',area:'Hyde Park',g:80,sq:'1,600',min:3,pr:70,img:'vn12.jpg',am:['Lounge seating','Bar','Sound system']}];
+const commEvents={ybo:['fest','pool'],bls:['galore'],mgla:['gourd'],ie:['mingle'],supper:['sound'],blackout:['mingle']};
+const P0=[
+ {id:'p1',by:'jen',time:'21m',body:'This Saturday!! Caribbean Heritage Festival (free tickets)',media:'po_jen.jpg',likes:1,com:[],ev:'fest',f:true},
+ {id:'p16',by:'carla',time:'3h',body:'Reminder: the gate code changed. It is 4417 now, not the old one. Do not post it anywhere public.',comm:'mgla',who:'Members',likes:9,com:[{by:'lyssa',t:'Thank you, I was about to be locked out'}],f:true},
+ {id:'p2',by:'erin',time:'14h',body:"Hey y'all! I'm celebrating the 1 year anniversary of my business Craft Pass. Bringing back my OG fall event.",ev:'gourd',likes:8,com:[{by:'dee',t:'Congrats!! I\'m there'}],f:true},
+ {id:'p17',by:'ryz',time:'5h',body:'We have three open slots on the deck for next month. If you make anything, bring it and set up a table. No fee.',comm:'mgla',who:'Anyone',likes:16,com:[],f:true},
+ {id:'p9',by:'dee',time:'20h',body:'Hike Saturday is at 8am sharp this time. Parking fills up by 8:30 so please do not be the person circling.',ev:'hike2',comm:'ybo',who:'Members',likes:12,com:[],f:true},
+ {id:'p3',by:'carla',time:'14h',body:'So many great events this weekend. Inviting you out to my Sunday workout and pool hangout.',ev:'pool',likes:2,com:[],f:true},
+ {id:'p18',by:'lyssa',time:'8h',body:'Whoever left the blue cooler at the last one, it is in my trunk. Pull up whenever.',comm:'blackout',who:'Members',likes:4,com:[],f:true},
+ {id:'p19',by:'jelani',time:'9h',body:'We are at 519 members in the IE and half of you have never pulled up. This month we are doing something on your side of the freeway.',comm:'ie',who:'Anyone',likes:27,com:[{by:'simi',t:'Finally'}],f:true},
+ {id:'p4',by:'simi',time:'11h',body:'Does anybody have a ticket to the Sounds Under Sunset event happening Saturday? I would be happy to buy it.',likes:1,com:[{by:'lyssa',t:'Check the Link chat, someone was selling one'}]},
+ {id:'p20',by:'dee',time:'11h',body:'Ride share thread for Saturday. Drop your area and how many seats you have.',comm:'hike2',who:'Members',likes:13,com:[{by:'carla',t:'Inglewood, 3 seats'},{by:'jen',t:'Leimert, 2 seats'}],f:true},
+ {id:'p5',by:'ryz',time:'12h',body:'Soundroom:002 House Music\nSep 19th 7-10PM @ Lorebookstore in Leimert Park',media:'po_ryz.jpg',likes:6,com:[],ev:'sound'},
+ {id:'p10',by:'karaoke',time:'1d',body:'We sold out three Tuesdays in a row. Adding a second night, tell me which day works.',comm:'blackout',who:'Anyone',likes:23,com:[{by:'simi',t:'Thursday please'},{by:'carla',t:'Sunday!'}],f:true},
+ {id:'p21',by:'jen',time:'1d',body:'Our next supper is a soul food tasting menu and it is open to anyone, not just members. Come eat with us.',comm:'supperclub2',who:'Anyone',media:'dinner.jpg',likes:38,com:[],f:true},
+ {id:'p6',by:'karaoke',time:'16h',body:'Love Galore: UNFILTERED Tuesday Sept 15th! The mic is open to poets and spoken word artists. No cover.',ev:'galore',likes:1,com:[]},
+ {id:'p7',by:'lyssa',time:'16h',body:'Everyone looked so GOODT and moisturized! Thank you to everyone who pulled up to The Pour Before.',likes:4,com:[],f:true},
+ {id:'p8',by:'jelani',time:'18h',body:'Shot this at Sincerely Yours last night. Full recap going up tomorrow, tag yourself if you were there.',media:'bls.jpg',likes:19,com:[{by:'dee',t:'That third clip is crazy'}],f:true},
+ {id:'p11',by:'carla',time:'1d',body:'Reminder that the Sunday workout is free and beginner friendly. You do not need gear, just water.',ev:'pool',likes:7,com:[],f:true},
+ {id:'p12',by:'jen',time:'1d',body:'Behind the scenes from the festival setup. This is what 6am looks like when you love your people.',media:'po_jen.jpg',likes:31,com:[],f:true},
+ {id:'p13',by:'ryz',time:'2d',body:'Vinyl only next month. If you have records you want to hear, bring them and I will spin them.',ev:'vinyl',likes:9,com:[],f:true},
+ {id:'p14',by:'simi',time:'2d',body:'New to LA and looking for a run club that actually starts on time. Where do I go?',likes:5,com:[{by:'lyssa',t:'Kenneth Hahn on Saturdays'}],f:true},
+ {id:'p15',by:'erin',time:'2d',body:'Craft Pass just crossed 500 members. Thank you to every single one of you who showed up.',likes:44,com:[],f:true}];
+const P={home:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+feed:'<rect x="4" y="3" width="14" height="18" rx="3"/><path d="M8 8h6M8 12h6M8 16h4"/>',
+comm:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S14 16 14.6 19"/><path d="M16 14.6c2 .3 3.6 1.7 4 4.4"/>',
+venue:'<path d="M3 9h18l-1.5-4.5A1 1 0 0 0 18.6 4H5.4a1 1 0 0 0-.9.5z"/><path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M9 21v-6h6v6"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/>',
+pin:'<path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+heart:'<path d="M12 20s-7-4.4-9.2-8.4A5.1 5.1 0 0 1 12 6.6a5.1 5.1 0 0 1 9.2 5C19 15.6 12 20 12 20z"/>',
+save:'<path d="M6 4h12v17l-6-4.2L6 21z"/>',share:'<path d="M4 12l16-8-6 16-2.6-6z"/>',
+chev:'<path d="M9 5l7 7-7 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+check:'<path d="M5 12l5 5 9-10"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6"/>',
+ticket:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1 0 4 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2 2 2 0 0 0 0-4 2 2 0 0 1 0-4z"/>',
+tools:'<path d="M14.5 5.5a4 4 0 0 0 5 5L15 15l-6 6-3-3 6-6z"/>',
+bell:'<path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6z"/><path d="M10.5 20a2 2 0 0 0 3 0"/>',
+users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.4M17.5 19c-.3-2.2-1.2-3.7-2.6-4.6"/>',
+spark:'<path d="M12 3l1.9 5.4L19 10.3l-5.1 1.9L12 17.6l-1.9-5.4L5 10.3l5.1-1.9z"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/>',
+photo:'<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',
+sliders:'<path d="M5 20V14M5 10V4M12 20v-8M12 8V4M19 20v-4M19 12V4"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="19" cy="14" r="2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M22 12h-2.5M4.5 12H2M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8M19.1 19.1l-1.8-1.8M6.7 6.7 4.9 4.9"/>',
+check2:'<circle cx="12" cy="12" r="10" fill="#2E7CD6" stroke="none"/><path d="M7.5 12.3l3 3 6-6.4" stroke="#fff" stroke-width="2.4" fill="none"/>'};
+const ic=(k,s=22,c='currentColor',w=1.9,f='none')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[k]||''}</svg>`;
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BADGES={Insider:'Covers their community for JoinLinks. Gets in free, sends back video.',Plug:'Hosted 10 or more Links people showed up to.',Regular:'Hosted 3 or more Links.',Floater:'New host. Still building trust.'};
+const bdg=k=>{const u=people[k];const b=u&&u.badge;return b?`<span class="badge b-${b}" title="${esc(BADGES[b])}">${b.toUpperCase()}</span>`:'';};
+const vtick=k=>{const u=people[k];return (u&&u.verified)?`<span style="display:inline-flex;vertical-align:-2px">${ic('check2',15,'#2E7CD6',0)}</span>`:'';};
+
+let S={};
+function fresh(){S={ev:JSON.parse(JSON.stringify(E0)),cm:JSON.parse(JSON.stringify(C0)),ps:JSON.parse(JSON.stringify(P0)),
+ going:{},saved:{},liked:{},vsaved:{},filter:'For You',theme:'system',wallet:[],seen:{}};}
+fresh();
+const ev=id=>S.ev.find(x=>x.id===id);
+const cm=id=>S.cm.find(x=>x.id===id);
+const vn=id=>VN.find(x=>x.id===id);
+const price=e=>e.tiers?'From $'+Math.min(...e.tiers.map(t=>t.p)):(e.price?'$'+e.price:'Free');
+const goingTxt=e=>{const n=e.going+(S.going[e.id]?1:0);return n+' going';};
+
+let stack=[['home']];
+const cur=()=>stack[stack.length-1];
+function go(n,a,replace){if(replace)stack[stack.length-1]=[n,a];else if(TAB[n])stack=[[n,a]];else stack.push([n,a]);render();window.scrollTo(0,0);}
+function back(){if(stack.length>1){stack.pop();render();}}
+const TAB={home:1,feed:1,comms:1,venues:1,inbox:1};
+let tt;function say(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1900);}
+function modal(h){document.getElementById('layer').innerHTML=`<div class="scrim" data-act="close"></div><div class="modal">${h}</div>`;}
+function closeModal(){document.getElementById('layer').innerHTML='';}
+function applyTheme(){const t=S.theme;const r=document.documentElement;if(t==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);}
+
+/* ---------- rail ---------- */
+function rail(){const n=cur()[0];
+ const item=(k,i,l,badge)=>`<button class="nv ${n===k?'on':''}" data-go="${k}">${ic(i,22)}<span class="lbl">${l}</span>${badge?`<span class="dot">${badge}</span>`:''}</button>`;
+ return `<div class="brand"><img src="logo.png" alt=""><b>JoinLinks</b></div>
+ ${item('home','home','Home')}${item('feed','feed','Feed')}${item('comms','comm','Communities')}${item('venues','venue','Venues')}${item('inbox','chat','Inbox',3)}
+ <button class="railbtn" data-go="create">${ic('plus',21,'#fff',2.4)}<span>Create</span></button>
+ <div class="railfoot">
+  ${item('wallet','ticket','Tickets')}${item('hosting','tools','Hosting tools')}${item('settings','gear','Settings')}
+  <button class="me" data-go="profile" data-a="me"><img src="${people.me.img}" alt=""><span><span class="n">${esc(people.me.name)}</span><span class="h">@${people.me.h}</span></span></button>
+ </div>`;}
+
+/* ---------- shared bits ---------- */
+function topbar(showTabs=true){
+ return `<div class="mhdr"><button data-act="menu" aria-label="Your profile and settings"><img src="${people.me.img}" alt=""></button>
+  <img class="lg" src="logo.png" alt="JoinLinks">
+  <button data-go="inbox" aria-label="Inbox" style="position:relative">${ic('chat',24)}<span class="ndot">3</span></button></div>
+ <div class="top"><button class="search" data-act="search">${ic('search',20)}<span>Search Links, people, places</span></button>
+  <button class="iconbtn" data-go="map" title="Map">${ic('pin',21,'var(--o)')}</button>
+  <button class="iconbtn" data-act="theme" title="Light or dark">${ic('sun',20)}</button>
+  <button class="iconbtn" data-go="inbox" title="Inbox">${ic('bell',20)}<span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:4px;background:var(--o)"></span></button>
+ </div>${showTabs?tabs3():''}`;}
+function tabs3(){const f=S.filter;return `<div class="tabs3">${['For You','Near me','Saved'].map(t=>`<button class="${f===t?'on':''}" data-act="filter" data-a="${t}">${t}</button>`).join('')}</div>`;}
+function ecard(e,badge){return `<div class="ec" data-go="event" data-a="${e.id}">
+ <div class="ph"><img src="${e.img}" alt="">${badge?`<span class="bdg">${badge}</span>`:''}
+  <button class="sv" data-act="save" data-a="${e.id}" title="Save">${ic('save',16,'#fff',2,S.saved[e.id]?'#fff':'none')}</button></div>
+ <div class="t">${esc(e.t)}</div><div class="m">${esc(e.when)}</div><div class="p">${price(e)} · ${goingTxt(e)}</div></div>`;}
+function vcard(v){return `<div class="card vc" data-go="venue" data-a="${v.id}" style="cursor:pointer">
+ <div style="position:relative"><img src="${v.img}" alt=""><span class="bdg">${esc(v.type.toUpperCase())}</span>
+ <span class="bdg" style="left:auto;right:10px;top:auto;bottom:10px;font-size:12px">$${v.pr}/hr</span></div>
+ <div class="pad"><div style="font-size:16.5px;font-weight:700">${esc(v.n)}</div>
+ <div style="font-size:13px;color:var(--sub)">${esc(v.area)}</div>
+ <div class="chiprow"><span>Up to ${v.g}</span><span>${v.sq} sq ft</span><span>${v.min} hr min</span></div>
+ ${v.blurb?`<div class="blurb">${esc(v.blurb)}</div>`:''}</div></div>`;}
+function ccard(c){return `<div class="card cc" data-go="community" data-a="${c.id}" style="cursor:pointer">
+ <div style="position:relative"><img class="cv" src="${c.cv}" alt=""><span class="bdg">${esc(c.tag.toUpperCase())}</span></div>
+ <div class="pad"><div style="display:flex;align-items:center;gap:11px"><img src="${c.lg}" alt="" style="width:44px;height:44px;border-radius:22px;object-fit:cover"><div style="font-size:16.5px;font-weight:700;line-height:1.2">${esc(c.n)}</div></div>
+ <div class="chiprow"><span>${esc(c.area)}</span><span>${c.m} members</span></div>
+ <div class="blurb">${esc(c.desc)}</div>
+ <button class="btn sm ${c.joined?'grey':'soft'}" style="margin-top:12px" data-act="join" data-a="${c.id}">${c.joined?'Joined':'Join'}</button></div></div>`;}
+function crumb(p){if(!p.comm)return '';const c=cm(p.comm);if(!c)return '';
+ return `<span style="display:flex;align-items:center;gap:3px;min-width:0"><span style="display:inline-flex;flex:0 0 auto;margin-left:-3px">${ic('chev',13,'var(--faint)',2.8)}</span><button data-go="community" data-a="${c.id}" style="font-size:12.5px;font-weight:700;color:var(--o);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.n)}</button>${p.who==='Members'?`<span title="Members only" style="display:inline-flex">${ic('lock',13,'var(--warn)',2.2)}</span>`:''}</span>`;}
+function post(p){const u=people[p.by]||people.me;const e=p.ev&&ev(p.ev);const lk=S.liked[p.id];const n=p.likes+(lk?1:0);
+ const pool=['dee','erin','carla','jen','simi','ryz','lyssa','jelani'].filter(k=>k!==p.by);
+ let sd=0;for(const ch of p.id)sd+=ch.charCodeAt(0);
+ const faces=(lk?['me']:[]).concat([pool[sd%pool.length],pool[(sd+3)%pool.length]]).slice(0,3);
+ return `<article class="post">
+ <div class="who"><img src="${u.img}" alt="" data-go="profile" data-a="${p.by}" style="cursor:pointer"><span style="flex:1;min-width:0"><span class="n" style="min-width:0"><span data-go="profile" data-a="${p.by}" style="cursor:pointer;white-space:nowrap">${esc(u.name)}</span>${vtick(p.by)}${bdg(p.by)}</span>${p.comm?`<span style="display:flex;align-items:center;gap:4px;min-width:0;font-size:12.5px;color:var(--sub);margin-top:1px">${crumb(p)}<span>·</span><span>${p.time}</span></span>`:''}</span>${p.comm?'':`<span class="tm">${p.time}</span>`}</div>
+ <div class="body">${esc(p.body)}</div>
+ ${p.media?`<img class="media" src="${p.media}" alt="">`:''}
+ ${e?`<div class="att" data-go="event" data-a="${e.id}" style="cursor:pointer"><img src="${e.img}" alt=""><span style="flex:1"><b style="display:block;font-size:14.5px">${esc(e.t)}</b><span style="font-size:13px;color:var(--sub)">${esc(e.when)}</span></span><button class="btn sm ${S.going[e.id]?'yes':''}" data-act="going" data-a="${e.id}">${S.going[e.id]?'Going':'Going'}</button></div>`:''}
+ <div class="acts">${n?`<span class="proof" role="button" tabindex="0" data-act="comments" data-a="${p.id}"><span class="f">${faces.map(k=>`<img src="${(people[k]||people.me).img}" alt="">`).join('')}</span><span><b>${esc(String((people[faces[0]]||people.me).name).split(' ')[0])}</b>${n>1?` +${n-1}`:''}</span></span>`:''}
+  <button data-act="like" data-a="${p.id}" aria-label="Like">${ic('heart',20,lk?'#E0344B':'currentColor',1.8,lk?'#E0344B':'none')}</button>
+  <button data-act="comments" data-a="${p.id}">${ic('chat',20)}${p.com.length}</button>
+  <button data-act="share" aria-label="Share">${ic('share',20)}</button></div>
+ </article>`;}
+
+/* ---------- views ---------- */
+const V={
+home(){const f=S.filter;const D={mingle:38,caff:9,freq:6,rocks:4,angels:7,vinyl:62,fest:3,pool:5,galore:8,sound:2,gourd:11};
+ let es=S.ev.filter(e=>!S.going[e.id]);
+ if(f==='Saved')es=es.filter(e=>S.saved[e.id]);
+ if(f==='Near me')es=es.map(e=>Object.assign({},e,{_d:D[e.id]||1})).sort((a,b)=>a._d-b._d);
+ const mine=S.ev.filter(e=>S.going[e.id]);
+ const week=es.filter(e=>['Tonight','Saturday','Sunday','Next week'].includes(e.day));
+ const later=es.filter(e=>!['Tonight','Saturday','Sunday','Next week'].includes(e.day));
+ const comms=S.cm.filter(c=>!c.joined&&!c.mine);
+ const posts=S.ps.filter(p=>p.media||p.ev).slice(0,3);
+ const sec=(eyebrow,title,inner,see,g)=>inner?`<div class="rule"></div>${eyebrow?`<div class="eyebrow"><i></i>${eyebrow}</div>`:'<div style="height:14px"></div>'}<div class="sech"><h2>${title}</h2>${see?`<button class="seeall" data-go="${see[0]}" data-a="${see[1]||''}">See all${see[2]?' · '+see[2]:''}${ic('chev',13,'currentColor',2.6)}</button>`:''}</div><div class="grid hrail ${g}">${inner}</div>`:'';
+ let h=topbar();
+ h+=`<h1 class="h1">Hey ${esc(people.me.name)}</h1><div class="sub">Here is what LA is doing.</div>`;
+ h+=`<div class="cols" style="margin-top:8px"><div>`;
+ if(f==='Near me')h+=sec('Within a few miles','Closest to you',es.slice(0,8).map(e=>ecard(e,e._d+' MI')).join(''),['links','','See all'],'g4');
+ else h+=sec('','This Week',(f==='Saved'?es:week).map(e=>ecard(e,e.day==='Tonight'?'TONIGHT':e.day.toUpperCase())).join(''),['links','',(f==='Saved'?es:week).length],'g4');
+ h+=sec('From your feed','People are talking',posts.map(post).join(''),['feed'],'g2');
+ h+=sec('Based on what you like','Communities you need to join',comms.slice(0,6).map(ccard).join(''),['comms'],'g3');
+ h+=sec('Spaces you can book today','Throwing a function?',VN.slice(0,6).map(vcard).join(''),['venues'],'g3');
+ if(f==='For You')h+=sec('','Further out',later.map(e=>ecard(e)).join(''),['links','',later.length],'g4');
+ if(!es.length&&!posts.length)h+=`<div class="empty">Nothing matches that yet.</div>`;
+ h+=`</div><aside class="aside">
+  <div class="asec"><h3>Your plans</h3>${mine.length?mine.map(e=>`<div class="arow" data-go="event" data-a="${e.id}"><img src="${e.img}" alt=""><span style="flex:1"><span class="t">${esc(e.t)}</span><span class="s">${esc(e.when)}</span></span><span class="badge b-Regular">GOING</span></div>`).join(''):'<div style="font-size:13.5px;color:var(--sub)">Nothing yet. Tap Going on anything.</div>'}</div>
+  <div class="asec"><h3>Your communities</h3>${S.cm.filter(c=>c.joined||c.mine).slice(0,4).map(c=>`<div class="arow" data-go="community" data-a="${c.id}"><img src="${c.lg}" alt="" style="border-radius:21px"><span style="flex:1"><span class="t">${esc(c.n)}</span><span class="s">${c.mine?'You organize this':'Member'}</span></span></div>`).join('')}</div>
+  <div class="asec" style="background:var(--ol);border-color:transparent"><h3 style="color:var(--oink)">Throwing a function?</h3><div style="font-size:14px;line-height:1.5">Post a Link in about a minute, or book a space first.</div><button class="btn full" style="margin-top:14px" data-go="create">Host a Link</button></div>
+ </aside></div>`;
+ return h;},
+
+links(){const es=S.ev;return topbar()+`<h1 class="h1">All Links</h1><div class="sub">${es.length} happening around LA.</div><div class="grid g4" style="margin-top:22px">${es.map(e=>ecard(e,e.day==='Tonight'?'TONIGHT':'')).join('')}</div>`;},
+
+feed(){const f=S.filter;let ps=S.ps.filter(p=>p.who!=='Members'||p.by==='me'||((cm(p.comm)||{}).joined||(cm(p.comm)||{}).mine));if(f==='Saved')ps=ps.filter(p=>S.liked[p.id]);
+ const gs=[['fest','po_jen.jpg','Caribbean Heritage'],['ybo','ybo.jpg','Young, bLAck'],['pool','ln_pool.jpg','Chill by the Pool'],['sound','po_ryz.jpg','Soundroom:002'],['v6','vn6.jpg','The Crenshaw Loft']];
+ return topbar()+`<h1 class="h1">Feed</h1>
+ <div class="cols" style="margin-top:18px"><div>
+ <div class="stories">
+  <div class="sb" data-act="addstory"><div class="r seen" style="position:relative"><img src="${people.me.img}" alt=""><span style="position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:12px;background:var(--o);color:#fff;border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1">+</span></div><div class="lb">Your story</div></div>
+  ${gs.map(([id,img,lb])=>`<div class="sb" data-act="story" data-a="${lb}"><div class="r ${S.seen[id]?'seen':''}"><img src="${img}" alt=""></div><div class="lb">${esc(lb)}</div></div>`).join('')}
+ </div>
+ <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px"><img src="${people.me.img}" alt="" style="width:42px;height:42px;border-radius:21px;object-fit:cover"><button style="flex:1;height:44px;border-radius:22px;background:var(--chip);padding:0 18px;color:var(--sub);font-size:15px" data-act="compose">What's the move?</button><button class="iconbtn" style="border:0;background:var(--ol)" data-go="settings" title="Adjust your algorithm" aria-label="Adjust your algorithm">${ic('sliders',21,'var(--o)')}</button></div>
+ <div class="grid" style="grid-template-columns:minmax(0,1fr);margin-top:16px">${ps.length?ps.map(post).join(''):'<div class="empty">Nothing saved yet. Tap a heart to keep it here.</div>'}</div>
+ </div><aside class="aside">
+  <div class="asec"><h3>People to follow</h3>${['dee','erin','jelani','karaoke'].map(k=>`<div class="arow" data-go="profile" data-a="${k}"><img src="${people[k].img}" alt="" style="border-radius:21px"><span style="flex:1"><span class="t">${esc(people[k].name)}${vtick(k)}</span><span class="s">@${people[k].h}</span></span>${bdg(k)}</div>`).join('')}</div>
+ </aside></div>`;},
+
+comms(){const f=S.filter;const mine=S.cm.filter(c=>c.mine),joined=S.cm.filter(c=>c.joined&&!c.mine);
+ let list=S.cm.filter(c=>!c.joined&&!c.mine);
+ return topbar()+`<h1 class="h1">Communities</h1><div class="sub">Find your people, or start something.</div>
+ ${(mine.length||joined.length)?`<div class="eyebrow"><i></i>Yours</div><div class="grid g3" style="margin-top:12px">${mine.concat(joined).map(ccard).join('')}</div>`:''}
+ <div class="rule"></div><div class="eyebrow"><i></i>Based on what you like</div><div class="sech"><h2>Communities you need to join</h2><button class="btn sm soft" data-go="newcomm">Start a community</button></div>
+ <div class="grid g3">${list.map(ccard).join('')}</div>`;},
+
+venues(){return topbar()+`<h1 class="h1">Venues</h1><div class="sub">${VN.length} spaces in LA you can book today.</div>
+ <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn sm soft" data-go="listvenue">List your venue</button></div>
+ <div class="grid g3" style="margin-top:10px">${VN.map(vcard).join('')}</div>`;},
+
+event(id){const e=ev(id);if(!e)return V.home();const on=S.going[e.id];const c=e.comm&&cm(e.comm);
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button><div style="flex:1"></div>
+  <button class="iconbtn" data-act="share">${ic('share',20)}</button><button class="iconbtn" data-act="save" data-a="${e.id}">${ic('save',20,'currentColor',2,S.saved[e.id]?'currentColor':'none')}</button></div>
+ <div class="cols" style="margin-top:10px"><div>
+  <div class="hero"><img src="${e.img}" alt=""></div>
+  <h1 class="h1" style="margin-top:20px">${esc(e.t)}</h1>
+  <div style="margin-top:14px">
+   <div class="fact">${ic('cal',22,'var(--o)')}<span><span class="t">${esc(e.date)}</span><span class="s">${e.repeat||'Add to calendar'}</span></span></div>
+   <div class="fact">${ic('pin',22,'var(--o)')}<span><span class="t">${esc(e.where)}</span><span class="s">${on?'Address is in the Link chat':'Exact address after you RSVP'}</span></span></div>
+   <div class="fact" ${e.host?`data-go="profile" data-a="${e.host}" style="cursor:pointer"`:''}>${e.host?`<img src="${people[e.host].img}" alt="" style="width:42px;height:42px;border-radius:21px;object-fit:cover">`:ic('users',22,'var(--o)')}<span style="flex:1"><span class="t">${esc(e.hostName)} ${e.host?vtick(e.host)+bdg(e.host):''}</span><span class="s">Host${c?' · '+esc(c.n):''}</span></span>${e.host?`<button class="btn sm grey" data-act="msghost">Message host</button>`:''}</div>
+  </div>
+  <div style="font-size:16px;line-height:1.6;margin-top:20px">${esc(e.desc)}</div>
+  ${on?`<div class="note">You are going. The address and the Link chat are open to you now.</div>`:''}
+ </div>
+ <div class="stickybuy"><span style="flex:1;min-width:0"><b style="display:block;font-size:16px">${price(e)}</b><span style="font-size:12.5px;color:var(--sub)">${esc(e.when)}</span></span>
+  ${e.tiers?`<button class="btn" data-act="buy" data-a="${e.id}">Get tickets</button>`:`<button class="btn ${on?'yes':''}" data-act="going" data-a="${e.id}">${on?'Going':'Going'}</button>`}</div>
+ <aside class="aside">
+  <div class="asec"><div style="font-size:22px;font-weight:700">${price(e)}</div><div style="font-size:13.5px;color:var(--sub)">${esc(e.when)} · ${goingTxt(e)}</div>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+  ${e.tiers?`<button class="btn full" data-act="buy" data-a="${e.id}">Get tickets</button>`:`<button class="btn full ${on?'yes':''}" data-act="going" data-a="${e.id}">${on?ic('check',18,'#fff',2.6)+'Going':'Going'}</button>`}
+  ${on?`<button class="btn soft full" data-act="share">Invite friends</button>`:''}
+  ${e.donate?`<button class="btn soft full" data-act="donate">Chip in for the host</button>`:''}
+  </div></div>
+  ${c?`<div class="asec"><h3>Community</h3><div class="arow" data-go="community" data-a="${c.id}"><img src="${c.lg}" alt="" style="border-radius:21px"><span style="flex:1"><span class="t">${esc(c.n)}</span><span class="s">${c.m} members</span></span></div></div>`:''}
+ </aside></div>`;},
+
+community(id,tab){const c=cm(id);tab=tab||'Upcoming';
+ const evs=(commEvents[id]||[]).map(ev).filter(Boolean);
+ const ps=S.ps.filter(p=>p.cm===id);
+ const money=c.money&&c.money.mode!=='Free';
+ let body='';
+ if(tab==='Upcoming')body=evs.length?`<div class="grid g4" style="margin-top:18px">${evs.map(e=>ecard(e)).join('')}</div>`:'<div class="empty">No upcoming Links yet.</div>';
+ else if(tab==='Posts')body=ps.length?`<div class="grid" style="grid-template-columns:minmax(0,1fr);margin-top:18px">${ps.map(post).join('')}</div>`:'<div class="empty">Nothing posted yet.</div>';
+ else if(tab==='Chats')body=`<div class="list">${['Main chat','Carpools','Introductions'].map(n=>`<button class="li" data-act="soon">${ic('chat',21,'var(--o)')}<span style="flex:1">${n}</span>${ic('chev',17,'var(--faint)')}</button>`).join('')}</div>`;
+ else body=`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:18px">${['hike.jpg','ybo.jpg','dinner.jpg','gamenight.jpg','bls.jpg','supper.jpg'].map(x=>`<img src="${x}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px">`).join('')}</div>`;
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button><div style="flex:1"></div><button class="iconbtn" data-act="share">${ic('share',20)}</button></div>
+ <div class="hero" style="max-height:250px;margin-top:6px"><img src="${c.cv}" alt="" style="max-height:250px"></div>
+ <div class="chead" style="display:flex;align-items:flex-end;gap:18px;margin-top:-44px;padding:0 8px;position:relative">
+  <img src="${c.lg}" alt="" style="width:96px;height:96px;border-radius:48px;border:5px solid var(--bg);object-fit:cover">
+  <div style="flex:1;padding-bottom:6px"><div class="cname" style="font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.15">${esc(c.n)}</div>
+  <div style="font-size:14px;color:var(--sub)">${esc(c.area)} · <button data-go="members" data-a="${c.id}" style="color:var(--o);font-weight:700">${c.m} members</button> · ${esc(c.tag)}</div></div>
+  <div style="display:flex;gap:10px;padding-bottom:6px">${(c.joined||c.mine)?`<button class="btn" data-act="soon">${ic('chat',18)}Join the chat</button><button class="iconbtn" data-act="cmenu" data-a="${c.id}" aria-label="More">${ic('grid',19)}</button>`:`<button class="btn" data-act="joinask" data-a="${c.id}">Join</button>`}</div>
+ </div>
+ <div style="font-size:15.5px;line-height:1.6;margin-top:16px;max-width:70ch">${esc(c.desc)}</div>
+ ${(money&&(c.joined||c.mine))?`<div class="note" style="display:flex;align-items:center;gap:16px"><span style="flex:1"><b style="display:block">${c.money.mode==='Paid'?'$'+c.money.amt+' a month':'Keep it going'}</b>${c.money.mode==='Paid'?'Paying is how you join. Covers the space and the food.':'Donations pay for the space. Any amount helps.'}</span><button class="btn sm" data-act="support" data-a="${c.id}">${c.money.mode==='Paid'?'Join $'+c.money.amt+'/mo':'Chip in'}</button></div>`:''}
+ ${(!c.joined&&!c.mine)?`<div class="eyebrow"><i></i>About us</div><div class="card pad" style="margin-top:10px;max-width:620px">${c.about?`<div style="font-size:15.5px;line-height:1.6">${esc(c.about)}</div>`:''}
+ <div style="margin-top:${c.about?'14px':'0'}">${[['pin','Where',esc(c.area)],['cal','How often',esc((c.setup&&c.setup.cad)||'A few times a month')],['users','Members',c.m],['grid','What it is about',esc(c.tag)]].map(([k,t,v])=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)">${ic(k,19,'var(--o)')}<span style="flex:1;color:var(--sub)">${t}</span><b>${v}</b></div>`).join('')}</div></div>
+ <div class="card pad" style="margin-top:14px;max-width:620px;display:flex;gap:12px;align-items:flex-start">${ic('lock',19,'var(--faint)')}<span style="font-size:14px;color:var(--sub);line-height:1.5">Upcoming Links, posts, chats and photos open up once you are a member.</span></div>`:`<div class="tabsbar">${['Upcoming','Posts','Chats','Photos'].map(t=>`<button class="${t===tab?'on':''}" data-go="community" data-a="${id}" data-tab="${t}">${t}</button>`).join('')}</div>
+ ${body}`}`;},
+
+members(id){const c=cm(id);const ppl=['dee','erin','carla','jen','simi','ryz','lyssa','jelani','karaoke'];
+ const role=k=>k==='dee'?'Organizer':k==='jelani'?'Co-leader':'Member';
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button></div>
+ <h1 class="h1">${c.m} members</h1><div class="sub">${esc(c.n)}</div>
+ <div class="list" style="margin-top:20px;max-width:640px">${ppl.map(k=>`<button class="li" data-go="profile" data-a="${k}"><img src="${people[k].img}" alt="" style="width:46px;height:46px;border-radius:23px;object-fit:cover"><span style="flex:1"><span style="display:flex;align-items:center;gap:7px;font-weight:600">${esc(people[k].name)}${vtick(k)}${bdg(k)}</span><span style="font-size:13px;color:var(--sub)">@${people[k].h} · ${role(k)}</span></span>${ic('chev',17,'var(--faint)')}</button>`).join('')}</div>`;},
+
+venue(id){const v=vn(id);
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button><div style="flex:1"></div><button class="iconbtn" data-act="share">${ic('share',20)}</button></div>
+ <div class="cols" style="margin-top:6px"><div>
+ <div class="hero"><img src="${v.img}" alt=""></div>
+ <h1 class="h1" style="margin-top:20px">${esc(v.n)}</h1><div class="sub">${esc(v.area)} · ${esc(v.type)}</div>
+ <div class="grid g3" style="margin-top:18px">${[['users','Up to '+v.g,'guests'],['grid',v.sq,'square feet'],['clock',v.min+' hr','minimum']].map(([k,a,b])=>`<div class="card pad">${ic(k,22,'var(--o)')}<div style="font-size:19px;font-weight:700;margin-top:6px">${a}</div><div style="font-size:13px;color:var(--sub)">${b}</div></div>`).join('')}</div>
+ <div style="font-size:16px;line-height:1.6;margin-top:20px">${esc(v.blurb||'')} Send a request with your date and the host confirms, usually within a day.</div>
+ </div>
+ <div class="stickybuy"><span style="flex:1"><b style="display:block;font-size:16px">$${v.pr}/hr</b><span style="font-size:12.5px;color:var(--sub)">up to ${v.g} guests</span></span><button class="btn" data-act="book" data-a="${v.id}">Request to book</button></div>
+ <aside class="aside"><div class="asec">
+  <div style="font-size:24px;font-weight:700">$${v.pr}<span style="font-size:15px;color:var(--sub);font-weight:500">/hr</span></div>
+  <div class="fld" style="margin-top:12px">${ic('cal',20,'var(--o)')}<input type="date" value="2026-09-26"></div>
+  <div class="fld">${ic('clock',20,'var(--o)')}<input value="7:00 PM to 11:00 PM"></div>
+  <button class="btn full" style="margin-top:14px" data-act="book" data-a="${v.id}">Request to book</button>
+  <div style="font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px">You are not charged until the host says yes.</div>
+ </div></aside></div>`;},
+
+create(){const d=S.draft||(S.draft={t:'',kind:'Free',price:'',date:'2026-09-19',time:'19:00',where:'',desc:'',img:'gamenight.jpg'});
+ if(S.more===undefined)S.more=true;
+ const rows=[];const K=d.kind;
+ if(K==='Sell tickets')rows.push(['ticket','Tickets and tiers','1 tier'],['ticket','Coupon codes','None']);
+ if(K!=='Ticket link')rows.push(['users','Capacity','No limit']);
+ rows.push(['cal','Repeats','Never'],['users','Co-hosts','Just you'],['comm','Post in a community','None'],['grid','Interests','None']);
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('x',21)}</button>
+  <div class="seg" style="margin:0;max-width:420px;flex:1">${['Link','Community','Venue'].map(t=>`<button class="${t==='Link'?'on':''}" data-go="${t==='Link'?'create':t==='Community'?'newcomm':'listvenue'}">${t}</button>`).join('')}</div>
+  <button class="btn sm grey" data-act="soon">Drafts · 2</button></div>
+ <div class="cols" style="margin-top:12px"><div>
+  <div class="hero" style="max-height:300px"><img src="${d.img}" alt="" style="max-height:300px">
+   <button class="bdg" style="left:auto;right:14px;bottom:14px;top:auto;font-size:13px;padding:9px 14px" data-act="soon">${ic('photo',16,'#fff',2)} Change flyer</button></div>
+  <input id="f-t" placeholder="Name your Link" value="${esc(d.t)}" style="border:0;outline:none;background:none;font-size:30px;font-weight:700;letter-spacing:-.6px;width:100%;margin-top:20px">
+  <div class="seg">${['Free','Sell tickets','Ticket link'].map(k=>`<button class="${K===k?'on':''}" data-act="kind" data-a="${k}">${k}</button>`).join('')}</div>
+  ${K==='Sell tickets'?`<div class="fld">${ic('ticket',21,'var(--o)')}<input placeholder="Price, like 15"></div>`:''}
+  ${K==='Ticket link'?`<div class="card pad" style="margin-top:12px"><b>Already listed somewhere?</b><div style="font-size:13.5px;color:var(--sub);margin-top:3px">Paste the Eventbrite, Posh or Luma link. We pull the flyer, date and price, and tickets stay on their site.</div><div class="fld"><input placeholder="https://"></div><button class="btn sm soft" style="margin-top:12px" data-act="soon">${ic('spark',17,'var(--o)')}Import details</button></div>`:''}
+  <div class="fld">${ic('cal',21,'var(--o)')}<input type="date" value="${d.date}"></div>
+  <div class="fld">${ic('clock',21,'var(--o)')}<input type="time" value="${d.time}"></div>
+  <div class="fld">${ic('pin',21,'var(--o)')}<input placeholder="Where" value="${esc(d.where)}"></div>
+  <div class="fld ta">${ic('spark',21,'var(--o)')}<textarea placeholder="What should people expect?">${esc(d.desc)}</textarea></div>
+  <button data-act="more" style="display:flex;align-items:center;gap:7px;padding:20px 2px 4px"><span class="flab" style="padding:0">More options</span><span style="display:inline-flex;transform:rotate(${S.more?'-90deg':'90deg'})">${ic('chev',14,'var(--faint)',2.6)}</span></button>
+  ${S.more?`<div class="list" style="margin-top:4px">${rows.map(([k,t,v])=>`<button class="li" data-act="soon">${ic(k,21,'var(--o)')}<span style="flex:1">${t}</span><span style="font-size:13.5px;color:var(--sub)">${v}</span>${ic('chev',17,'var(--faint)')}</button>`).join('')}${[['Accept donations'],['Allow plus-ones'],['Allow Maybe'],['Private Link']].map(([t])=>`<div class="li"><span style="flex:1">${t}</span><span style="width:44px;height:26px;border-radius:13px;background:var(--chip);display:block"></span></div>`).join('')}</div>`:''}
+  <div style="display:flex;gap:12px;margin-top:22px"><button class="btn grey" style="flex:1" data-act="soon">Preview</button><button class="btn" style="flex:2" data-act="postlink">Post Link</button></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn sm grey" data-act="soon">Save as draft</button></div>
+ </div><aside class="aside"><div class="asec"><h3>Need a space?</h3><div style="font-size:14px;line-height:1.5;color:var(--sub)">Book one of our venues and the address fills itself in.</div><button class="btn soft full" style="margin-top:14px" data-go="venues">Browse venues</button></div>
+ <div class="asec"><h3>Getting paid</h3><div style="font-size:14px;line-height:1.5;color:var(--sub)">You can post before setting up payouts. Connect a bank when you are ready to sell.</div><button class="btn grey full" style="margin-top:14px" data-go="payouts">Set up payouts</button></div></aside></div>`;},
+
+newcomm(){return `<div class="top"><button class="iconbtn" data-act="back">${ic('x',21)}</button><div class="seg" style="margin:0;max-width:420px;flex:1">${['Link','Community','Venue'].map(t=>`<button class="${t==='Community'?'on':''}" data-go="${t==='Link'?'create':t==='Community'?'newcomm':'listvenue'}">${t}</button>`).join('')}</div><div style="width:100px"></div></div>
+ <div style="max-width:640px"><div class="hero" style="max-height:200px"><img src="hike.jpg" alt="" style="max-height:200px"></div>
+ <input placeholder="Name your community" style="border:0;outline:none;background:none;font-size:28px;font-weight:700;width:100%;margin-top:20px">
+ <div class="fld">${ic('pin',21,'var(--o)')}<input placeholder="Area, like South LA"></div>
+ <div class="fld ta">${ic('spark',21,'var(--o)')}<textarea placeholder="Who is it for and what do you do together?"></textarea></div>
+ <div class="flab">What's it about</div>
+ <div class="chiprow" style="margin-top:10px">${['Outdoors','Game Night','Faith','Fitness','Nightlife','Networking','Food','Art','Music'].map(x=>`<button class="chiprow"><span style="font-size:14px;padding:9px 16px">${x}</span></button>`).join('')}</div>
+ <button class="btn full" style="margin-top:24px" data-act="soon">Create community</button>
+ <div style="font-size:13.5px;color:var(--sub);text-align:center;margin-top:12px">Join rules, co-leaders and the welcome post come next, after it exists.</div></div>`;},
+
+listvenue(){return `<div class="top"><button class="iconbtn" data-act="back">${ic('x',21)}</button><div class="seg" style="margin:0;max-width:420px;flex:1">${['Link','Community','Venue'].map(t=>`<button class="${t==='Venue'?'on':''}" data-go="${t==='Link'?'create':t==='Community'?'newcomm':'listvenue'}">${t}</button>`).join('')}</div><div style="width:100px"></div></div>
+ <div style="max-width:640px"><div class="hero" style="max-height:220px"><img src="vn5.jpg" alt="" style="max-height:220px"></div>
+ <input placeholder="Name your space" style="border:0;outline:none;background:none;font-size:28px;font-weight:700;width:100%;margin-top:20px">
+ <div class="fld">${ic('pin',21,'var(--o)')}<input placeholder="Neighborhood, like Leimert Park"></div>
+ <div class="chiprow" style="margin-top:12px">${['Event space','Loft','Rooftop','Studio','Lounge','Backyard'].map((x,i)=>`<span style="font-size:14px;padding:9px 16px;${i===0?'background:var(--o);color:#fff':''}">${x}</span>`).join('')}</div>
+ <div class="list">${[['Guests','60'],['Price per hour','$75'],['Minimum','2 hr']].map(([t,v])=>`<div class="li"><span style="flex:1">${t}</span><b>${v}</b></div>`).join('')}</div>
+ <button class="btn full" style="margin-top:22px" data-act="soon">Submit listing</button>
+ <div style="font-size:13.5px;color:var(--sub);text-align:center;margin-top:12px">We review every listing, usually within a day. You approve each booking.</div></div>`;},
+
+inbox(){const K=[['The Good Company Collective','gamenight.jpg','Good morning collective. Who all is going tonight?','19m',1],['Dee','dee0.jpg','Are you pulling up to the hike Saturday?','1h',1],['Inland Empire Community','ie.jpg','Anybody going to game night Friday?','12h',1],['Erin Wilson','av_erin.jpg',"Shared a Link: Oh My Gourd, It's Fall!",'15h',0],['Bible Study 9/8','ch_bible.jpg','Welcome! Let the chat know what time you are pulling up.','2d',0]];
+ return topbar(false)+`<h1 class="h1">Inbox</h1>
+ <div class="cols" style="margin-top:18px"><div>
+ <div class="list" style="margin-top:0">${K.map(([n,i,m,t,u])=>`<button class="li" data-act="soon"><img src="${i}" alt="" style="width:52px;height:52px;border-radius:26px;object-fit:cover"><span style="flex:1;min-width:0"><span style="display:block;font-weight:${u?700:600}">${esc(n)}</span><span style="display:block;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m)}</span></span><span style="font-size:12.5px;color:var(--sub)">${t}</span>${u?'<span style="width:9px;height:9px;border-radius:5px;background:var(--o)"></span>':''}</button>`).join('')}</div>
+ </div><aside class="aside"><div class="asec"><h3>Activity</h3>
+ ${[['dee','sent you a message','1h'],['erin','invited you to Oh My Gourd','15h'],['jen','liked your post','1d'],['lyssa','accepted your friend request','2d']].map(([k,t,tm])=>`<div class="arow"><img src="${people[k].img}" alt="" style="border-radius:21px"><span style="flex:1"><span class="t">${esc(people[k].name)}</span><span class="s">${t}</span></span><span style="font-size:12px;color:var(--faint)">${tm}</span></div>`).join('')}
+ </div></aside></div>`;},
+
+profile(id){const u=people[id];const own=id==='me';
+ const AF={me:['ybo'],dee:['ybo','bls'],erin:['supper'],jen:['ybo','mgla'],carla:['bls'],jelani:['ybo','ie'],karaoke:['blackout'],ryz:['mgla'],lyssa:['bls'],simi:[]};
+ const cs=(AF[id]||[]).map(cm).filter(Boolean);
+ const ps=S.ps.filter(p=>p.by===id);
+ const links=own?S.ev.filter(e=>S.going[e.id]):S.ev.filter(e=>e.host===id);
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button><div style="flex:1"></div>${own?`<button class="iconbtn" data-go="settings">${ic('gear',20)}</button>`:''}</div>
+ <div style="display:flex;align-items:center;gap:26px;margin-top:10px">
+  <img src="${u.img}" alt="" style="width:124px;height:124px;border-radius:62px;object-fit:cover;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--o)">
+  <div style="flex:1"><div style="font-size:30px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:10px">${esc(u.name)}${vtick(id)}${bdg(id)}</div>
+  <div style="font-size:14.5px;color:var(--o);font-weight:600">IG @${u.h}</div>
+  ${u.bio?`<div style="font-size:15px;margin-top:8px;max-width:62ch">${esc(u.bio)}</div>`:''}
+  <div style="display:flex;gap:10px;margin-top:14px">${own?`<button class="btn grey" data-act="soon">Edit profile</button><button class="btn grey" data-act="share">Share profile</button>`:`<button class="btn" data-act="soon">Add friend</button><button class="btn grey" data-act="soon">Message</button>`}</div></div>
+ </div>
+ ${cs.length?`<div class="eyebrow"><i></i>Where you will find them</div><div class="grid g3" style="margin-top:12px">${cs.map(c=>`<button class="card" style="display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left" data-go="community" data-a="${c.id}"><img src="${c.lg}" alt="" style="width:48px;height:48px;border-radius:24px;object-fit:cover"><span><span style="display:block;font-weight:700">${esc(c.n)}</span><span style="display:block;font-size:13px;color:var(--sub)">${c.m} members</span></span></button>`).join('')}</div>`:''}
+ <div class="tabsbar"><button class="on">Photos</button><button data-act="soon">Links · ${links.length}</button><button data-act="soon">Posts · ${ps.length}</button></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:18px">${(u.photos||[u.img]).map(p=>`<img src="${p}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px">`).join('')}</div>`;},
+
+wallet(){return topbar(false)+`<h1 class="h1">Tickets</h1>
+ ${S.wallet.length?`<div class="grid g3" style="margin-top:20px">${S.wallet.map(w=>{const e=ev(w.ev);return `<div class="card pad"><div style="display:flex;gap:14px;align-items:center"><img src="${e.img}" alt="" style="width:64px;height:64px;border-radius:14px;object-fit:cover"><div><b>${esc(e.t)}</b><div style="font-size:13px;color:var(--sub)">${esc(e.when)}</div></div></div><div style="margin-top:14px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;height:90px">${Array.from({length:100},(_,i)=>`<span style="background:${(i*7%5)<2?'var(--ink)':'transparent'};border-radius:1px"></span>`).join('')}</div><div style="font-size:13px;color:var(--sub);text-align:center;margin-top:8px">Show this at the door</div><button class="btn grey full" style="margin-top:12px" data-act="soon">Request a refund</button></div>`;}).join('')}</div>`
+ :`<div class="empty">No tickets yet. Buy one and it shows up here.</div>`}`;},
+
+hosting(){return topbar(false)+`<h1 class="h1">Hosting tools</h1><div class="sub">Everything for the Links you run.</div>
+ <div class="grid g3" style="margin-top:22px">${[['spark','Sales','Tiers, coupons and revenue','soon'],['grid','Stats','Views, saves, shares, conversion','soon'],['ticket','Check in guests','Scan tickets at the door','soon'],['ticket','Refunds','Nothing waiting on you','soon'],['bank','Payouts','Get your money','payouts'],['share','Boost','$50 for top of Home for 3 days','soon']].map(([k,t,d,g])=>`<button class="card pad" style="text-align:left" ${g==='soon'?'data-act="soon"':`data-go="${g}"`}>${ic(k,24,'var(--o)')}<div style="font-size:17px;font-weight:700;margin-top:10px">${t}</div><div style="font-size:13.5px;color:var(--sub)">${d}</div></button>`).join('')}</div>`;},
+
+payouts(){return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button></div>
+ <h1 class="h1">Payouts</h1>
+ <div class="cols" style="margin-top:20px"><div>
+ <div class="grid g3" style="margin-top:0">
+  <div class="card pad"><div style="font-size:13px;color:var(--sub)">Available</div><div style="font-size:30px;font-weight:700">$1240</div></div>
+  <div class="card pad"><div style="font-size:13px;color:var(--sub)">Pending</div><div style="font-size:30px;font-weight:700">$305</div><div style="font-size:12.5px;color:var(--sub)">clears in 2 days</div></div>
+ </div>
+ <button class="btn full" style="margin-top:16px;max-width:420px" data-act="soon">Pay out $1240</button>
+ <div class="rule"></div><div class="eyebrow"><i></i>Where it came from</div>
+ <div class="list">${[['ticket','Ticket sales','$2060',''],['users','Community memberships','$180',''],['ticket','Refunds you gave back','-$27','var(--bad)'],['bank','Paid out already','-$820','var(--sub)']].map(([k,t,v,c])=>`<div class="li">${ic(k,20,'var(--o)')}<span style="flex:1">${t}</span><b style="${c?'color:'+c:''}">${v}</b></div>`).join('')}</div>
+ <div style="font-size:13px;color:var(--sub);margin-top:12px">JoinLinks keeps 5% of paid tickets. Free RSVPs and donations cost you nothing.</div>
+ </div><aside class="aside"><div class="asec"><h3>Payout method</h3><div class="arow"><span style="width:42px;height:42px;border-radius:12px;background:var(--chip);display:flex;align-items:center;justify-content:center">${ic('bank',20,'var(--o)')}</span><span style="flex:1"><span class="t">Bank x9282</span><span class="s">Free · 1 to 3 days</span></span></div><button class="btn grey full" style="margin-top:10px" data-act="soon">Change</button></div></aside></div>`;},
+
+settings(){const li=(k,t,extra,go)=>`<button class="li" ${go?`data-go="${go}"`:'data-act="soon"'}>${ic(k,21,'var(--o)')}<span style="flex:1">${t}</span>${extra||''}${ic('chev',17,'var(--faint)')}</button>`;
+ return topbar(false)+`<h1 class="h1">Settings</h1>
+ <div style="max-width:640px"><div class="list">
+ ${li('spark','Update my algorithm')}${li('ticket','Tickets','','wallet')}${li('spark','JoinLinks+')}${li('check2','Get verified')}${li('tools','Hosting tools','','hosting')}
+ </div>
+ <div class="flab">Appearance</div>
+ <div class="seg">${[['light','Light'],['dark','Dark'],['system','System']].map(([k,t])=>`<button class="${S.theme===k?'on':''}" data-act="settheme" data-a="${k}">${t}</button>`).join('')}</div>
+ <div class="list">${li('bell','Notifications')}${li('users','Account and privacy')}${li('users','Blocked people')}${li('spark','Help')}</div>
+ <div style="display:flex;justify-content:space-between;padding:24px 4px"><button style="color:var(--o);font-weight:600" data-act="soon">Admin panel</button><button style="color:var(--sub)" data-act="reset">Reset the demo</button></div></div>`;},
+
+map(){const es=S.ev.slice(0,6);const L=[[6,16],[34,8],[58,26],[14,46],[46,58],[8,70]];
+ return `<div class="top"><button class="iconbtn" data-act="back">${ic('back',21)}</button><button class="btn sm grey" data-go="home">${ic('feed',17)}List view</button><div style="flex:1"></div><button class="btn sm grey" data-act="soon">Filter</button></div>
+ <div style="position:relative;height:72vh;border-radius:26px;overflow:hidden;background:#E4ECE1;margin-top:6px">
+ <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0"><path d="M0 34 L100 26 M24 0 L32 100 M66 0 L74 100 M0 66 L100 76" stroke="#fff" stroke-width="3.4" fill="none"/><path d="M0 34 L100 26 M24 0 L32 100 M66 0 L74 100" stroke="#F6D9A6" stroke-width="1.1" fill="none"/></svg>
+ ${es.map((e,i)=>`<button style="position:absolute;left:${L[i][0]}%;top:${L[i][1]}%;display:flex;align-items:center;gap:9px;background:var(--card);border-radius:18px;padding:6px 14px 6px 6px;box-shadow:var(--shadow2);max-width:250px" data-go="event" data-a="${e.id}"><img src="${e.img}" alt="" style="width:34px;height:34px;border-radius:10px;object-fit:cover"><span style="text-align:left;min-width:0"><span style="display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px">${esc(e.t)}</span><span style="display:block;font-size:12px;color:var(--sub)">${price(e)}</span></span></button>`).join('')}
+ </div>`;}
+};
+
+/* ---------- actions ---------- */
+const A={
+ back(){back();},
+ close(){closeModal();},
+ soon(){say('Wired up in the mobile prototype');},
+ filter(a){if(a==='Near me'&&!S.loc){S.loc=1;say('Showing Links, posts, communities and venues near Inglewood');}S.filter=a;render();},
+ save(a){S.saved[a]=!S.saved[a];render();say(S.saved[a]?'Saved':'Removed');},
+ like(a){S.liked[a]=!S.liked[a];render();},
+ join(a){const c=cm(a);c.joined=!c.joined;render();say(c.joined?'You are in '+c.n:'Left '+c.n);},
+ cmenu(a){const c=cm(a);
+  modal(`<h3>${esc(c.n)}</h3><div class="list">
+  <button class="li" data-act="share">${ic('share',21)}<span style="flex:1">Share this community</span></button>
+  <button class="li" data-act="soon">${ic('bell',21)}<span style="flex:1">Mute notifications</span></button>
+  <button class="li" data-act="soon" style="color:var(--bad)">${ic('users',21,'var(--bad)')}<span style="flex:1">Report</span></button>
+  <button class="li" data-act="leavecomm" data-a="${a}" style="color:var(--bad)">${ic('x',21,'var(--bad)')}<span style="flex:1">Leave community</span></button></div>`);},
+ leavecomm(a){const c=cm(a);c.joined=false;closeModal();render();say('You left '+c.n);},
+ joinask(a){const c=cm(a);
+  modal(`<div style="display:flex;align-items:center;gap:13px"><img src="${c.lg}" alt="" style="width:48px;height:48px;border-radius:24px;object-fit:cover"><span style="flex:1"><b style="display:block;font-size:18px">${esc(c.n)}</b><span style="font-size:13.5px;color:var(--sub)">${c.m} members · ${esc(c.area)}</span></span></div>
+  <div style="font-size:14px;color:var(--sub);margin-top:10px">Two quick questions so the leaders know who is walking in.</div>
+  <div class="flab">What made you want to join?</div><div class="fld"><input id="jq0" placeholder="Type your answer"></div>
+  <div class="flab">How did you hear about us?</div><div class="fld"><input id="jq1" placeholder="Type your answer"></div>
+  <button class="btn full" style="margin-top:16px" data-act="joindone" data-a="${a}">Join</button>
+  <div style="font-size:12.5px;color:var(--sub);text-align:center;margin-top:10px">You can leave any time.</div>`);},
+ joindone(a){const v=(document.getElementById('jq0')||{}).value||'';if(!v.trim())return say('Answer the first one and you are in');
+  const c=cm(a);c.joined=true;closeModal();render();say('You are in '+c.n);},
+ going(a){S.going[a]=!S.going[a];render();say(S.going[a]?"You're going. Invite your people.":'RSVP removed');},
+ kind(a){S.draft.kind=a;render();},
+ more(){S.more=!S.more;render();},
+ theme(){S.theme=S.theme==='dark'?'light':S.theme==='light'?'system':'dark';applyTheme();render();say('Appearance: '+S.theme);},
+ settheme(a){S.theme=a;applyTheme();closeModal();render();say('Appearance: '+a);},
+ share(){modal(`<h3>Share</h3><div style="color:var(--sub);font-size:14px">Send it to people here, or out to Instagram and Messages.</div>
+  <div style="display:flex;gap:10px;margin-top:18px">${[['Post to feed','var(--o)'],['Instagram Story','linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)'],['Copy link','var(--chip)'],['More','var(--chip)']].map(([t,b])=>`<button style="flex:1;text-align:center" data-act="close"><span style="display:block;width:56px;height:56px;border-radius:28px;background:${b};margin:0 auto 8px"></span><span style="font-size:12.5px;font-weight:600">${t}</span></button>`).join('')}</div>
+  <button class="li" style="border-radius:16px;border:1px solid var(--line);margin-top:18px" data-act="close">${ic('users',21,'var(--o)')}<span style="flex:1"><b style="display:block">Invite from your contacts</b><span style="font-size:13px;color:var(--sub)">Text people who are not on JoinLinks yet</span></span></button>
+  <div class="flab">Send to</div><div style="display:flex;gap:14px;margin-top:10px;overflow-x:auto">${['dee','jelani','erin','carla','lyssa','simi','jen'].map(k=>`<button style="flex:0 0 62px;text-align:center" data-act="close"><img src="${people[k].img}" alt="" style="width:54px;height:54px;border-radius:27px;object-fit:cover;margin:0 auto"><span style="display:block;font-size:12px;margin-top:6px">${esc(people[k].name.split(' ')[0])}</span></button>`).join('')}</div>`);},
+ comments(a){const p=S.ps.find(x=>x.id===a);modal(`<h3>Comments</h3>${p.com.length?p.com.map(c=>`<div style="display:flex;gap:12px;margin-top:16px"><img src="${(people[c.by]||people.me).img}" alt="" style="width:38px;height:38px;border-radius:19px;object-fit:cover"><div><b style="font-size:14px">${esc((people[c.by]||people.me).name)}</b><div style="font-size:14.5px">${esc(c.t)}</div></div></div>`).join(''):'<div style="color:var(--sub);font-size:14px;margin-top:10px">No comments yet.</div>'}<div class="fld"><input placeholder="Add a comment"></div><button class="btn full" style="margin-top:14px" data-act="close">Post</button>`);},
+ buy(a){const e=ev(a);modal(`<h3>${esc(e.t)}</h3><div style="color:var(--sub);font-size:14px">${esc(e.when)}</div>
+  <div class="list">${e.tiers.map(t=>`<div class="li"><span style="flex:1"><b style="display:block">${esc(t.n)}${t.locked?' 🔒':''}</b><span style="font-size:13px;color:var(--sub)">${t.p?'$'+t.p:'Free'}${t.locked?' · needs a code':''}</span></span><span style="font-size:15px">−  1  +</span></div>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;margin-top:16px;font-size:15px"><span style="color:var(--sub)">Total with 5% fee</span><b>$${(Math.min(...e.tiers.map(t=>t.p))*1.05+0.99).toFixed(2)}</b></div>
+  <button class="btn full" style="margin-top:16px" data-act="paid" data-a="${a}">Pay now</button>`);},
+ paid(a){const e=ev(a);S.wallet.push({id:'w'+Date.now(),ev:a});closeModal();S.going[a]=true;go('wallet');say('You are in. Your ticket is in Tickets.');},
+ book(a){const v=vn(a);modal(`<h3>Request sent</h3><div style="font-size:15px;color:var(--sub);margin-top:6px">${esc(v.n)} usually answers within a day. You are not charged until they say yes.</div><button class="btn full" style="margin-top:18px" data-act="close">Got it</button>`);},
+ support(a){const c=cm(a);modal(`<h3>${c.money.mode==='Paid'?'Join '+c.n:'Chip in monthly'}</h3><div style="font-size:14.5px;color:var(--sub);margin-top:6px">Goes to the organizer, not to JoinLinks. Stop any time.</div><div style="display:flex;gap:10px;margin-top:18px">${[3,5,10,25].map(x=>`<button class="btn grey" style="flex:1" data-act="close">$${x}</button>`).join('')}</div>`);},
+ donate(){A.support(cur()[1]&&ev(cur()[1]).comm||'ybo');},
+ msghost(){say('Opens a direct message with the host');},
+ compose(){const a=S.aud||(S.aud={c:null,who:'Anyone'});const c=a.c&&cm(a.c);
+  modal(`<h3>New post</h3>
+  <div class="fld ta" style="margin-top:14px"><textarea id="p-body" placeholder="What's the move?"></textarea></div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+   <button data-act="audpick" style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;padding:8px 12px 8px 8px;border-radius:22px;background:var(--chip)">
+    ${c?`<img src="${c.lg}" alt="" style="width:28px;height:28px;border-radius:14px;object-fit:cover">`:`<span style="width:28px;height:28px;border-radius:14px;background:var(--ol);display:flex;align-items:center;justify-content:center;flex:0 0 28px">${ic('globe',16,'var(--o)',2.2)}</span>`}
+    <span style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c?esc(c.n):'Everyone on JoinLinks'}</span>
+    ${c?`<span class="badge" style="flex:0 0 auto;background:${a.who==='Members'?'var(--warnl)':'var(--goodl)'};color:${a.who==='Members'?'var(--warn)':'var(--good)'}">${a.who==='Members'?'MEMBERS ONLY':'ANYONE'}</span>`:''}
+    <span style="display:inline-flex;transform:rotate(90deg);flex:0 0 auto">${ic('chev',14,'var(--faint)',2.4)}</span></button>
+   <button class="btn" style="flex:0 0 auto;padding:0 24px" data-act="postit">Post</button></div>
+  <div style="display:flex;gap:10px;margin-top:12px"><button class="btn grey" style="flex:1" data-act="soon">${ic('photo',18)}Photo</button><button class="btn grey" style="flex:1" data-act="soon">Attach a Link</button></div>`);},
+ audpick(){const a=S.aud||{c:null,who:'Anyone'};const mine=S.cm.filter(c=>c.mine||c.joined);
+  modal(`<h3>Who sees this?</h3><div style="font-size:14px;color:var(--sub);margin-top:4px">Post it to the whole app, or into one of your communities.</div>
+  <div class="list"><button class="li" data-act="audset" data-a="|Anyone">${ic('globe',21,'var(--o)')}<span style="flex:1"><b style="display:block;${!a.c?'color:var(--o)':''}">Everyone on JoinLinks</b><span style="font-size:13px;color:var(--sub)">Shows on the main feed</span></span>${!a.c?ic('check',19,'var(--o)',2.6):''}</button></div>
+  <div class="flab">Your communities</div>
+  <div class="list">${mine.map(c=>`<div class="li" style="flex-direction:column;align-items:stretch;gap:11px"><div style="display:flex;align-items:center;gap:12px"><img src="${c.lg}" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover"><span style="flex:1"><b style="display:block">${esc(c.n)}</b><span style="font-size:13px;color:var(--sub)">${c.m} members</span></span></div>
+   <div style="display:flex;gap:9px"><button class="btn sm ${a.c===c.id&&a.who==='Members'?'':'grey'}" style="flex:1" data-act="audset" data-a="${c.id}|Members">${ic('lock',15)}Members only</button><button class="btn sm ${a.c===c.id&&a.who==='Anyone'?'':'grey'}" style="flex:1" data-act="audset" data-a="${c.id}|Anyone">${ic('globe',15)}Anyone</button></div></div>`).join('')}</div>
+  <div style="font-size:13px;color:var(--sub);line-height:1.5;margin-top:14px">Members only stays inside the community and on the feeds of people who joined. Anyone means it shows up for people who are not in it yet, with the community name attached.</div>`);},
+ audset(a){const [c,who]=a.split('|');S.aud={c:c||null,who};A.compose();},
+ postit(){const b=(document.getElementById('p-body')||{}).value||'';if(!b.trim())return say('Write something first');
+  const a=S.aud||{c:null,who:'Anyone'};
+  S.ps.unshift({id:'m'+Date.now(),by:'me',time:'now',body:b.trim(),likes:0,com:[],comm:a.c||null,who:a.c?a.who:null,f:true});
+  S.aud={c:null,who:'Anyone'};closeModal();go('feed');
+  say(a.c?(a.who==='Members'?'Posted to '+cm(a.c).n+', members only':'Posted, tagged '+cm(a.c).n):'Posted');},
+ story(a){modal(`<div style="text-align:center"><div style="font-size:13px;color:var(--sub)">Story from</div><h3 style="margin-top:2px">${esc(a)}</h3><div style="font-size:14.5px;color:var(--sub);margin-top:8px">Stories are grouped by the Link, community or venue they were shot at, so a brand new user always has something to tap.</div><button class="btn full" style="margin-top:18px" data-act="close">Close</button></div>`);},
+ addstory(){say('Pick a photo, then attach the Link you are at');},
+ postlink(){const t=(document.getElementById('f-t')||{}).value;if(!t)return say('Give your Link a name');say('Posted. Share it with your people.');go('home');},
+ menu(){modal(`<div style="display:flex;align-items:center;gap:14px"><img src="${people.me.img}" alt="" style="width:56px;height:56px;border-radius:28px;object-fit:cover"><div style="flex:1"><b style="font-size:18px">${esc(people.me.name)}</b><div style="font-size:13.5px;color:var(--sub)">@${people.me.h}</div></div><button class="btn sm grey" data-go="profile" data-a="me">View profile</button></div>
+  <div class="list">${[['ticket','Tickets','wallet'],['tools','Hosting tools','hosting'],['gear','Settings','settings'],['spark','Help','']].map(([k,t,g])=>`<button class="li" ${g?`data-go="${g}"`:'data-act="soon"'}>${ic(k,21,'var(--o)')}<span style="flex:1">${t}</span>${ic('chev',17,'var(--faint)')}</button>`).join('')}</div>
+  <div class="flab">Appearance</div><div class="seg">${[['light','Light'],['dark','Dark'],['system','System']].map(([k,t])=>`<button class="${S.theme===k?'on':''}" data-act="settheme" data-a="${k}">${t}</button>`).join('')}</div>
+  <button class="btn grey full" style="margin-top:18px" data-act="close">Close</button>`);},
+ search(){modal(`<h3>Search</h3><div class="fld"><input placeholder="Try game night, hike, Leimert" autofocus></div><div class="flab">Popular right now</div><div class="chiprow" style="margin-top:10px">${['Game night','Hikes','Day party','Brunch','Networking'].map(x=>`<button data-act="close"><span style="font-size:14px;padding:9px 16px">${x}</span></button>`).join('')}</div>`);},
+ reset(){fresh();applyTheme();go('home');say('Fresh account');}
+};
+
+/* ---------- render ---------- */
+function render(){
+ document.getElementById('rail').innerHTML=rail();
+ const [n,a,tab]=cur();
+ document.getElementById('main').innerHTML=V[n]?V[n](a,tab):V.home();
+}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');const t=e.target.closest('[data-act]');
+ if(t&&(!g||t.contains(g)===false&&t!==g||g.contains(t))){const k=t.dataset.act;if(A[k]){e.preventDefault();e.stopPropagation();A[k](t.dataset.a);return;}}
+ if(g){e.preventDefault();const tb=g.dataset.tab;if(tb){stack[stack.length-1]=['community',g.dataset.a,tb];render();return;}go(g.dataset.go,g.dataset.a);}
+});
+applyTheme();render();
+})();
+</script>

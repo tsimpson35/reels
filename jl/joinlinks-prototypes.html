@@ -1,0 +1,71 @@
+<title>JoinLinks Prototypes</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#F3EFEC;--ink:#1B1716;--sub:#72675F;--line:#E2D9D2;--card:#FFFFFF;--o:#D95A1E;--ol:#FBE3D4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171413;--ink:#F2ECE8;--sub:#A89C94;--line:#2E2826;--card:#221E1C;--o:#F07A3E;--ol:#3A2115}}
+:root[data-theme="dark"]{--bg:#171413;--ink:#F2ECE8;--sub:#A89C94;--line:#2E2826;--card:#221E1C;--o:#F07A3E;--ol:#3A2115}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100dvh;height:100dvh;background:var(--bg);color:var(--ink);font-family:Poppins,"Trebuchet MS",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{flex:0 0 auto;position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand img{width:26px;height:26px;display:block}
+.brand b{font-size:16px;letter-spacing:-.3px;white-space:nowrap}
+.tabs{display:flex;gap:3px;padding:4px;background:var(--bg);border-radius:16px;margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{padding:9px 18px;border-radius:12px;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.tabs button.on{background:var(--card);color:var(--o);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.note{flex:0 0 auto;font-size:13px;color:var(--sub);padding:9px 18px;border-bottom:1px solid var(--line);background:var(--card)}
+.note b{color:var(--ink);font-weight:600}
+main{flex:1 1 auto;min-height:0;position:relative;background:var(--bg)}
+body.phone main{display:flex;align-items:center;justify-content:center;padding:18px 12px;overflow:auto}
+body.phone iframe{position:static;width:390px;max-width:100%;height:100%;max-height:840px;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.08);background:#fff}
+@media(max-width:620px){body.phone main{padding:0}body.phone iframe{width:100%;height:100%;max-height:none;border-radius:0;box-shadow:none}}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(max-width:620px){
+ header{padding:10px 12px;gap:10px}
+ .brand b{display:none}
+ .tabs button{padding:8px 11px;font-size:12.5px}
+ header{flex-wrap:wrap}
+ .tabs{margin-left:0;width:100%}
+ .note{font-size:12px;padding:8px 12px}
+}
+</style>
+<header>
+  <span class="brand"><img src="logo.png" alt=""><b>JoinLinks prototypes</b></span>
+  <div class="tabs">
+    <button id="t-chg" class="on">What changed</button>
+    <button id="t-app">Mobile app</button>
+    <button id="t-web">Web app</button>
+    <button id="t-mob">Mobile web</button>
+    <button id="t-sys">Design system</button>
+  </div>
+</header>
+<div class="note" id="note"><b>What changed.</b> The app as it runs live today on the left, the new build on the right, with what came off and why.</div>
+<main><iframe id="fr" src="changes.html" title="JoinLinks prototype"></iframe></main>
+<script>
+(()=>{
+ const fr=document.getElementById('fr'),note=document.getElementById('note');
+ const A=document.getElementById('t-app'),W=document.getElementById('t-web'),M=document.getElementById('t-mob'),C=document.getElementById('t-chg'),Y=document.getElementById('t-sys');
+ const COPY={
+  app:'<b>Mobile app.</b> The full build: money, refunds, stories, host tools. Use the panel on the left to jump to any flow.',
+  web:'<b>Web app.</b> Desktop layout with a left rail. Open it on a phone and it becomes the mobile layout.',
+  mob:'<b>Mobile web.</b> The same web app at phone width. This is what someone gets opening joinlinks.app on their phone.',
+  sys:'<b>Design system.</b> Tokens, components, patterns, the screen map, the data model and the rules. This is the build spec for Matt.',
+  chg:'<b>What changed.</b> The app as it runs live today on the left, the new build on the right, with what came off and why.'
+ };
+ function show(k){
+  const src=(k==='web'||k==='mob')?'web.html':k==='chg'?'changes.html':k==='sys'?'system.html':'app.html';
+  if(!fr.src.endsWith(src))fr.src=src;
+  document.body.classList.toggle('phone',k==='mob');
+  note.innerHTML=COPY[k];
+  A.classList.toggle('on',k==='app');W.classList.toggle('on',k==='web');M.classList.toggle('on',k==='mob');C.classList.toggle('on',k==='chg');Y.classList.toggle('on',k==='sys');
+  try{localStorage.setItem('jl-tab',k)}catch(e){}
+ }
+ A.onclick=()=>show('app');W.onclick=()=>show('web');M.onclick=()=>show('mob');C.onclick=()=>show('chg');Y.onclick=()=>show('sys');
+ let start='chg';try{start=localStorage.getItem('jl-tab')||'chg'}catch(e){}
+ if(!['app','web','mob','chg','sys'].includes(start))start='chg';
+ show(start);
+})();
+</script>
