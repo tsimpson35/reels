@@ -53,8 +53,8 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1.5px solid var(--
   <div id="flows"></div>
 
   <div class="flow overall">
-    <h2>Anything else?</h2>
-    <textarea id="n_overall" placeholder="What would make you open this every day? What's missing?"></textarea>
+    <h2>Notes?</h2>
+    <textarea id="n_overall" placeholder=""></textarea>
   </div>
 
   <div class="send"><button class="btn" id="sendBtn">Send my notes</button></div>
@@ -94,7 +94,7 @@ const bind=()=>{
 document.getElementById('sendBtn').onclick=()=>{
   const lines=[`Tester: ${st.name||'(no name)'}`,`Version: ${me.name==='Terence'?'main':me.name}`,''];
   F.forEach((f,i)=>{lines.push(`${i+1}. ${f.t}${st['r_'+f.k]?' ['+st['r_'+f.k]+']':''}`);lines.push(st[f.k]||'(no notes)');lines.push('')});
-  lines.push('Anything else:');lines.push(st.overall||'(none)');
+  lines.push('Notes:');lines.push(st.overall||'(none)');
   location.href='mailto:terence@joinlinks.co?subject='+encodeURIComponent('JoinLinks 3.0 notes from '+(st.name||'a tester'))+'&body='+encodeURIComponent(lines.join('\n'));
 };
 </script>
