@@ -14,10 +14,10 @@
 /* ---------- app dark mode ---------- */
 :root[data-theme="dark"] .screen,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] #sh{
  --ink:#F3EEE9;--sub:#A79C94;--line:#2E2825;--bg:#141110;--chip:#272220;--card:#1D1917;--ol:#3E2417;--o:#F0803F;--good:#5CBE88;}
-:root[data-theme="dark"] .screen{background:#141110;color:#F3EEE9}
-:root[data-theme="dark"] .view{background:#141110!important;color:#F3EEE9}
+:root[data-theme="dark"] .screen{background:linear-gradient(180deg,#3E2016 0%,#2A1812 22%,#1A1311 45%,#141110 70%);color:#F3EEE9}
+:root[data-theme="dark"] .view{background:transparent!important;color:#F3EEE9}
 :root[data-theme="dark"] .row,:root[data-theme="dark"] .post,:root[data-theme="dark"] .comm,:root[data-theme="dark"] .flyer,:root[data-theme="dark"] .list,:root[data-theme="dark"] .mine,:root[data-theme="dark"] .sheet,:root[data-theme="dark"] .search,:root[data-theme="dark"] .ch-row,:root[data-theme="dark"] .att{background:#1D1917;color:#F3EEE9}
-:root[data-theme="dark"] .bar,:root[data-theme="dark"] .hdr{background:#141110;color:#F3EEE9}
+:root[data-theme="dark"] .bar,:root[data-theme="dark"] .hdr{background:transparent;color:#F3EEE9}
 :root[data-theme="dark"] .li{background:#1D1917;color:#F3EEE9;border-color:#2E2825}
 :root[data-theme="dark"] .li+.li{border-top-color:#2E2825}
 :root[data-theme="dark"] .nav{background:rgba(32,27,25,.86);border-color:#2E2825}
@@ -97,8 +97,8 @@ input,textarea,select{font:inherit;color:inherit}
 .sbtn.pri{background:var(--pgacc);border-color:var(--pgacc);color:#fff}
 .srow{display:flex;gap:8px;flex-wrap:wrap}
 .phone{width:414px;max-width:none;height:868px;border-radius:58px;padding:12px;background:#0E0C0B;box-shadow:0 30px 70px rgba(0,0,0,.28);flex-shrink:0;transform-origin:top center}
-.screen{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);isolation:isolate}
-.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--bg);scrollbar-width:none;padding-bottom:120px}
+.screen{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;background:linear-gradient(180deg,#F7D3BF 0%,#F5E0D4 22%,#F3ECE7 48%,var(--bg) 70%);color:var(--ink);isolation:isolate}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:transparent;scrollbar-width:none;padding-bottom:120px}
 .view::-webkit-scrollbar{display:none}
 .view.in{animation:slin .26s ease-out}
 .view.back{animation:slback .22s ease-out}
@@ -258,7 +258,7 @@ input,textarea,select{font:inherit;color:inherit}
 
 /* polish pass Nov 28 */
 :root:not([data-theme="dark"]) .view{background:radial-gradient(120% 38% at 50% 0%,#FBE3D6 0%,rgba(251,227,214,0) 70%),linear-gradient(#F6F1ED,#EFE9E4 60%)!important;background-attachment:local}
-:root:not([data-theme="dark"]) .bar,:root:not([data-theme="dark"]) .hdr{background:rgba(250,238,231,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+:root:not([data-theme="dark"]) .bar,:root:not([data-theme="dark"]) .hdr{background:transparent}
 .list{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 20px rgba(80,40,20,.06);border:1px solid rgba(165,57,28,.06)}
 .li{border-bottom-color:#F3EEEA}
 .li>svg:first-child{flex:0 0 36px;width:36px;height:36px;padding:7px;border-radius:12px;background:#FBEDE5;box-sizing:border-box}
@@ -270,7 +270,7 @@ input,textarea,select{font:inherit;color:inherit}
 [data-theme="dark"] .li>svg:first-child{background:#2A1C15}
 
 [data-theme="dark"] .view{background:radial-gradient(120% 38% at 50% 0%,rgba(165,57,28,.28) 0%,rgba(20,17,16,0) 70%),#141110!important}
-[data-theme="dark"] .bar,[data-theme="dark"] .hdr{background:rgba(24,18,16,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="dark"] .bar,[data-theme="dark"] .hdr{background:rgba(62,32,22,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 [data-theme="dark"] .list,[data-theme="dark"] .post{border-color:rgba(255,255,255,.05);box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .evbg{position:absolute;left:-40px;right:-40px;top:-40px;height:900px;background-size:cover;background-position:center;filter:blur(46px) saturate(1.8);opacity:.42;pointer-events:none;z-index:0}
 .sheetbody.ev .list{background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.7)}
