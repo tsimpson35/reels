@@ -114,5 +114,5 @@ document.getElementById('sendBtn').onclick=()=>{
   .catch(()=>{b.disabled=false;b.textContent='Send my notes';alert('That did not go through. Check your connection and try again.');});
 };
 </script>
-</body>
+<script>/*track*/try{const a=new URLSearchParams(location.search).get('as')||'someone';const k='jl_seen_notes_'+a;if(!localStorage.getItem(k)){localStorage.setItem(k,1);fetch('https://formsubmit.co/ajax/terence@joinlinks.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:a.charAt(0).toUpperCase()+a.slice(1)+' just opened the notes sheet',_template:'box',_captcha:'false',Who:a,Page:'notes',Device:navigator.userAgent})})}}catch(e){}</script></body>
 </html>
