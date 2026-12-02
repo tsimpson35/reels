@@ -44,7 +44,7 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1.5px solid var(--
 <div class="wrap">
   <div class="logo"><img src="logo.png" alt=""> JoinLinks 3.0</div>
   <h1>Help us test the new JoinLinks</h1>
-  <p class="lede">Eight quick things to try. Keep the prototype open in another tab. Try each one there, then come back here and tell us what felt off, confusing or great. Nothing you do in the prototype is real, so tap anything.</p>
+  <p class="lede">Try these in the prototype, then tell us how it went.</p>
   <div class="who" id="who"></div>
 
   <label class="f" for="name">YOUR NAME</label>
@@ -84,7 +84,7 @@ const F=[
 ];
 const KEY='jl3notes_'+as;let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-document.getElementById('flows').innerHTML=F.map((f,i)=>`<section class="flow"><div class="top"><span class="num">${i+1}</span><h2>${f.t}</h2></div><ol>${f.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><span class="chips" role="group" aria-label="How did it go">${['Easy','Okay','Confusing'].map(c=>`<button class="chip" data-k="${f.k}" data-v="${c}">${c}</button>`).join('')}</span></div><textarea id="n_${f.k}" placeholder="What happened? What felt off or great?"></textarea></section>`).join('');
+document.getElementById('flows').innerHTML=F.map((f,i)=>`<section class="flow"><div class="top"><span class="num">${i+1}</span><h2>${f.t}</h2></div><div class="row"><span class="chips" role="group" aria-label="How did it go">${['Easy','Okay','Confusing'].map(c=>`<button class="chip" data-k="${f.k}" data-v="${c}">${c}</button>`).join('')}</span></div><textarea id="n_${f.k}" placeholder="What happened? What felt off or great?"></textarea></section>`).join('');
 const bind=()=>{
   document.getElementById('name').value=st.name||'';
   document.getElementById('name').oninput=e=>{st.name=e.target.value;save()};
