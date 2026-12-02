@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test JoinLinks 3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6EFEA;--card:#fff;--ink:#1A1412;--mute:#7A6F68;--line:#EADFD7;--brand:#A5391C;--soft:#F6DED3;--ok:#1B7F4B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 80px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo img{height:30px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.5px;margin:22px 0 8px;text-wrap:balance}
+.lede{color:var(--mute);font-size:15px;line-height:1.55;margin:0 0 18px}
+.who{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;margin-bottom:22px}
+.who img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--mute)}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--mute);margin:0 0 6px}
+input.name{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font:inherit;font-size:15px;background:var(--card);color:var(--ink);margin-bottom:22px}
+.flow{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(80,40,20,.05)}
+.flow .top{display:flex;align-items:center;gap:12px}
+.num{flex:0 0 34px;height:34px;border-radius:17px;background:var(--soft);color:var(--brand);font-weight:800;display:flex;align-items:center;justify-content:center}
+.flow h2{font-size:18px;margin:0;line-height:1.25}
+.flow ol{margin:12px 0 14px;padding-left:20px;color:#3d3430;font-size:14.5px;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:20px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.soft{background:var(--soft);color:var(--brand)}
+.btn:focus-visible,.chip:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #E8692E;outline-offset:2px}
+.chips{display:flex;gap:6px}
+.chip{height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea{width:100%;min-height:84px;border-radius:14px;border:1.5px solid var(--line);padding:12px 14px;font:inherit;font-size:14.5px;resize:vertical;background:#FCFAF8;color:var(--ink)}
+.overall h2{font-size:18px;margin:0 0 10px}
+.send{position:sticky;bottom:14px;margin-top:18px;display:flex;justify-content:center}
+.send .btn{height:52px;padding:0 28px;font-size:16px;box-shadow:0 10px 24px rgba(165,57,28,.3)}
+.saved{font-size:12px;color:var(--mute);text-align:center;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .1s}.btn:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="logo.png" alt=""> JoinLinks 3.0</div>
+  <h1>Help us test the new JoinLinks</h1>
+  <p class="lede">Eight quick things to try. Keep the prototype open in another tab. Try each one there, then come back here and tell us what felt off, confusing or great. Nothing you do in the prototype is real, so tap anything.</p>
+  <div class="who" id="who"></div>
+
+  <label class="f" for="name">YOUR NAME</label>
+  <input class="name" id="name" placeholder="So we know who said what" autocomplete="name">
+
+  <div id="flows"></div>
+
+  <div class="flow overall">
+    <h2>Anything else?</h2>
+    <textarea id="n_overall" placeholder="What would make you open this every day? What's missing?"></textarea>
+  </div>
+
+  <div class="send"><button class="btn" id="sendBtn">Send my notes</button></div>
+  <div class="saved" id="saved">Your notes save on this phone as you type.</div>
+</div>
+<script>
+const P={
+  v3:{file:'v3.html',name:'Terence',img:'terence.jpg',sub:''},
+  diion:{file:'diion.html',name:'Diion',img:'img/diion.jpg',sub:'You are signed in as Diion'},
+  ron:{file:'ron.html',name:'Ron',img:'img/ron.jpg',sub:'You are signed in as Ron'},
+  daveon:{file:'daveon.html',name:'Daveon M',img:'img/daveon.jpg',sub:'You are signed in as Daveon'}
+};
+const as=(new URLSearchParams(location.search).get('as')||'v3').toLowerCase();
+const me=P[as]||P.v3;
+const link=(S,stack)=>me.file+'#'+encodeURIComponent(JSON.stringify({S:Object.assign({pillSeen:1},S),stack}));
+document.getElementById('who').innerHTML=`<img src="${me.img}" alt=""><div><b>${me.name==='Terence'?'JoinLinks 3.0 test notes':'Testing as '+me.name}</b><span>${me.sub?me.sub+". ":""}<a href="${link({},[['home']])}" style="color:#A5391C;font-weight:600">Open the full prototype</a></span></div>`;
+const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal'}[as]||'ybo';
+const F=[
+ {k:'login',t:'Log in',steps:['Open the menu (three lines, top left) and tap Log out','Use the phone button and type any 10 digit number','Any code works. Finish setup and land on Home'],go:me.file+'#'+encodeURIComponent(JSON.stringify({S:{pillSeen:1,ob:null},stack:[['onboard',0]]}))},
+ {k:'link',t:'Create a Link',steps:['Tap the orange + at the bottom and pick Link','Add a name, a time and a place','Post it, then open it and share it'],go:link({},[['home'],['create','Link']])},
+ {k:'commpost',t:'Post to your community',steps:['Tap your photo (bottom right), then your communities, and open one you lead','Write a post or share a photo with the group','Check it shows up in the community feed'],go:link({},[['home'],['community',CM]])},
+ {k:'story',t:'Post a story',steps:['On Feed, tap Your story at the top left','Pick a photo and tap Aa to add a caption','Tap the arrow and share it to your story'],go:link({},[['home'],['stcam']])},
+ {k:'weekend',t:'Find something to do this weekend',steps:['Tap the search icon at the bottom to open Explore','Scroll Today, This Weekend, Mid Week','Open one that looks fun and tap Going'],go:link({xk:'Links'},[['explore']])},
+ {k:'community',t:'Find a community to join',steps:['In Explore, tap Communities','Scroll Trending, Fitness, Faith, Food','Join one, then find it from your profile (your photo, bottom right)'],go:link({xk:'Communities'},[['explore']])},
+ {k:'people',t:'Make a new friend',steps:['In Explore, tap People','Tap Add friend on someone new','Search a name like "Jelani" and send them a message'],go:link({xk:'People'},[['explore']])},
+ {k:'book',t:'Book a venue or a DJ',steps:['Tap the three lines at the top left, then Marketplace','Tap the search icon and type what you need, like "DJ"','Open one and tap Submit an Offer'],go:link({},[['home']])}
+];
+const KEY='jl3notes_'+as;let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+document.getElementById('flows').innerHTML=F.map((f,i)=>`<section class="flow"><div class="top"><span class="num">${i+1}</span><h2>${f.t}</h2></div><ol>${f.steps.map(s=>`<li>${s}</li>`).join('')}</ol><div class="row"><span class="chips" role="group" aria-label="How did it go">${['Easy','Okay','Confusing'].map(c=>`<button class="chip" data-k="${f.k}" data-v="${c}">${c}</button>`).join('')}</span></div><textarea id="n_${f.k}" placeholder="What happened? What felt off or great?"></textarea></section>`).join('');
+const bind=()=>{
+  document.getElementById('name').value=st.name||'';
+  document.getElementById('name').oninput=e=>{st.name=e.target.value;save()};
+  document.querySelectorAll('textarea').forEach(t=>{const k=t.id.slice(2);t.value=st[k]||'';t.oninput=()=>{st[k]=t.value;save()}});
+  document.querySelectorAll('.chip').forEach(c=>{const k='r_'+c.dataset.k;c.classList.toggle('on',st[k]===c.dataset.v);c.onclick=()=>{st[k]=st[k]===c.dataset.v?'':c.dataset.v;save();document.querySelectorAll(`.chip[data-k="${c.dataset.k}"]`).forEach(x=>x.classList.toggle('on',st[k]===x.dataset.v))}});
+};bind();
+document.getElementById('sendBtn').onclick=()=>{
+  const lines=[`Tester: ${st.name||'(no name)'}`,`Version: ${me.name==='Terence'?'main':me.name}`,''];
+  F.forEach((f,i)=>{lines.push(`${i+1}. ${f.t}${st['r_'+f.k]?' ['+st['r_'+f.k]+']':''}`);lines.push(st[f.k]||'(no notes)');lines.push('')});
+  lines.push('Anything else:');lines.push(st.overall||'(none)');
+  location.href='mailto:terence@joinlinks.co?subject='+encodeURIComponent('JoinLinks 3.0 notes from '+(st.name||'a tester'))+'&body='+encodeURIComponent(lines.join('\n'));
+};
+</script>
+</body>
+</html>
