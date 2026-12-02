@@ -295,13 +295,15 @@ input,textarea,select{font:inherit;color:inherit}
 [data-theme="dark"] #st-ig{background:#2A1D45!important;color:#D9C6FF!important}
 .hdr,.bar{position:relative!important}
 
+.flowpick{display:none}
 @media (max-width:640px){
  html,body{height:100%;overflow:hidden}
  .side{display:none!important}
- .wrap{padding:0!important;gap:0!important;display:block!important}
- .phone{width:100vw!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:transparent!important;transform:none!important}
- .screen{width:100vw!important;height:100dvh!important;border-radius:0!important}
- .hdr{padding-top:max(14px,env(safe-area-inset-top))!important}
+ .wrap{padding:10px 12px 0!important;gap:0!important;display:flex!important;flex-direction:column;align-items:stretch;height:100dvh;box-sizing:border-box;flex-wrap:nowrap!important}
+ .phone{width:100%!important;flex:1 1 auto;height:auto!important;min-height:0;border-radius:46px!important;padding:9px!important;box-sizing:border-box;transform:none!important;background:#0E0C0B!important;box-shadow:0 14px 40px rgba(0,0,0,.25)!important}
+ .screen{width:100%!important;height:100%!important;border-radius:38px!important}
+ .flowpick{display:flex;align-items:center;gap:10px;margin:10px 0 max(10px,env(safe-area-inset-bottom));height:48px;padding:0 6px 0 16px;border-radius:24px;background:var(--pgchip,#fff);color:var(--pgink);font-size:14px;font-weight:700;flex:0 0 auto}
+ .flowpick select{flex:1;min-width:0;height:38px;border:0;border-radius:19px;padding:0 12px;font:inherit;font-weight:600;font-size:14px;background:#A5391C;color:#fff;appearance:none;-webkit-appearance:none;text-align:center}
 }
 </style>
 
@@ -322,6 +324,7 @@ input,textarea,select{font:inherit;color:inherit}
     <p>Photos, events, posts, communities and chat names come from the live app. Messages you receive back are simulated.</p>
   </div>
   <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
+  <label class="flowpick" id="flowpick"><span>Choose flow</span><select id="flowsel" aria-label="Choose flow"></select></label>
 </div>
 
 <script>
@@ -460,6 +463,8 @@ const N0=[{who:'dee',t:'sent you a message',go:['thread','k3'],time:'1h'},{who:'
 /* ---------- state ---------- */
 let S,stack,screenEl=document.getElementById('screen');
 const tries=[['login','1. Sign in'],['host','2. Create a Link'],['commpost','3. Post to your community'],['story','4. Post a story'],['rsvp','5. Find something to do this weekend'],['join','6. Find a new community to join'],['friend','7. Make a new friend'],['venue','8. Find a venue to book']];
+const FLOWGO={login:()=>{S.ob=null;return [['onboard',0]]},host:()=>[['home'],['create','Link']],commpost:()=>{const c=(S.comms||[]).find(x=>x.mine)||(S.comms||[])[0];return [['home'],['community',c&&c.id]]},story:()=>[['home'],['stcam']],rsvp:()=>{S.xk='Links';return [['explore']]},join:()=>{S.xk='Communities';return [['explore']]},friend:()=>{S.xk='People';return [['explore']]},venue:()=>[['home'],['venues']]};
+setTimeout(()=>{const sel=document.getElementById('flowsel');if(!sel)return;sel.innerHTML='<option value="">Choose a flow…</option>'+tries.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');sel.onchange=()=>{const f=FLOWGO[sel.value];if(!f)return;closeSheet&&document.getElementById('sh')&&closeSheet();stack=f();render();sel.blur();};},0);
 function fresh(){for(let i=VN.length-1;i>=0;i--)if(VN[i].mine)VN.splice(i,1);S={events:JSON.parse(JSON.stringify(E0)),posts:JSON.parse(JSON.stringify(P0)),comms:JSON.parse(JSON.stringify(C0)),chats:JSON.parse(JSON.stringify(K0)),going:{pool:true,rooftop:true},saved:{},liked:{},done:{},filter:'For You',feedTab:'For You',notif:{push:true,remind:true,email:false},friends:{dee:true},stories:[{id:'s1',by:'jen',img:'po_jen.jpg',time:'2h',ev:'fest',aud:'Everyone',cap:'Slow down. You’re in the “good ole days” right now'},{id:'s2',by:'dee',img:'hike.jpg',time:'3h',cm:'ybo',aud:'Community'},{id:'s3',by:'carla',img:'ln_pool.jpg',time:'5h',ev:'pool',aud:'Friends'},{id:'s4',by:'ryz',img:'po_ryz.jpg',time:'6h',ev:'sound',aud:'Everyone'},{id:'s5',by:'jelani',img:'jelani.jpg',time:'8h',aud:'Friends'},{id:'s6',by:'erin',img:'ln_gourd.jpg',time:'9h',vn:'v6',aud:'Everyone'}],unreadNotif:true,reqs:true,wallet:[],sales:{},boosted:{},payouts:[{d:'Sep 2',m:'Bank x9282',a:820}],bal:{avail:1240,pend:305,sales:2060,paid:820},stripe:false,plus:false,notifs:[]};stack=[['home']];}
 fresh();
 const ev=id=>S.events.find(e=>e.id===id);
