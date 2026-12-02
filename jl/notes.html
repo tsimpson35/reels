@@ -65,13 +65,14 @@ const P={
   v3:{file:'v3.html',name:'Terence',img:'terence.jpg',sub:''},
   diion:{file:'diion.html',name:'Diion',img:'img/diion.jpg',sub:'You are signed in as Diion'},
   ron:{file:'ron.html',name:'Ron',img:'img/ron.jpg',sub:'You are signed in as Ron'},
-  daveon:{file:'daveon.html',name:'Daveon M',img:'img/daveon.jpg',sub:'You are signed in as Daveon'}
+  daveon:{file:'daveon.html',name:'Daveon M',img:'img/daveon.jpg',sub:'You are signed in as Daveon'},
+  jelani:{file:'jelani.html',name:'Jelani',img:'jelani.jpg',sub:'You are signed in as Jelani'}
 };
 const as=(new URLSearchParams(location.search).get('as')||'v3').toLowerCase();
 const me=P[as]||P.v3;
 const link=(S,stack)=>me.file+'#'+encodeURIComponent(JSON.stringify({S:Object.assign({pillSeen:1},S),stack}));
 document.getElementById('who').innerHTML=`<img src="${me.img}" alt=""><div><b>${me.name==='Terence'?'JoinLinks 3.0 test notes':'Testing as '+me.name}</b><span>${me.sub?me.sub+". ":""}<a href="${link({},[['home']])}" style="color:#A5391C;font-weight:600">Open the full prototype</a></span></div>`;
-const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal'}[as]||'ybo';
+const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal',jelani:'ie'}[as]||'ybo';
 const F=[
  {k:'login',t:'Sign in',steps:['Open the menu (three lines, top left) and tap Log out','Use the phone button and type any 10 digit number','Any code works. Finish setup and land on Home'],go:me.file+'#'+encodeURIComponent(JSON.stringify({S:{pillSeen:1,ob:null},stack:[['onboard',0]]}))},
  {k:'link',t:'Create a Link',steps:['Tap the orange + at the bottom and pick Link','Add a name, a time and a place','Post it, then open it and share it'],go:link({},[['home'],['create','Link']])},
