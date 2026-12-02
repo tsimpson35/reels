@@ -254,7 +254,7 @@ input,textarea,select{font:inherit;color:inherit}
 .obimgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 -8px}
 .obimgs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
 @media (max-width:780px){.side{width:100%;max-width:414px}}
-@media (max-width:520px){body{background:#F0ECE9}.side{display:none}.wrap{padding:0;display:block}.phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none;transform:none!important;margin:0!important}.screen{width:100vw;height:100vh;height:100dvh;border-radius:0}}
+
 @keyframes npdrop{from{opacity:0;transform:translateY(-14px) scale(.9)}to{opacity:1;transform:none}}
 
 /* polish pass Nov 28 */
@@ -295,16 +295,8 @@ input,textarea,select{font:inherit;color:inherit}
 [data-theme="dark"] #st-ig{background:#2A1D45!important;color:#D9C6FF!important}
 .hdr,.bar{position:relative!important}
 
-.flowpick{display:none}
-@media (max-width:640px){
- html,body{height:100%;overflow:hidden}
- .side{display:none!important}
- .wrap{padding:10px 12px 0!important;gap:0!important;display:flex!important;flex-direction:column;align-items:stretch;height:100dvh;box-sizing:border-box;flex-wrap:nowrap!important}
- .phone{width:100%!important;flex:1 1 auto;height:auto!important;min-height:0;border-radius:46px!important;padding:9px!important;box-sizing:border-box;transform:none!important;background:#0E0C0B!important;box-shadow:0 14px 40px rgba(0,0,0,.25)!important}
- .screen{width:100%!important;height:100%!important;border-radius:38px!important}
- .flowpick{display:flex;align-items:center;gap:10px;margin:10px 0 max(10px,env(safe-area-inset-bottom));height:48px;padding:0 6px 0 16px;border-radius:24px;background:var(--pgchip,#fff);color:var(--pgink);font-size:14px;font-weight:700;flex:0 0 auto}
- .flowpick select{flex:1;min-width:0;height:38px;border:0;border-radius:19px;padding:0 12px;font:inherit;font-weight:600;font-size:14px;background:#A5391C;color:#fff;appearance:none;-webkit-appearance:none;text-align:center}
-}
+.flowpick{display:none!important}
+@media (max-width:640px){html,body{height:100%;overflow:hidden}.side{display:none!important}.wrap{padding:0!important;display:block!important;height:100dvh}}
 </style>
 
 <div class="wrap">
@@ -1914,7 +1906,7 @@ function sendMsg(id){const i=document.getElementById('msg');const val=i.value.tr
 document.getElementById('fresh').onclick=()=>{fresh();people.me=JSON.parse(ME0);S.going={};stack=[['onboard',0]];render();drawTries();};
 document.getElementById('logoutside').onclick=()=>{S.ob=null;stack=[['onboard',0]];render();};
 document.getElementById('reset').onclick=()=>{fresh();people.me=JSON.parse(ME0);document.getElementById('view')&&(document.getElementById('view').scrollTop=0);S.going={};S.comms=S.comms.filter(c=>!c.mine);S.comms.forEach(c=>c.joined=false);S.chats=[];S.friends={};S.reqs=false;S.unreadNotif=false;S.noActivity=true;S.bookings=[];S.newUser=true;stack=[['home']];render();drawTries();};
-function fit(){const p=document.getElementById('phone');if(window.innerWidth<=520){p.style.transform='';p.style.margin='';return;}const w=document.documentElement.clientWidth;const s=Math.min(1,(window.innerHeight-40)/868,(w-40)/414);p.style.transformOrigin='top left';p.style.transform=s<1?'scale('+s+')':'';p.style.marginBottom=s<1?(-(868*(1-s)))+'px':'';p.style.marginRight=s<1?(-(414*(1-s)))+'px':'';}
+function fit(){const p=document.getElementById('phone');if(window.innerWidth<=640){const k=Math.min((innerWidth-20)/414,(innerHeight-20)/868);p.style.transformOrigin='top left';p.style.transform='scale('+k+')';p.style.margin='0';p.style.position='absolute';p.style.left=((innerWidth-414*k)/2)+'px';p.style.top=((innerHeight-868*k)/2)+'px';return;}p.style.position='';p.style.left='';p.style.top='';const w=document.documentElement.clientWidth;const s=Math.min(1,(window.innerHeight-40)/868,(w-40)/414);p.style.transformOrigin='top left';p.style.transform=s<1?'scale('+s+')':'';p.style.marginBottom=s<1?(-(868*(1-s)))+'px':'';p.style.marginRight=s<1?(-(414*(1-s)))+'px':'';}
 window.addEventListener('resize',fit);fit();
 drawFlows();drawTries();render();
 /* shot loader */try{const h=decodeURIComponent(location.hash.slice(1));if(h){const o=JSON.parse(h);const run=()=>{if(o.S)Object.assign(S,o.S);if(o.stack)stack=o.stack;render();(o.click||[]).forEach((q,i)=>setTimeout(()=>{const e=document.querySelector(q);if(e)e.click();},120*(i+1)));if(o.scroll)setTimeout(()=>{const v=document.getElementById('view');if(v)v.scrollTop=o.scroll;},120*((o.click||[]).length+1));};if(o.pre){document.querySelector(o.pre).click();}run();}}catch(e){}
