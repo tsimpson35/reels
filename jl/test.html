@@ -58,7 +58,7 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1.5px solid var(--
   </div>
 
   <div class="send"><button class="btn" id="sendBtn">Send my notes</button></div>
-  <div class="saved" id="saved">Your notes save on this phone as you type.</div>
+  <div class="saved" id="saved">Your notes save on this phone as you type. Tap Send when you are done.</div>
 </div>
 <script>
 const P={
@@ -97,7 +97,10 @@ document.getElementById('sendBtn').onclick=()=>{
   const lines=[`Tester: ${st.name||'(no name)'}`,`Version: ${me.name==='Terence'?'main':me.name}`,''];
   F.forEach((f,i)=>{lines.push(`${i+1}. ${f.t}${st['r_'+f.k]?' ['+st['r_'+f.k]+']':''}`);lines.push(st[f.k]||'(no notes)');lines.push('')});
   lines.push('Notes:');lines.push(st.overall||'(none)');
-  location.href='mailto:terence@joinlinks.co?subject='+encodeURIComponent('JoinLinks 3.0 notes from '+(st.name||'a tester'))+'&body='+encodeURIComponent(lines.join('\n'));
+  const b=document.getElementById('sendBtn');b.disabled=true;b.textContent='Sending…';
+  fetch('https://formsubmit.co/ajax/terence@joinlinks.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'JoinLinks 3.0 notes from '+(st.name||'a tester')+' ('+(me.name==='Terence'?'main':me.name)+')',_cc:'jelani@jacktags.com',_template:'box',_captcha:'false',Tester:st.name||'(no name)',Version:me.name==='Terence'?'main':me.name,Notes:lines.join('\n')})})
+  .then(r=>r.json()).then(()=>{b.textContent='Sent! Thank you 🙏🏿';document.getElementById('saved').textContent='We got your notes.';})
+  .catch(()=>{b.disabled=false;b.textContent='Send my notes';alert('That did not go through. Check your connection and try again.');});
 };
 </script>
 </body>
