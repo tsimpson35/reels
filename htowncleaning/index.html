@@ -179,7 +179,7 @@ a.job{border-top:1px solid var(--line)!important}
   <h2>What it costs</h2>
   <p class="sub">No long contract. Month to month, stop anytime.</p>
   <div class="plans" role="radiogroup" aria-label="Plans" id="plans">
-    <div class="card plan" role="radio" tabindex="0" data-plan="Inside Track" aria-checked="false"><h3>Inside Track</h3>
+    <div class="card plan" role="radio" tabindex="0" data-plan="Bid Finder" aria-checked="false"><h3>Bid Finder</h3>
       <div class="price">$100 <small>a month</small></div>
       <ul class="pl"><li>Cleaning bids near Houston, emailed every Monday</li><li>Full scope of work and price breakdown for each one, sent to your email</li><li>You pick which ones to go after</li><li>You write and send in the bid yourself</li></ul>
       <div class="eg">You do the paperwork.</div>
@@ -205,7 +205,7 @@ a.job{border-top:1px solid var(--line)!important}
 <script>{
 const G=[["1MC",2778],["Braeswood",2450],["SCRB II",1731],["Pressler",1572],["Mays",866],["FHB",598],["SCRB",459]];
 document.getElementById('garages').innerHTML=G.map(g=>`<div class="g"><span>${g[0]} Garage</span><i style="width:${Math.max(6,g[1]/2778*100)}%"></i><em>${g[1].toLocaleString()} spaces</em></div>`).join('')+'<p class="fine">About 10,450 parking spaces in all. The 9 open lots are trash pickup only.</p>';
-const LINKS={"Inside Track":"https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00","Done For You":"https://buy.stripe.com/8x2cN56v1a7D2amayS4Vy03","Your Bid Department":"https://buy.stripe.com/9B614nf1x1B79CO7mG4Vy01"};
+const LINKS={"Bid Finder":"https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00","Done For You":"https://buy.stripe.com/8x2cN56v1a7D2amayS4Vy03","Your Bid Department":"https://buy.stripe.com/9B614nf1x1B79CO7mG4Vy01"};
 const P=[...document.querySelectorAll('.plan')],st=document.getElementById('start');
 const pick=n=>{P.forEach(p=>p.setAttribute('aria-checked',p.dataset.plan===n));st.textContent=n==='Done For You'?'Start your first bid for $100':'Start '+n;st.href=LINKS[n]};
 P.forEach(p=>{p.addEventListener('click',()=>pick(p.dataset.plan));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p.dataset.plan)}})});
