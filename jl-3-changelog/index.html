@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JoinLinks 3.0 Home: Before and After</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141110;--card:#1E1A18;--ink:#F2ECE8;--sub:#A89C94;--acc:#F07A3E;--line:#2E2826}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:30px;margin:0 0 6px}
+.sub{color:var(--sub);margin:0 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.links a{color:var(--bg);background:var(--acc);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;font-size:14px}
+.links a.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:26px}
+.row h2{font-size:19px;margin:0 0 4px}
+.row p.what{color:var(--sub);margin:0 0 18px;font-size:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.col.before .tag{color:var(--sub)} .col.after .tag{color:var(--acc)}
+.col img{width:100%;max-width:340px;display:block;border-radius:18px}
+.col ul{margin:12px 0 0;padding-left:18px;font-size:14px}
+.col li{margin-bottom:4px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}.col img{max-width:100%}}
+</style></head>
+<body><div class="wrap">
+<h1>JoinLinks 3.0 Home: Before and After</h1>
+<p class="sub">Left is the current 3.0 build. Right is my rework: a people-first home for folks new to LA. Posts and people first, events second.</p>
+<div class="links">
+  <a href="https://joinlinks-hub.vercel.app/designs/ideation/index.html">Try the new version</a>
+  <a class="ghost" href="https://joinlinks-hub.vercel.app/designs/v3.html">Try the current version</a>
+</div>
+
+<div class="row">
+  <h2>1. The top of Home</h2>
+  <p class="what">What you see the second you open the app.</p>
+  <div class="pair">
+    <div class="col before"><div class="tag">Before</div><img src="cur_0.jpg" alt="Current home, top">
+      <ul><li>"Hey Terence" greeting with your area</li><li>Your plans</li><li>Trending on JL: big flyer cards</li></ul></div>
+    <div class="col after"><div class="tag">After</div><img src="new_0.jpg" alt="New home, top">
+      <ul><li>Your plans come first</li><li>"What's the move?" real posts from people near you, with the area picker right there</li><li>Popular this week: flyers that show who's going</li></ul></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>2. Meeting people</h2>
+  <p class="what">The middle of Home is now about people, not just events.</p>
+  <div class="pair">
+    <div class="col before"><div class="tag">Before</div><img src="cur_650.jpg" alt="Current home, middle">
+      <ul><li>People are talking: feed posts</li><li>Communities you need to join</li></ul></div>
+    <div class="col after"><div class="tag">After</div><img src="new_650.jpg" alt="New home, middle">
+      <ul><li>New here, say hi: people who just moved to LA and how long they've been here</li><li>These group chats are jumpin': live chats with "Active now" and new messages</li></ul></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>3. Group chats and places to host</h2>
+  <p class="what">Communities become chats you can drop into. Venues show the price and size on the photo.</p>
+  <div class="pair">
+    <div class="col before"><div class="tag">Before</div><img src="cur_1300.jpg" alt="Current home, lower">
+      <ul><li>Community cards with a Join button</li><li>Throwing a function? spaces to book</li></ul></div>
+    <div class="col after"><div class="tag">After</div><img src="new_1300.jpg" alt="New home, lower">
+      <ul><li>Group chats as big photo tiles</li><li>Need a spot to host? price per hour and capacity right on the photo</li></ul></div>
+  </div>
+</div>
+
+<div class="row">
+  <h2>4. The bottom of Home</h2>
+  <p class="what">Shorter and tighter. Every row still has See more.</p>
+  <div class="pair">
+    <div class="col before"><div class="tag">Before</div><img src="cur_1950.jpg" alt="Current home, bottom">
+      <ul><li>Further out: events weeks away</li><li>Host your own Link card</li></ul></div>
+    <div class="col after"><div class="tag">After</div><img src="new_1950.jpg" alt="New home, bottom">
+      <ul><li>Ends on group chats and venues, no extra rows to scroll through</li></ul></div>
+  </div>
+</div>
+</div></body></html>
