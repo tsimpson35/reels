@@ -1283,6 +1283,8 @@ onboard(step=0){const I=S.ob||(S.ob={ph:'',code:'',name:'',h:'',photo:false,ints
  const n=Object.values(I.ints).filter(Boolean).length;
  return ob(`<button class="ib" data-act="ob" data-v="2" style="margin-left:-10px">${ic('back',24,'#111',2.2)}</button>${dots(3)}<h1>What's your vibe?</h1><p>Pick a few. We'll show you those first.</p><div class="pick">${['Parties','Day Parties','Hip Hop','R&B','Afrobeats','House Music','Jazz','Bar Crawls','Brunch','Game Night','Karaoke','Comedy','Trivia','Wine Tasting','Run Club','Pickleball','Fitness','Hiking','Skating','Line Dancing','Book Club','Faith','Networking','Art','Food','Dating','Volunteering'].map(c=>`<button class="${I.ints[c]?'on':''}" data-act="obint" data-v="${c}">${c}</button>`).join('')}</div>`,`<button class="btn full" data-act="obdone" ${n?'':'style="opacity:.4"'}>${n?'Continue':'Pick at least one'}</button>`);}
 };
+{const _as='tam';const _P={diion:{name:'Diion',h:'diion',img:'img/diion.jpg',bio:'From the Bay. Into live music and good food.',photos:['img/diion.jpg','img/diion2.jpg']},tam:{name:'Tam',h:'tam',img:'img/tamara.jpg',bio:'Always down for a new spot.',photos:['img/tamara.jpg','img/tamara2.jpg','img/tamara3.jpg']}};if(_P[_as])Object.assign(people.me,_P[_as]);}
+
 
 function savedCount(){const v=stack[stack.length-1][0];
  if(v==='feed')return S.posts.filter(p=>S.liked[p.id]).length;
