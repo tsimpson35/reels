@@ -1649,7 +1649,7 @@ function commPick(v){if(S._cpBusy)return;S._cpBusy=1;S.homeLoc=v;S.myComm=v;S.pl
  if(window._lm&&g){try{window._lm.flyTo(g,13,{duration:.5});}catch(_){}}
  document.querySelectorAll('[data-act="locfly"],[data-act="locpick"]').forEach(x=>{if(x.id==='locmapB')return;const on=x.dataset.v===v;x.style.background=on?'#A5391C':'rgba(255,255,255,.7)';x.style.color=on?'#fff':'#1B1716';x.style.borderColor=on?'#A5391C':'rgba(80,40,20,.1)';});
  const t=document.getElementById('locmapT');if(t)t.textContent=v+' community';
- setTimeout(()=>{S._cpBusy=0;S.locSheet=0;closeSheet();stack=[['home']];render();say("You're in "+v+" community");},600);}
+ setTimeout(()=>{S._cpBusy=0;S.locSheet=0;closeSheet();if(!stack.length)stack=[['home']];render();say("Showing "+v);},600);}
 /* ---------- interactions ---------- */
 screenEl.addEventListener('click',e=>{
  const t=e.target.closest('[data-act],[data-go],[data-back]');if(!t)return;e.preventDefault();e.stopPropagation();
