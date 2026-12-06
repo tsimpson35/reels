@@ -1590,7 +1590,7 @@ window.JLtour=function(force,set){return;const KEY=set?'jlTour_'+set:'jlTour';tr
  const steps=[
   [()=>{const b=document.querySelector('#view [data-act="yt"]');if(!b)return null;const t=b.parentElement,n=t.nextElementSibling;const A=t.getBoundingClientRect(),B=n?n.getBoundingClientRect():A;return {getBoundingClientRect:()=>({left:Math.min(A.left,B.left),top:A.top,width:Math.max(A.right,B.right)-Math.min(A.left,B.left),height:Math.max(A.bottom,B.bottom)-A.top,right:Math.max(A.right,B.right),bottom:Math.max(A.bottom,B.bottom)})};},'What you\u2019re going to','Every event you said Going or Maybe to lives here. Flip to Communities for your groups.'],
   [()=>document.querySelector('#view .hdr [data-go="inbox"]'),'Messages and notifications','Your DMs, group chats, and everything that happened while you were gone.'],
-  [()=>txt('Join the plans'),'Join the plans','People nearby posting what they want to do. Tap I’m down to join in.'],
+  [()=>txt('Join the plans'),'Join the plans','People nearby posting what they want to do. Tap one to see who’s going and jump in the comments.'],
   [()=>document.querySelector('[data-go="explore"]'),'Find something to do','Discover has everything happening: tonight, this weekend, communities to join, and venues to book.'],
   [()=>document.querySelector('[data-go="feed"]'),'See what\u2019s going on','Feed is what people are posting right now: plans, recaps, and who\u2019s down. Post your own or share a story.'],
   [()=>document.querySelector('[data-act="newcreate"]'),'Make something','Tap + to create a Link, start a community, or list on the Marketplace.'],
