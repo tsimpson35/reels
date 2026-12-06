@@ -97,7 +97,7 @@ const F=[
  {k:'story',t:'Post a story',steps:['On Feed, tap Your story at the top left','Pick a photo and tap Aa to add a caption','Tap the arrow and share it to your story'],go:link({},[['home'],['stcam']])},
  {k:'weekend',t:'Find something to do this weekend',steps:['Tap the search icon at the bottom to open Explore','Scroll Today, This Weekend, Mid Week','Open one that looks fun and tap Going'],go:link({xk:'Links'},[['explore']])},
  {k:'community',t:'Find a new community to join',steps:['In Explore, tap Communities','Scroll Trending, Fitness, Faith, Food','Join one, then find it from your profile (your photo, bottom right)'],go:link({xk:'Communities'},[['explore']])},
- {k:'people',t:'Join in on a plan from the feed',steps:['On Home, look at Join the plans or scroll the Feed','Find a plan someone posted that you would be down for','Tap I am down or comment to join in'],go:link({xk:'People'},[['explore']])},
+ {k:'people',t:'Join in on a plan from the feed',steps:['On Home, look at Join the plans or scroll the Feed','Find a plan someone posted that you would be down for','Tap I am down or comment to join in'],go:link({},[['home']])},
  {k:'book',t:'Find a venue to book',steps:['Tap the three lines at the top left, then Marketplace','Tap the search icon and type what you need, like "DJ"','Open one and tap Submit an Offer'],go:link({},[['home']])},
  {k:'login',t:'Log out and sign back in',steps:['Open the menu (three lines, top left) and tap Log out','Use the phone button and type any 10 digit number','Any code works. Finish setup and land on Home'],go:me.file+'#'+encodeURIComponent(JSON.stringify({S:{pillSeen:1,ob:null},stack:[['onboard',0]]}))}
 ];
