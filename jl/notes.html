@@ -88,7 +88,7 @@ document.getElementById('who').innerHTML=`<img src="${me.img}" alt=""><div><b>${
 const CM={v3:'hike',diion:'ybo',ron:'collective',daveon:'coastal',jelani:'ie',bri:'sisterbooks',terey:'mgla',dee:'ybo',christian:'ybo',pyureti:'wlk',emma:'collective'}[as]||'ybo';
 const F=[
  {k:'link',t:'Create a Link',steps:['Tap the orange + at the bottom and pick Link','Add a name, a time and a place','Post it, then open it and share it'],go:link({},[['home'],['create','Link']])},
- {k:'commpost',t:'Post to your community',steps:['Tap your photo (bottom right), then your communities, and open one you lead','Write a post or share a photo with the group','Check it shows up in the community feed'],go:link({},[['home'],['community',CM]])},
+ {k:'commchat',t:'Message in a community group chat',steps:['Tap your photo (bottom right), then your communities, and open one','Open the group chat','Send a message to the group'],go:link({},[['home'],['community',CM]])},
  {k:'story',t:'Post a story',steps:['On Feed, tap Your story at the top left','Pick a photo and tap Aa to add a caption','Tap the arrow and share it to your story'],go:link({},[['home'],['stcam']])},
  {k:'weekend',t:'Find something to do this weekend',steps:['Tap the search icon at the bottom to open Explore','Scroll Today, This Weekend, Mid Week','Open one that looks fun and tap Going'],go:link({xk:'Links'},[['explore']])},
  {k:'community',t:'Find a new community to join',steps:['In Explore, tap Communities','Scroll Trending, Fitness, Faith, Food','Join one, then find it from your profile (your photo, bottom right)'],go:link({xk:'Communities'},[['explore']])},
