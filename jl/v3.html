@@ -1293,7 +1293,7 @@ function storyTray(){const g=storyGroups();const seen=S.seenStories||{};
   </span>
   <span style="font-size:11px;font-weight:${mine?600:500};color:${mine?'#111':'#6B6B73'};text-align:center;line-height:1.15;max-width:66px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(label)}</span></button>`;
  return `<div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:10px 14px 10px;scroll-snap-type:x mandatory">${bub(people.me.img,'Your story',0,'','',true)}${g.map(x=>bub(x.img,x.label,x.items.length,x.key,x.kind)).join('')}</div>`;}
-function sw(on){return `<div class="sw glass">${['Link','Community','Marketplace'].map(t=>`<button class="${t===on?'on':''}" style="padding:7px 8px;font-size:12.5px" data-go="${t==='Marketplace'?'listvenue':'create'}" ${t==='Marketplace'?'':`data-id="${t}"`} data-replace>${t}</button>`).join('')}</div>`;}
+function sw(on){return `<div class="sw glass" style="display:grid;grid-template-columns:repeat(3,1fr);width:300px;max-width:100%">${['Link','Community','Marketplace'].map(t=>`<button class="${t===on?'on':''}" style="padding:7px 4px;font-size:12.5px;text-align:center;justify-content:center;width:100%" data-go="${t==='Marketplace'?'listvenue':'create'}" ${t==='Marketplace'?'':`data-id="${t}"`} data-replace>${t}</button>`).join('')}</div>`;}
 
 /* ---------- render / router ---------- */
 const TABS={explore:'explore',map:'home',home:'home',feed:'feed',comms:'comms',me:'me'};
