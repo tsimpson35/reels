@@ -1630,7 +1630,7 @@ screenEl.addEventListener('click',e=>{
   epsave(){const u=people.me;const g=k=>(document.getElementById(k)||{}).value;
    const n=(g('ep-n')||'').trim(),h=(g('ep-h')||'').trim().replace(/^@/,'');
    if(!n)return say('Give yourself a name');
-   u.name=n;if(h)u.h=h;u.bio=(g('ep-bio')||'').trim();u.vibe=(g('ep-vibe')||'').trim();u.ig=(g('ep-ig')||'').trim().replace(/^@/,'');
+   u.name=n;if(h)u.h=h;u.bio=(g('ep-bio')||'').trim();0;u.ig=(g('ep-ig')||'').trim().replace(/^@/,'');
    back();render();say('Profile updated');},
   savebio(){people.me.bio=document.getElementById('eb').value;closeSheet();render();say('Profile updated');},
   addphoto(){say('Pick a photo from your camera roll');},
