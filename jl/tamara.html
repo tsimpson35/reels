@@ -1567,7 +1567,7 @@ window.JLtour=function(force,set){return;const KEY=set?'jlTour_'+set:'jlTour';tr
   [()=>document.querySelector('[data-go="explore"]'),'Find something to do','Explore has everything happening: tonight, this weekend, and all the communities to join.'],
   [()=>document.querySelector('[data-go="feed"]'),'See what\u2019s going on','Feed is what people are posting right now: plans, recaps, and who\u2019s down.'],
   [()=>document.querySelector('[data-act="newcreate"]'),'Make something','Tap + to create a Link, start a community, or list on the Marketplace.'],
-  [()=>document.querySelector('#view .hdr [data-act="menu"]'),'Find a venue','Open the menu and tap Marketplace to book venues, DJs, photographers and more. Your tickets and settings are here too.']];
+  [()=>document.querySelector('[data-go="explore"]'),'Find a venue','Tap Discover, then Venues, to book a space for your next Link. Rooftops, lofts, gardens and more near you.']];
  const host=(typeof screenEl!=='undefined'&&screenEl)||document.body;if(getComputedStyle(host).position==='static')host.style.position='relative';
  const d=document.createElement('div');d.id='jltour';d.style.cssText='position:absolute;inset:0;z-index:9999;overflow:hidden;border-radius:inherit';
  const hole=document.createElement('div');hole.style.cssText='position:absolute;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,6,4,.7);transition:all .3s ease;pointer-events:none';
