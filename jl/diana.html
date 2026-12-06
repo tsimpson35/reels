@@ -2440,7 +2440,7 @@ function recStart(mode){if(R)return;const f=$('cmp');if(!f)return;R={mode,t0:Dat
 function prevStop(){if(RPV){clearInterval(RPV);RPV=null;}}
 function recEnd(){if(!R)return null;clearInterval(R.iv);prevStop();const r=R;R=null;const o=$('jl-rec');if(o)o.remove();return r;}
 function recPause(){if(!R||R.paused)return;R.acc+=Date.now()-R.seg;R.paused=true;R.mode='tap';R.pos=0;recView();}
-function recSend(){const r=R;if(!r)return;if(!r.paused)r.acc+=Date.now()-r.seg;recEnd();const d=r.acc/1000;if(d<0.8){say('Hold the mic to record');return;}
+function recSend(){const r=R;if(!r)return;if(!r.paused)r.acc+=Date.now()-r.seg;recEnd();const d=r.acc/1000;if(d<0.8){say('Too short to send');return;}
  const k=S.chats.find(x=>x.id===r.id);if(!k)return;pushMsg(k,{by:'me',t:'Voice note',vn:{d:Math.max(1,Math.round(d)),bars:sampleBars(r.bars,30)}});}
 X.vrpause=function(){recPause();};
 X.vrresume=function(){if(!R||!R.paused)return;prevStop();R.paused=false;R.seg=Date.now();recView();};
@@ -2448,7 +2448,7 @@ X.vrpp=function(){if(!R||!R.paused)return;const b=document.querySelector('#jl-re
  RPV=setInterval(()=>{if(!R){prevStop();return;}const sec=off+(Date.now()-t0)/1000;R.pos=Math.min(sec,d);const bs=document.querySelectorAll('#jl-pw .pb');bs.forEach((x,i)=>x.style.opacity=i/bs.length<R.pos/d?'1':'.35');const t=$('jl-pt');if(t)t.textContent=fmt(Math.max(0,d-R.pos));if(sec>=d){prevStop();R.pos=0;const bb=document.querySelector('#jl-rec [data-act=vrpp]');if(bb)bb.innerHTML=playW;bs.forEach(x=>x.style.opacity='.35');if(t)t.textContent=fmt(d);}},80);};
 X.vrsend=function(){recSend();};X.vrcancel=function(){recEnd();};
 X.jlvoice=function(){closeSheet();recStart('tap');};
-window.addEventListener('pointerup',()=>{if(R&&R.mode==='hold'){if(R.cancel)recEnd();else if(recEl(R)<0.8){recEnd();say('Hold the mic to record');}else recPause();}});
+window.addEventListener('pointerup',()=>{if(R&&R.mode==='hold'){if(R.cancel)recEnd();else if(recEl(R)<0.8){recEnd();say('Too short to send');}else recPause();}});
 window.addEventListener('pointermove',e=>{if(R&&R.mode==='hold'){const dx=R.x0-e.clientX;R.cancel=dx>70;const h=$('jl-rh');if(h){h.textContent=R.cancel?'Release to cancel':'Slide to cancel';h.style.color=R.cancel?'#E0344B':G;}}});
 
 /* ---------- emoji picker (top 10, 5x2) ---------- */
@@ -2520,9 +2520,9 @@ function thrSubmit(){const f=$('cmp');if(!f||f._s)return;f._s=1;f.addEventListen
  if(z.reply){e.preventDefault();e.stopImmediatePropagation();if(!val)return;const snip=z.reply.snip,ri=z.reply.idx;z.reply=null;pushMsg(k,{by:'me',t:val,rt:snip,rtIdx:ri});}},true);}
 
 function thrWire(){const f=$('cmp');if(!f)return;const inp=$('msg'),send=f.querySelector('button[type=submit]');if(!inp||!send||$('jl-mic'))return;
- const mic=document.createElement('button');mic.type='button';mic.id='jl-mic';mic.setAttribute('aria-label','Hold to record a voice note');mic.innerHTML=ic('mic',22,'#fff',2.2);mic.style.touchAction='none';send.parentNode.insertBefore(mic,send);
+ const mic=document.createElement('button');mic.type='button';mic.id='jl-mic';mic.setAttribute('aria-label','Record a voice note');mic.innerHTML=ic('mic',22,'#fff',2.2);mic.style.touchAction='none';send.parentNode.insertBefore(mic,send);
  const sync=()=>{const has=inp.value.trim().length>0;send.style.display=has?'':'none';mic.style.display=has?'none':'flex';};inp.addEventListener('input',sync);sync();
- mic.addEventListener('pointerdown',e=>{e.preventDefault();recStart('hold');if(R)R.x0=e.clientX;});}
+ mic.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();recStart('tap');});}
 function thrAll(){thrWire();thrPass();thrMenu();thrSubmit();barSet();}
 const playW='<svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>',pauseW='<svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
 const playI='<svg width="14" height="14" viewBox="0 0 24 24" fill="'+OR+'"><path d="M7 4.5v15l12-7.5z"/></svg>',pauseI='<svg width="14" height="14" viewBox="0 0 24 24" fill="'+OR+'"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>';
