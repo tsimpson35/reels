@@ -1741,8 +1741,8 @@ function sendMsg(id){const i=document.getElementById('msg');const val=i.value.tr
  setTimeout(()=>{if(stack[stack.length-1][0]!=='thread'||stack[stack.length-1][1]!==id){k.u=true;return;}const who=k.kind==='Personal'?k.n:['Kay','Marcus','Tasha','Jasmine'][Math.floor(Math.random()*4)];const rep=['Bet, see you there!','Say less','I\'m pulling up too','What time are you getting there?','Yesss 🙌🏾'][Math.floor(Math.random()*5)];k.msgs.push({by:who,t:rep});const y=document.getElementById('msg')?document.getElementById('msg').value:'';render();const m=document.getElementById('msg');if(m){m.value=y;m.focus();}},1400);}
 
 /* ---------- side panel ---------- */
-document.getElementById('fresh').onclick=()=>{fresh();people.me=JSON.parse(ME0);S.going={};stack=[['onboard',0]];render();drawTries();};
-document.getElementById('logoutside').onclick=()=>{S.ob=null;stack=[['onboard',0]];render();};
+document.getElementById('fresh').onclick=()=>{window.__signup=1;fresh();people.me=JSON.parse(ME0);S.going={};stack=[['onboard',0]];render();drawTries();};
+document.getElementById('logoutside').onclick=()=>{window.__signup=0;S.ob=null;stack=[['onboard',0]];render();};
 document.getElementById('reset').onclick=()=>{fresh();people.me=JSON.parse(ME0);document.getElementById('view')&&(document.getElementById('view').scrollTop=0);S.going={};S.comms=S.comms.filter(c=>!c.mine);S.comms.forEach(c=>c.joined=false);S.chats=[];S.friends={};S.reqs=false;S.unreadNotif=false;S.noActivity=true;S.bookings=[];S.newUser=true;stack=[['home']];render();drawTries();};
 function fit(){const p=document.getElementById('phone');if(window.innerWidth<=520){p.style.transform='';p.style.margin='';return;}const w=document.documentElement.clientWidth;const s=Math.min(1,(window.innerHeight-40)/868,(w-40)/414);p.style.transformOrigin='top left';p.style.transform=s<1?'scale('+s+')':'';p.style.marginBottom=s<1?(-(868*(1-s)))+'px':'';p.style.marginRight=s<1?(-(414*(1-s)))+'px':'';}
 window.addEventListener('resize',fit);fit();
