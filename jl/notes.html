@@ -60,7 +60,7 @@ textarea{width:100%;min-height:84px;border-radius:14px;border:1.5px solid var(--
   <div class="send"><button class="btn" id="sendBtn">Send my notes</button></div>
   <div class="saved" id="saved">Your notes save on this phone as you type. Tap Send when you are done.</div>
 </div>
-<script>
+<script>window.JLwhen=function(x){try{const w=String(x&&x.when||'');const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const ord=n=>n+(n%100>10&&n%100<14?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th'));const tm=(w.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i)||[]);const T=tm[1]?(tm[1]+(tm[2]&&tm[2]!=='00'?':'+tm[2]:'')+tm[3].toLowerCase()):'';let m=w.match(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat)[a-z]*\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})/);let wd,mo,dd;if(m){wd=m[1];mo=m[2];dd=+m[3];}else{const t=new Date();t.setHours(0,0,0,0);let d=new Date(t);const k=DN.indexOf(w.slice(0,3));if(x.day==='Tonight'||/^tonight/i.test(w)){}else if(k>=0){let n=(k-t.getDay()+7)%7;if(x.day==='Next week'||x.day==='Later')n+=n<7?7:0;d.setDate(t.getDate()+n);}else return w;wd=DN[d.getDay()];mo=MO[d.getMonth()];dd=d.getDate();}return wd+' '+mo+' '+ord(dd)+(T?' · '+T:'');}catch(e){return String(x&&x.when||'');}};</script><script>
 const P={
   v3:{file:'v3.html',name:'Terence',img:'terence.jpg',sub:''},
   diana:{file:'diana.html',name:'Diana',img:'img/diana.jpg',sub:'You are signed in as Diana'},diion:{file:'diion.html',name:'Diion',img:'img/diion.jpg',sub:'You are signed in as Diion'},
