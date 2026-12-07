@@ -88,11 +88,11 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 </section>
 
 <section class="step">
-<h3>Pick your plan</h3>
+<h3>Pick your plan <span style="font-weight:500;font-size:15px;color:#666">(pick one or more)</span></h3>
 <div class="plans">
-<label class="plan"><input type="radio" name="plan" value="first" checked><div><div class="pn">Your first bid</div><div class="pp">$100</div><div class="pd">$50 now, $50 when we deliver the finished bid</div></div></label>
-<label class="plan"><input type="radio" name="plan" value="finder"><div><div class="pn">Bid Finder</div><div class="pp">$100<small> a month</small></div><div class="pd">We find the bids, you write them</div></div></label>
-<label class="plan"><input type="radio" name="plan" value="dept"><div><div class="pn">Your Bid Department</div><div class="pp">Let's talk</div><div class="pd">We find and write your bids every month</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="first" checked><div><div class="pn">Your first bid</div><div class="pp">$100</div><div class="pd">$50 now, $50 when we deliver the finished bid</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="finder"><div><div class="pn">Bid Finder</div><div class="pp">$100<small> a month</small></div><div class="pd">We find the bids, you write them</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="dept"><div><div class="pn">Your Bid Department</div><div class="pp">Let's talk</div><div class="pd">We find and write your bids every month</div></div></label>
 </div>
 </section>
 
@@ -124,13 +124,19 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 @media(max-width:560px){.plans,.sg{grid-template-columns:1fr}}
 </style>
 <script>
-const P={first:['https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09','Pay $50 to start','First bid'],dfy:['https://buy.stripe.com/00w4gz3iPbbH02e22m4Vy04','Pay $100 to start','Done For You'],finder:['https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00','Start Bid Finder','Bid Finder'],dept:['https://calendly.com/jacktags/jacktagsgovcon','Book a call','Your Bid Department']};
-const ok=document.getElementById('ok'),g=document.getElementById('go');
-const pick=()=>P[document.querySelector('input[name=plan]:checked').value];
-function chk(){g.disabled=!ok.checked;g.textContent=pick()[1]}
-document.querySelectorAll('input').forEach(x=>x.addEventListener('change',chk));
-g.onclick=async()=>{const p=pick();g.disabled=true;g.textContent='One sec...';
-try{await fetch('https://jacktags-deals.tsimpson35.workers.dev/deals/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vendor:'H-Town',name:'Checked I agree',title:'agreement page',doc:'Bid Services Agreement v2, plan: '+p[2]})})}catch(e){}
+const L={first:'https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09',finder:'https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00',both:'https://buy.stripe.com/cNi28rbPlcfL4iucH04Vy0b',call:'https://calendly.com/jacktags/jacktagsgovcon'};
+const ok=document.getElementById('ok'),g=document.getElementById('go'),nt=document.querySelector('.note');
+const sel=()=>[...document.querySelectorAll('input[name=plan]:checked')].map(x=>x.value);
+function plan(){const p=sel(),f=p.includes('first'),b=p.includes('finder'),d=p.includes('dept');
+ if(f&&b)return[L.both,'Pay $50 + start Bid Finder ($100/mo)'];
+ if(f)return[L.first,'Pay $50 to start'];
+ if(b)return[L.finder,'Start Bid Finder ($100/mo)'];
+ if(d)return[L.call,'Book a call'];return[null,'Pick a plan']}
+function chk(){const p=plan(),d=sel().includes('dept')&&p[0]!==L.call;g.disabled=!(ok.checked&&p[0]);g.textContent=p[1];
+ nt.textContent='Checking the box above is your agreement. For your first bid, the second $50 link comes with your finished bid.'+(d?' We\'ll reach out to set up a call about Your Bid Department.':'')}
+document.querySelectorAll('input').forEach(x=>x.addEventListener('change',chk));chk();
+g.onclick=async()=>{const p=plan();g.disabled=true;g.textContent='One sec...';
+try{await fetch('https://jacktags-deals.tsimpson35.workers.dev/deals/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vendor:'H-Town',name:'Checked I agree',title:'agreement page',doc:'Bid Services Agreement v2, plans: '+sel().join(', ')})})}catch(e){}
 location.href=p[0]};
 </script>
 </div></main></body></html>
