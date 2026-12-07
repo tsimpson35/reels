@@ -48,7 +48,7 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <tr><td>First bid</td><td>$100: $50 up front, $50 when we deliver the finished bid</td></tr>
 <tr><td>Bid Finder</td><td>$100 a month</td></tr>
 <tr><td>Done For You</td><td>$200 a bid: $100 up front, $100 when we deliver the finished bid</td></tr>
-<tr><td>Your Bid Department</td><td>$500 a month</td></tr>
+<tr><td>Your Bid Department</td><td>Custom price. We talk it through first.</td></tr>
 </table>
 <p>You pay for the plan you pick at checkout. Monthly plans renew each month until you cancel.</p>
 <p><b>How a per-bid job gets paid (First bid and Done For You):</b> you pay half up front and we start building. We send you a watermarked copy of the finished bid. On delivery you pay the other half and we submit the clean version together.</p>
@@ -89,7 +89,7 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <label><input type="radio" name="plan" value="first" checked><span><b>Your first bid</b> - $100 total<br><small>One-time intro price: $50 now, $50 when we deliver the finished bid</small></span><em>$50 now</em></label>
 <label><input type="radio" name="plan" value="dfy"><span><b>Every bid after that</b> - $200 a bid<br><small>Done For You: $100 now, $100 when we deliver the finished bid</small></span><em>$100 now</em></label>
 <label><input type="radio" name="plan" value="finder"><span><b>Bid Finder</b> - $100 a month<br><small>We find the bids, you write them</small></span><em>$100/mo</em></label>
-<label><input type="radio" name="plan" value="dept"><span><b>Your Bid Department</b> - $500 a month<br><small>We find and write your bids every month</small></span><em>$500/mo</em></label>
+<label><input type="radio" name="plan" value="dept"><span><b>Your Bid Department</b> - custom price<br><small>We find and write your bids every month. Let's talk about what you need.</small></span><em>Let's talk</em></label>
 </div>
 <div class="ck"><label class="agree"><input type="checkbox"> <b>I have read and agree to the JackTags Bid Services Agreement.</b></label></div>
 <div class="sg">
@@ -122,7 +122,7 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 </style>
 <script>
 const c=[...document.querySelectorAll('.ck input')],g=document.getElementById('go'),n=document.getElementById('sn'),t=document.getElementById('st'),sv=document.getElementById('sv');
-const P={first:['https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09','Sign and pay $50 to start','First bid'],dfy:['https://buy.stripe.com/00w4gz3iPbbH02e22m4Vy04','Sign and pay $100 to start','Done For You'],finder:['https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00','Sign and start Bid Finder ($100/mo)','Bid Finder'],dept:['https://buy.stripe.com/9B614nf1x1B79CO7mG4Vy01','Sign and start Bid Department ($500/mo)','Your Bid Department']};
+const P={first:['https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09','Sign and pay $50 to start','First bid'],dfy:['https://buy.stripe.com/00w4gz3iPbbH02e22m4Vy04','Sign and pay $100 to start','Done For You'],finder:['https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00','Sign and start Bid Finder ($100/mo)','Bid Finder'],dept:['https://calendly.com/jacktags/jacktagsgovcon','Sign and book a call','Your Bid Department']};
 const pick=()=>P[document.querySelector('input[name=plan]:checked').value];
 document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',()=>{g.textContent=pick()[1]}));
 document.getElementById('sd').value=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
