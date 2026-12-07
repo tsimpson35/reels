@@ -45,13 +45,13 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <h2><span>3.</span>Price</h2>
 <table>
 <tr><th>Plan</th><th>What you pay</th></tr>
-<tr><td>First bid</td><td>$100, one time</td></tr>
+<tr><td>First bid</td><td>$100: $50 up front, $50 when we deliver the finished bid</td></tr>
 <tr><td>Bid Finder</td><td>$100 a month</td></tr>
-<tr><td>Done For You</td><td>$200 a bid: $100 up front, $100 when you approve the finished draft</td></tr>
+<tr><td>Done For You</td><td>$200 a bid: $100 up front, $100 when we deliver the finished bid</td></tr>
 <tr><td>Your Bid Department</td><td>$500 a month</td></tr>
 </table>
 <p>You pay for the plan you pick at checkout. Monthly plans renew each month until you cancel.</p>
-<p><b>How a Done For You bid gets paid:</b> you pay half up front and we start building. We send you a watermarked draft of the full bid. Once you approve it, you pay the other half and we submit the clean version together. The first half covers the work we put in, so it isn't refunded if you decide not to go ahead after we've started.</p>
+<p><b>How a per-bid job gets paid (First bid and Done For You):</b> you pay half up front and we start building. We send you a watermarked copy of the finished bid. On delivery you pay the other half and we submit the clean version together.</p>
 <p><b>Escrow option:</b> on bigger jobs, if you'd rather the money sit with a neutral company, we can run payment through Escrow.com. It releases to us only after you approve the bid. Escrow.com's fee is added to the price.</p>
 
 <h2><span>4.</span>Success fee if you win</h2>
@@ -62,30 +62,74 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 </ul>
 <p>We invoice it in step with the agency paying you, so you never pay us before you get paid. No win, no fee. Bid Finder has no success fee.</p>
 
-<h2><span>5.</span>Our promise if we don't deliver</h2>
-<p>If we don't deliver the bids your plan promises in a month, you get that month's payment back. Just ask.</p>
-
-<h2><span>6.</span>No guarantee of winning</h2>
+<h2><span>5.</span>No guarantee of winning</h2>
 <p>Agencies decide who wins. We'll give every bid our best shot, but we can't promise an award.</p>
 
-<h2><span>7.</span>No conflicts</h2>
+<h2><span>6.</span>No conflicts</h2>
 <p>We won't write or submit a bid for another company in your line of work on the same contract we're bidding for you.</p>
 
-<h2><span>8.</span>Your numbers stay private</h2>
+<h2><span>7.</span>Your numbers stay private</h2>
 <p>Your pricing, payroll and business information are only used to bid for you. We don't share them with anyone.</p>
 
-<h2><span>9.</span>Canceling</h2>
+<h2><span>8.</span>Canceling</h2>
 <p>Cancel any time by text or email. Monthly plans stop at the end of the month you've paid for. Success fees on contracts already won still apply for the years shown in section 4.</p>
 
-<h2><span>10.</span>The small print</h2>
+<h2><span>9.</span>The small print</h2>
 <ul>
 <li>We're an independent business helping you bid. We aren't your employee, and we aren't a party to your contract with the agency.</li>
 <li>Our total responsibility under this agreement is limited to what you've paid us in the last 3 months.</li>
 <li>Texas law applies.</li>
 </ul>
 
-<div class="sign">
-<b>Signing:</b> At checkout, check "I agree to the JackTags Bid Services Agreement," type your full name and title, and pay. That's your signature. Stripe keeps a record of who agreed and when.
-<br><a class="btn" href="/htowncleaning#plans" target="_top">Back to plans</a>
+
+<div id="sign" style="margin-top:28px;padding:24px;border:2px solid #1d4ed8;border-radius:14px;background:#f5f8ff">
+<h2 style="margin-top:0">Sign the agreement</h2>
+<div class="pl">
+<div class="plh">Pick your plan</div>
+<label><input type="radio" name="plan" value="first" checked><span><b>First bid</b> - $100 total<br><small>$50 now, $50 when we deliver the finished bid</small></span><em>$50 now</em></label>
+<label><input type="radio" name="plan" value="dfy"><span><b>Done For You</b> - $200 a bid<br><small>$100 now, $100 when we deliver the finished bid</small></span><em>$100 now</em></label>
+<label><input type="radio" name="plan" value="finder"><span><b>Bid Finder</b> - $100 a month<br><small>We find the bids, you write them</small></span><em>$100/mo</em></label>
+<label><input type="radio" name="plan" value="dept"><span><b>Your Bid Department</b> - $500 a month<br><small>We find and write your bids every month</small></span><em>$500/mo</em></label>
 </div>
+<div class="ck"><label class="agree"><input type="checkbox"> <b>I have read and agree to the JackTags Bid Services Agreement.</b></label></div>
+<div class="sg">
+<label>Full name<input id="sn" autocomplete="name" placeholder="Floyd Stubblefield"></label>
+<label>Title<input id="st" placeholder="Owner"></label>
+<label>Company<input value="H-Town Clean Co." disabled></label>
+<label>Date<input id="sd" disabled></label>
+</div>
+<div class="line"><span id="sv">Your signature</span></div>
+<button id="go" disabled>Sign and pay $50 to start</button>
+<p id="msg" class="note">Typing your name and clicking the button is your electronic signature. For per-bid plans, the second half link comes with your finished bid.</p>
+</div>
+<style>
+.pl{margin:6px 0 18px}.plh{font-weight:700;margin-bottom:8px}
+.pl label{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:8px 0;border:1px solid #c9d3e6;border-radius:10px;background:#fff;cursor:pointer}
+.pl label:has(input:checked){border:2px solid #1d4ed8;background:#eef3ff}
+.pl input{width:18px;height:18px;flex:none;accent-color:#1d4ed8}.pl span{flex:1;line-height:1.35}.pl small{color:#555}.pl em{font-style:normal;font-weight:700;white-space:nowrap}
+.ck .agree{padding:14px;border:2px solid #111;border-radius:10px;background:#fff}
+.ck label{display:flex;gap:10px;align-items:flex-start;margin:12px 0;cursor:pointer;font-size:16px}
+.ck input{margin-top:3px;width:20px;height:20px;flex:none;accent-color:#1d4ed8}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.sg label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:#444;gap:4px}
+.sg input{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1px solid #c9d3e6;border-radius:8px;background:#fff}
+.line{border-bottom:2px solid #111;margin:14px 0 6px;min-height:56px;display:flex;align-items:flex-end}
+#sv{font-family:'Brush Script MT','Segoe Script',cursive;font-size:36px;color:#9aa3b2;padding:0 4px}
+#go{display:block;margin:18px 0 8px;padding:15px 20px;border:0;border-radius:999px;background:#111;color:#fff;font-size:17px;font-weight:700;width:100%;cursor:pointer}
+#go:disabled{background:#c4c8d0;cursor:not-allowed}
+.note{font-size:14px;color:#555;margin:6px 0 0}
+@media(max-width:560px){.sg{grid-template-columns:1fr}}
+</style>
+<script>
+const c=[...document.querySelectorAll('.ck input')],g=document.getElementById('go'),n=document.getElementById('sn'),t=document.getElementById('st'),sv=document.getElementById('sv');
+const P={first:['https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09','Sign and pay $50 to start','First bid'],dfy:['https://buy.stripe.com/00w4gz3iPbbH02e22m4Vy04','Sign and pay $100 to start','Done For You'],finder:['https://buy.stripe.com/eVqbJ11aH6Vr4iu22m4Vy00','Sign and start Bid Finder ($100/mo)','Bid Finder'],dept:['https://buy.stripe.com/9B614nf1x1B79CO7mG4Vy01','Sign and start Bid Department ($500/mo)','Your Bid Department']};
+const pick=()=>P[document.querySelector('input[name=plan]:checked').value];
+document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',()=>{g.textContent=pick()[1]}));
+document.getElementById('sd').value=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+function chk(){const ok=c.every(y=>y.checked)&&n.value.trim().length>2&&t.value.trim();g.disabled=!ok;sv.textContent=n.value.trim()||'Your signature';sv.style.color=n.value.trim()?'#111':'#9aa3b2'}
+[...c,n,t].forEach(x=>x.addEventListener('input',chk));c.forEach(x=>x.addEventListener('change',chk));
+g.onclick=async()=>{g.disabled=true;g.textContent='Saving your signature...';
+try{await fetch('https://jacktags-deals.tsimpson35.workers.dev/deals/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vendor:'H-Town',name:n.value,title:t.value,doc:'Bid Services Agreement v2, plan: '+pick()[2]})})}catch(e){}
+location.href=pick()[0]};
+</script>
 </div></main></body></html>
