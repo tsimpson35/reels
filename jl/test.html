@@ -104,15 +104,17 @@ const bind=()=>{
   document.querySelectorAll('textarea').forEach(t=>{const k=t.id.slice(2);t.value=st[k]||'';t.oninput=()=>{st[k]=t.value;save()}});
   document.querySelectorAll('.chip').forEach(c=>{const k='r_'+c.dataset.k;c.classList.toggle('on',st[k]===c.dataset.v);c.onclick=()=>{st[k]=st[k]===c.dataset.v?'':c.dataset.v;save();document.querySelectorAll(`.chip[data-k="${c.dataset.k}"]`).forEach(x=>x.classList.toggle('on',st[k]===x.dataset.v))}});
 };bind();
+if(st.sentAt){const b0=document.getElementById('sendBtn');b0.disabled=true;b0.textContent='Sent! Thank you 🙏🏿';}
 document.getElementById('sendBtn').onclick=()=>{
+  if(st.sentAt)return;
   const lines=[`Tester: ${st.name||'(no name)'}`,`Version: ${me.name==='Terence'?'main':me.name}`,''];
   F.forEach((f,i)=>{lines.push(`${i+1}. ${f.t}${st['r_'+f.k]?' ['+st['r_'+f.k]+']':''}`);lines.push(st[f.k]||'(no notes)');lines.push('')});
   lines.push('Notes:');lines.push(st.overall||'(none)');
   const b=document.getElementById('sendBtn');b.disabled=true;b.textContent='Sending…';
-  /*gform*/try{const fd=new URLSearchParams();fd.append('entry.1826321628',st.name||(me.name==='Terence'?'Someone':me.name));fd.append('entry.831426949',me.name==='Terence'?'main':me.name);const R=[1033659792, 1255447233, 1224003821, 877984843, 1800078188, 796215105, 213017742, 1237166587],N=[196946861, 1583105610, 1330976591, 1375394267, 761716041, 1010869367, 254992243, 1759641773];F.forEach((f,i)=>{if(st['r_'+f.k])fd.append('entry.'+R[i],st['r_'+f.k]);if(st[f.k])fd.append('entry.'+N[i],st[f.k])});if(st.overall)fd.append('entry.978987534',st.overall);fetch('https://docs.google.com/forms/d/e/1FAIpQLSdJoOckOjqxLZeR1F6zhx-sviSWDYioZ0SVKfzK-s6ruKrOKg/formResponse',{method:'POST',mode:'no-cors',body:fd})}catch(e){}
+  /*gform*/try{const fd=new URLSearchParams();fd.append('entry.1826321628',st.name||(me.name==='Terence'?'Someone':me.name));fd.append('entry.831426949',me.name==='Terence'?'main':me.name);const R=[1033659792, 1255447233, 1224003821, 877984843, 1800078188, 796215105, 213017742, 1237166587],N=[196946861, 1583105610, 1330976591, 1375394267, 761716041, 1010869367, 254992243, 1759641773];F.forEach((f,i)=>{if(st['r_'+f.k])fd.append('entry.'+R[i],st['r_'+f.k]);if(st[f.k])fd.append('entry.'+N[i],st[f.k])});if(st.overall)fd.append('entry.978987534',st.overall);var GF=fetch('https://docs.google.com/forms/d/e/1FAIpQLSdJoOckOjqxLZeR1F6zhx-sviSWDYioZ0SVKfzK-s6ruKrOKg/formResponse',{method:'POST',mode:'no-cors',body:fd})}catch(e){var GF=Promise.reject(e)}
+  GF.then(()=>{st.sentAt=Date.now();save();b.textContent='Sent! Thank you 🙏🏿';document.getElementById('saved').textContent='We got your notes.';}).catch(()=>{b.disabled=false;b.textContent='Send my notes';alert('That did not go through. Check your connection and try again.');});
   fetch('https://formsubmit.co/ajax/terence@joinlinks.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:(st.name||(me.name==='Terence'?'Someone':me.name))+' just filled out your form',_cc:'jelani@jacktags.com,matthew.greene55@gmail.com',_template:'box',_captcha:'false',Tester:st.name||'(no name)',Version:me.name==='Terence'?'main':me.name,Notes:lines.join('\n')})})
-  .then(r=>r.json()).then(()=>{b.textContent='Sent! Thank you 🙏🏿';document.getElementById('saved').textContent='We got your notes.';})
-  .catch(()=>{b.disabled=false;b.textContent='Send my notes';alert('That did not go through. Check your connection and try again.');});
+  .catch(()=>{});
 };
 </script>
 <script>/*track*/try{const a=new URLSearchParams(location.search).get('as')||'someone';const k='jl_seen_notes_'+a;if(!localStorage.getItem(k)){localStorage.setItem(k,1);fetch('https://formsubmit.co/ajax/terence@joinlinks.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:a.charAt(0).toUpperCase()+a.slice(1)+' just opened the notes sheet',_cc:'jelani@jacktags.com',_template:'box',_captcha:'false',Who:a,Page:'notes',Device:navigator.userAgent})})}}catch(e){}</script></body>
