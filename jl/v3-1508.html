@@ -549,7 +549,8 @@ function fresh(){for(let i=VN.length-1;i>=0;i--)if(VN[i].mine)VN.splice(i,1);S={
 fresh();
 const ev=id=>S.events.find(e=>e.id===id);
 const cm=id=>S.comms.find(c=>c.id===id);
-function done(k){if(!S.done[k]){S.done[k]=1;drawTries();}}
+function done(k){if(!S.done[k]){S.done[k]=1;drawTries();try{window.JLdone&&window.JLdone(k)}catch(_){}}}
+window.JLme=()=>people.me&&people.me.name;window.JLgo=k=>{try{if(FLOWGO[k]){stack=FLOWGO[k]();render();}}catch(_){}};
 const FLOWS=[['Payouts','payouts'],['Set up Stripe','stripeonb'],['Sales','sales:'],['Text your guests','textguests:'],['Stats','stats:'],['Check in guests','checkin:'],['Refund a ticket','refundtest'],['Refund requests','refundhost'],['Community money','cmoney'],['Get verified','verify'],['JoinLinks+','plus'],['Update my algorithm','prefs'],['Drafts','draftsdemo'],['Welcome screen','onboard'],['Make a Link from a post','feed'],['Submit an offer','venue:v6'],['Tentative date','event:sound']];
 function drawFlows(){document.getElementById('flows').innerHTML=FLOWS.map(([t,g],i)=>`<button class="sbtn" data-f="${i}">${t}</button>`).join('');
  [...document.querySelectorAll('#flows .sbtn')].forEach(b=>b.onclick=()=>{const [g,a]=FLOWS[+b.dataset.f][1].split(':');
