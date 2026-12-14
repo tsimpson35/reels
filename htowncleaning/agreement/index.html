@@ -131,6 +131,6 @@ function chk(){const p=plan(),d=sel().includes('dept')&&p[0]!==L.call;g.disabled
 document.querySelectorAll('input').forEach(x=>x.addEventListener('change',chk));chk();
 g.onclick=async()=>{const p=plan();g.disabled=true;g.textContent='One sec...';
 try{await fetch('https://jacktags-deals.tsimpson35.workers.dev/deals/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vendor:'H-Town',name:'Checked I agree',title:'agreement page',doc:'Bid Services Agreement v2, plans: '+sel().join(', ')})})}catch(e){}
-location.href=p[0]};
+(window.top||window).location.href=p[0]};
 </script>
 </div></main></body></html>
