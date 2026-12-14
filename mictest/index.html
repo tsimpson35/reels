@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Call recorder test</title>
+<style>body{background:#0f1220;color:#e8ecf5;font:16px -apple-system,Helvetica,sans-serif;max-width:760px;margin:40px auto;padding:0 20px}
+button{font:600 16px inherit;padding:12px 22px;border-radius:10px;border:0;background:#4d8ef7;color:#fff;cursor:pointer}button.on{background:#e5484d}
+textarea{width:100%;min-height:340px;margin-top:16px;background:#171b2e;color:#fff;border:1px solid #2a3050;border-radius:10px;padding:14px;font:15px/1.5 inherit;box-sizing:border-box}
+#st{margin-left:12px;color:#9aa3bd}#live{color:#9aa3bd;font-style:italic;min-height:22px;margin-top:10px}</style></head><body>
+<h2>Call recorder test</h2><p style="color:#9aa3bd">Hit Record, put a call (or a YouTube video) on speaker, and watch the words land. Same engine as the hub's Record button. Nothing is saved anywhere.</p>
+<button id="b">🎙️ Record</button><span id="st">Ready</span><div id="live"></div><textarea id="t" placeholder="Transcript shows up here"></textarea>
+<script>
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,b=document.getElementById('b'),t=document.getElementById('t'),st=document.getElementById('st'),live=document.getElementById('live');
+let r=null,want=false,restarts=0,t0=0;
+if(!SR){st.textContent='Voice not available in this browser. Use Chrome.';b.disabled=true}
+function tick(){if(want){st.textContent='Listening · '+Math.round((Date.now()-t0)/1000)+'s · restarts: '+restarts;setTimeout(tick,1000)}}
+b.onclick=()=>{
+ if(want){want=false;r.stop();b.textContent='🎙️ Record';b.classList.remove('on');st.textContent='Stopped · restarts: '+restarts;live.textContent='';return}
+ r=new SR();r.continuous=true;r.interimResults=true;r.lang='en-US';want=true;restarts=0;t0=Date.now();
+ r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const x=ev.results[i][0].transcript;if(ev.results[i].isFinal)t.value+=x.trim()+'\n';else interim+=x}live.textContent=interim;t.scrollTop=t.scrollHeight};
+ r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){want=false;st.textContent='Mic blocked. Allow the mic in the address bar.';b.textContent='🎙️ Record';b.classList.remove('on')}};
+ r.onend=()=>{if(want){restarts++;try{r.start()}catch(_){}}};
+ r.start();b.textContent='⏹️ Stop';b.classList.add('on');tick()};
+</script></body></html>
