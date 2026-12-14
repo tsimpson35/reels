@@ -46,8 +46,8 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <h2><span>3.</span>Price</h2>
 <table>
 <tr><th>Plan</th><th>What you pay</th></tr>
-<tr><td>First bid</td><td>$100: $50 up front, $50 when we deliver the finished bid</td></tr>
-<tr><td>Bid Finder</td><td>$100 a month</td></tr>
+<tr><td>First bid</td><td>$100, paid when you sign up</td></tr>
+<tr><td>Bid Finder</td><td>$50 a month</td></tr>
 <tr><td>Done For You</td><td>$200 a bid: $100 up front, $100 when we deliver the finished bid</td></tr>
 <tr><td>Your Bid Department</td><td>Custom price. We talk it through first.</td></tr>
 </table>
@@ -58,7 +58,7 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <h2><span>4.</span>Success fee if you win</h2>
 <p>On bids we write and submit for you, if you win, you pay JackTags a success fee for our bid work:</p>
 <ul>
-<li><b>Done For You and First bid:</b> 2.5% of the first year's contract value, then 1.5% of each renewal year.</li>
+<li><b>Your first bid:</b> 2% of the contract value.</li><li><b>Done For You:</b> 2.5% of the first year's contract value, then 1.5% of each renewal year.</li>
 <li><b>Your Bid Department:</b> 1.5% of the first year's contract value, then 1% of each renewal year.</li>
 </ul>
 <p>We invoice it in step with the agency paying you, so you never pay us before you get paid. No win, no fee. Bid Finder has no success fee.</p>
@@ -90,14 +90,14 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <section class="step">
 <h3>Pick your plan <span style="font-weight:500;font-size:15px;color:#666">(pick one or more)</span></h3>
 <div class="plans">
-<label class="plan"><input type="checkbox" name="plan" value="first" checked><div><div class="pn">Your first bid</div><div class="pp">$100</div><div class="pd">$50 now, $50 when we deliver the finished bid</div></div></label>
-<label class="plan"><input type="checkbox" name="plan" value="finder"><div><div class="pn">Bid Finder</div><div class="pp">$100<small> a month</small></div><div class="pd">We find the bids, you write them</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="first" checked><div><div class="pn">Your first bid</div><div class="pp">$100</div><div class="pd">We write your proposal and submit it with you</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="finder"><div><div class="pn">Bid Finder</div><div class="pp">$50<small style="white-space:nowrap">/mo</small></div><div class="pd">We find the bids, you write them</div></div></label>
 <label class="plan"><input type="checkbox" name="plan" value="dept"><div><div class="pn">Your Bid Department</div><div class="pp">Let's talk</div><div class="pd">We find and write your bids every month</div></div></label>
 </div>
 </section>
 
 <section class="step">
-<button id="go" disabled>Pay $50 to start</button>
+<button id="go" disabled>Pay $100 to start</button>
 <p class="note">Checking the box above is your agreement. For per-bid plans, the second half link comes with your finished bid.</p>
 </section>
 <style>
@@ -128,12 +128,12 @@ const L={first:'https://buy.stripe.com/14AbJ18D94Nj6qC7mG4Vy09',finder:'https://
 const ok=document.getElementById('ok'),g=document.getElementById('go'),nt=document.querySelector('.note');
 const sel=()=>[...document.querySelectorAll('input[name=plan]:checked')].map(x=>x.value);
 function plan(){const p=sel(),f=p.includes('first'),b=p.includes('finder'),d=p.includes('dept');
- if(f&&b)return[L.both,'Pay $50 + start Bid Finder ($100/mo)'];
- if(f)return[L.first,'Pay $50 to start'];
- if(b)return[L.finder,'Start Bid Finder ($100/mo)'];
+ if(f&&b)return[L.both,'Pay $100 + start Bid Finder ($50/mo)'];
+ if(f)return[L.first,'Pay $100 to start'];
+ if(b)return[L.finder,'Start Bid Finder ($50/mo)'];
  if(d)return[L.call,'Book a call'];return[null,'Pick a plan']}
 function chk(){const p=plan(),d=sel().includes('dept')&&p[0]!==L.call;g.disabled=!(ok.checked&&p[0]);g.textContent=p[1];
- nt.textContent='Checking the box above is your agreement. For your first bid, the second $50 link comes with your finished bid.'+(d?' We\'ll reach out to set up a call about Your Bid Department.':'')}
+ nt.textContent='Checking the box above is your agreement.'+(d?' We\'ll reach out to set up a call about Your Bid Department.':'')}
 document.querySelectorAll('input').forEach(x=>x.addEventListener('change',chk));chk();
 g.onclick=async()=>{const p=plan();g.disabled=true;g.textContent='One sec...';
 try{await fetch('https://jacktags-deals.tsimpson35.workers.dev/deals/api/sign',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({vendor:'H-Town',name:'Checked I agree',title:'agreement page',doc:'Bid Services Agreement v2, plans: '+sel().join(', ')})})}catch(e){}
