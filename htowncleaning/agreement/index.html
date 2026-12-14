@@ -30,8 +30,8 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 
 <h2><span>1.</span>What we do</h2>
 <ul>
-<li>Find state, local and federal bids that fit your business, and send them to you with a plain summary: scope, due dates, how they score, and anything that could sink the bid.</li>
-<li>On plans where we write bids: read the full bid packet, build the price sheet with you, fill out the forms, write the proposal, and submit it on your behalf.</li>
+<li>Bid Finder: find state, local and federal bids that fit your business, and send them to you with a plain summary: scope, due dates, how they score, and anything that could sink the bid.</li>
+<li>For the MD Anderson bid: read the full bid packet, build the price sheet with you, fill out the forms, write the proposal, and submit it on your behalf.</li>
 <li>Pull past winners' prices when we can get them, so your price is set against real numbers.</li>
 </ul>
 
@@ -46,20 +46,15 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <h2><span>3.</span>Price</h2>
 <table>
 <tr><th>Plan</th><th>What you pay</th></tr>
-<tr><td>First bid</td><td>$100, paid when you sign up</td></tr>
+<tr><td>MD Anderson bid</td><td>$100. We write your proposal and submit it with you.</td></tr>
 <tr><td>Bid Finder</td><td>$50 a month</td></tr>
-<tr><td>Done For You</td><td>$200 a bid: $100 up front, $100 when we deliver the finished bid</td></tr>
-<tr><td>Your Bid Department</td><td>Custom price. We talk it through first.</td></tr>
 </table>
-<p>You pay for the plan you pick at checkout. Monthly plans renew each month until you cancel.</p>
-<p><b>How a per-bid job gets paid (First bid and Done For You):</b> you pay half up front and we start building. We send you a watermarked copy of the finished bid. On delivery you pay the other half and we submit the clean version together.</p>
-<p><b>Escrow option:</b> on bigger jobs, if you'd rather the money sit with a neutral company, we can run payment through Escrow.com. It releases to us only after you approve the bid. Escrow.com's fee is added to the price.</p>
+<p>You pay at checkout. Bid Finder renews each month until you cancel.</p>
 
 <h2><span>4.</span>Success fee if you win</h2>
 <p>On bids we write and submit for you, if you win, you pay JackTags a success fee for our bid work:</p>
 <ul>
-<li><b>Your first bid:</b> 2% of the contract value.</li><li><b>Done For You:</b> 2.5% of the first year's contract value, then 1.5% of each renewal year.</li>
-<li><b>Your Bid Department:</b> 1.5% of the first year's contract value, then 1% of each renewal year.</li>
+<li><b>2% of the contract value.</b></li>
 </ul>
 <p>We invoice it in step with the agency paying you, so you never pay us before you get paid. No win, no fee. Bid Finder has no success fee.</p>
 
@@ -90,22 +85,21 @@ th{text-align:left;background:var(--soft);padding:10px 12px;font-weight:600}td{p
 <section class="step">
 <h3>Pick your plan <span style="font-weight:500;font-size:15px;color:#666">(pick one or more)</span></h3>
 <div class="plans">
-<label class="plan"><input type="checkbox" name="plan" value="first" checked><div><div class="pn">Your first bid</div><div class="pp">$100</div><div class="pd">We write your proposal and submit it with you</div></div></label>
+<label class="plan"><input type="checkbox" name="plan" value="first" checked><div><div class="pn">MD Anderson bid</div><div class="pp">$100</div><div class="pd">We write your proposal and submit it with you</div></div></label>
 <label class="plan"><input type="checkbox" name="plan" value="finder"><div><div class="pn">Bid Finder</div><div class="pp">$50<small style="white-space:nowrap">/mo</small></div><div class="pd">We find the bids, you write them</div></div></label>
-<label class="plan"><input type="checkbox" name="plan" value="dept"><div><div class="pn">Your Bid Department</div><div class="pp">Let's talk</div><div class="pd">We find and write your bids every month</div></div></label>
 </div>
 </section>
 
 <section class="step">
 <button id="go" disabled>Pay $100 to start</button>
-<p class="note">Checking the box above is your agreement. For per-bid plans, the second half link comes with your finished bid.</p>
+<p class="note">Checking the box above is your agreement.</p>
 </section>
 <style>
 .step{margin-top:28px;padding-top:24px;border-top:1px solid #e5e7eb}
 .step h3{font-size:20px;margin:0 0 14px}
 .agree{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:700;cursor:pointer}
 .agree input{width:22px;height:22px;flex:none;accent-color:#111}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .plan{position:relative;display:block;padding:18px;border:1.5px solid #d6dae1;border-radius:14px;cursor:pointer;background:#fff}
 .plan input{position:absolute;opacity:0}
 .plan:has(input:checked){border-color:#111;box-shadow:0 0 0 1.5px #111;background:#fafafa}
