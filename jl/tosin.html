@@ -1792,7 +1792,7 @@ screenEl.addEventListener('click',e=>{
    sheet(`<div style="font-size:20px;font-weight:700;margin:0 4px 14px">Add your link on IG</div>
    <div style="display:flex;align-items:center;gap:10px;background:#F4F1EE;border-radius:14px;padding:12px 14px;margin:0 0 16px">${ic('link',18,'#A5391C',2.2)}<span style="flex:1;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${url}</span><span style="font-size:12.5px;font-weight:700;color:#1E9E5A">Copied ✓</span></div>
    ${st(stk,'Tap the sticker','Top of your story, the square smiley')}${st(lnk,'Tap Link','In the sticker tray')}${st(pst,'Paste it in','Your Link is already copied')}
-   <button class="btn full" style="background:linear-gradient(135deg,#9B4DFF,#6C2BD9);margin-top:4px" data-act="igopen">Open Instagram</button>`);},
+   <button class="btn full" style="background:linear-gradient(135deg,#9B4DFF,#6C2BD9);margin-top:4px" data-act="igopen">Share to IG Story</button>`);},
   igopen(){closeSheet();say('Opening Instagram Stories');},
   chatmod(){const cid=id;const fz=(S.frozen||{})[cid];const M=modOf(cid);const nr=Object.values(M.restr).filter(Boolean).length;
    const chip=(k,t,icn)=>`<button data-act="modtog" data-id="${cid}" data-v="${k}" style="flex:1;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;background:${M[k]?'#A5391C':'#F4F1EE'};color:${M[k]?'#fff':'#111'}">${ic(icn,16,M[k]?'#fff':'#111',2.2)}${t}</button>`;
