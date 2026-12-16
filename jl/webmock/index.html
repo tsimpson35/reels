@@ -1,0 +1,173 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>JoinLinks mobile web</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:#fff;display:flex;justify-content:center;min-height:100vh}
+.ph{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#3a1f14 0,#1B1716 260px,#1B1716 100%);position:relative;overflow:hidden}
+@media(min-width:600px){body{padding:20px}.ph{height:860px;min-height:0;border-radius:46px;border:1px solid #2a2321}}
+.scr{display:none;position:absolute;inset:0;overflow-y:auto;padding-bottom:110px}.scr.on{display:block}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(27,23,22,.85);backdrop-filter:blur(10px)}
+.bar img{height:26px}.url{font-size:11px;color:#8a8380;background:#2A2321;border-radius:12px;padding:6px 10px}
+.pad{padding:0 18px}h1{font-size:24px;margin:14px 0 4px;line-height:1.2}h2{font-size:17px;margin:20px 0 10px}
+.m{color:#B5ABA5;font-size:13px;line-height:1.5}.o{color:#F0875F}
+.cover{height:210px;margin:6px 16px 0;border-radius:22px;background-size:cover;background-position:center;position:relative}
+.logo{width:64px;height:64px;border-radius:18px;border:3px solid #1B1716;background-size:cover;position:absolute;left:14px;bottom:-26px}
+.avs{display:flex;align-items:center;gap:8px;font-size:13px;color:#D9D0CB;margin:12px 0}.avs i{width:26px;height:26px;border-radius:50%;border:2px solid #1B1716;margin-left:-9px;background-size:cover}.avs i:first-child{margin-left:0}
+.btn{height:50px;border-radius:25px;background:#E0582A;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;width:100%}
+.btn.soft{background:#33231c;color:#F0875F}
+.card{background:#2A2321;border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center;margin:8px 0;cursor:pointer}
+.card .th{width:58px;height:58px;border-radius:14px;background-size:cover;flex-shrink:0}.card b{font-size:14px}
+.chatprev{background:#2A2321;border-radius:20px;padding:14px;position:relative;overflow:hidden}
+.msg{display:flex;gap:8px;margin:8px 0;align-items:flex-end}.msg i{width:28px;height:28px;border-radius:50%;background-size:cover;flex-shrink:0}
+.bub{background:#332b28;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:13.5px;max-width:78%}.bub small{display:block;color:#F0875F;font-size:11px;font-weight:600}
+.me{justify-content:flex-end}.me .bub{background:#E0582A;border-radius:16px 16px 4px 16px}
+.fade{position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#2A2321)}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:12px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#1B1716 30%);z-index:8}
+@media(min-width:600px){.dock{position:absolute}}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:none}.sheetbg.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#241E1C;border-radius:28px 28px 0 0;padding:12px 20px calc(26px + env(safe-area-inset-bottom));max-width:430px;margin:0 auto}
+.grab{width:40px;height:5px;border-radius:3px;background:#4a413d;margin:0 auto 14px}
+.in{width:100%;height:52px;border-radius:16px;background:#2E2724;border:1.5px solid #3A322F;color:#fff;font:16px Poppins;padding:0 14px;outline:none;margin:10px 0}
+.in:focus{border-color:#E0582A}
+.otp{width:100%;height:56px;border-radius:16px;background:#2E2724;border:1.5px solid #3A322F;color:#fff;font:600 24px Poppins;letter-spacing:12px;text-align:center;outline:none;margin:12px 0}
+.tog{display:flex;align-items:center;justify-content:space-between;background:#2E2724;border-radius:16px;padding:12px 14px;margin:12px 0}
+.sw{width:46px;height:28px;border-radius:14px;background:#E0582A;position:relative;cursor:pointer;flex-shrink:0}.sw::after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.sw.off{background:#4a413d}.sw.off::after{right:21px}
+.fine{font-size:10.5px;color:#8a8380;line-height:1.4}
+.chathead{display:flex;align-items:center;gap:10px;padding:12px 16px;position:sticky;top:0;background:rgba(27,23,22,.92);backdrop-filter:blur(10px);z-index:5}
+.chathead .lg{width:38px;height:38px;border-radius:12px;background-size:cover}.ib{margin-left:auto;display:flex;gap:14px;align-items:center}
+.badge{position:absolute;top:-6px;right:-8px;background:#E0344B;font-size:10px;font-weight:700;border-radius:9px;padding:1px 5px}
+.compose{display:flex;gap:8px;align-items:center;border:1.5px solid #3A322F;border-radius:26px;padding:6px 6px 6px 16px;background:#241E1C;color:#8a8380;font-size:14px}.compose span:last-child{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#E0582A}
+.welcome{background:#33231c;border-radius:16px;padding:12px 14px;margin:12px 16px;font-size:13px;color:#F3D9CC}
+.ios{background:#f2f2f7;color:#000;min-height:100%;font-family:-apple-system,system-ui}
+.ios .hd{text-align:center;padding:14px;border-bottom:1px solid #ddd;font-size:13px;color:#555}.ios .hd b{display:block;color:#000;font-size:15px}
+.tx{background:#e5e5ea;border-radius:18px;padding:10px 13px;margin:8px 14px;max-width:80%;font-size:14.5px;line-height:1.35}.tx a{color:#0a66ff}
+.ts{text-align:center;font-size:11px;color:#888;margin-top:14px}
+.hub a{display:block;background:#2A2321;border-radius:18px;padding:14px 16px;margin:10px 0;color:#fff;text-decoration:none;cursor:pointer}.hub a span{display:block;font-size:12.5px;color:#B5ABA5;margin-top:2px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#2E2724;border-radius:20px;padding:10px 16px;font-size:13px;z-index:40;display:none}
+
+.iab{display:none;position:sticky;top:0;z-index:9;background:#fff;color:#000;font-family:-apple-system,system-ui;padding:10px 14px 8px;border-bottom:1px solid #ddd}
+.iab.tt{background:#111;color:#fff;border-color:#222}
+.iab .row{display:flex;align-items:center;justify-content:space-between;font-size:20px}.iab .u{font-size:12px;text-align:center;line-height:1.2}.iab .u b{display:block;font-size:13px}
+.ph.inapp .iab{display:block}.ph.inapp .bar{display:none}
+.ig{background:#000;min-height:100%;font-family:-apple-system,system-ui;color:#fff}
+.ig .top{display:flex;justify-content:space-between;padding:12px 16px;font-weight:700;font-size:17px}
+.ig .pf{display:flex;gap:18px;align-items:center;padding:6px 16px}.ig .pf .p{width:84px;height:84px;border-radius:50%;background-size:cover;border:2px solid #E0582A}
+.ig .st{display:flex;gap:22px;font-size:13px;text-align:center}.ig .st b{display:block;font-size:16px}
+.ig .bio{padding:8px 16px;font-size:13.5px;line-height:1.45}.ig .bio a{color:#9ec5ff;cursor:pointer}
+.ig .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}.ig .grid div{aspect-ratio:3/4;background-size:cover;background-position:center}
+.story{position:relative;min-height:100vh;background:#000 center/cover;font-family:-apple-system,system-ui}
+@media(min-width:600px){.story{min-height:860px}}
+.story .prog{position:absolute;top:10px;left:10px;right:10px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}.story .prog i{display:block;width:60%;height:100%;background:#fff;border-radius:2px}
+.story .who{position:absolute;top:22px;left:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}.story .who i{width:30px;height:30px;border-radius:50%;background-size:cover}
+.sticker{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:#fff;color:#0a66ff;font-weight:700;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4);white-space:nowrap}
+.tt{background:#111}
+</style></head><body><div class="ph" id="ph"><div class="iab" id="iab"><div class="row"><span data-close style="cursor:pointer">✕</span><div class="u"><b id="iabhost">joinlinks.app</b><span id="iabsrc">Instagram</span></div><span>⋯</span></div></div>
+
+<!-- HUB -->
+<div class="scr on" id="hub"><div class="bar"><img src="logo.png"><span class="url">mock · mobile web</span></div><div class="pad hub">
+<h1>JoinLinks on mobile web</h1><div class="m">What people see when they tap a JoinLinks link on their phone (IG bio, a text, a story). Same look as the 3.0 app. Sign-in only shows up when they tap Join, RSVP or Get tickets.</div>
+<h2>Start from an app</h2>
+<a data-src="ig">Instagram bio link<span>@youngblackoutside → link in bio → community page</span></a>
+<a data-src="story">Instagram story link sticker<span>Kee's story → "Open Mic tonight" sticker → Link page</span></a>
+<a data-src="tt">TikTok bio link<span>@inglewoodlocals → link in bio → group chat invite</span></a>
+<a data-src="sms">A friend texts a link<span>Messages → tap the link → Link page</span></a>
+<h2>Or open a link directly</h2>
+<a data-go="comm">Community link<span>joinlinks.app/c/young-black-outside · Join → in the group chat</span></a>
+<a data-go="invite">Group chat invite<span>joinlinks.app/chat/… · preview, Join the chat</span></a>
+<a data-go="link">Link (event) page<span>joinlinks.app/links/… · RSVP → in the Link chat</span></a>
+<a data-go="texts">Text updates they get<span>What lands in their Messages after joining</span></a>
+<a href="../checkout/index.html">Ticket checkout (Posh-style)<span>Get tickets → sign in at checkout → one Pay screen</span></a>
+<a data-go="settings">Text update settings<span>Per community / per Link, Pause all</span></a>
+</div></div>
+
+<!-- COMMUNITY LANDING -->
+<div class="scr" id="comm"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><img src="logo.png"><span class="url">Open app</span></div>
+<div class="cover" style="background-image:url(ybo.jpg)"><div class="logo" style="background-image:url(ybo.jpg)"></div></div>
+<div class="pad" style="margin-top:34px"><h1>Young, bLAck &amp; Outside</h1><div class="m">Outdoor adventures, culture and genuine friendships across LA.</div>
+<div class="avs"><span style="display:flex"><i style="background-image:url(kee.jpg)"></i><i style="background-image:url(tae.jpg)"></i><i style="background-image:url(tamara.jpg)"></i></span>Kee, Tae +1,402 members · <span style="color:#5fd38d">● 38 active now</span></div>
+<h2>Upcoming Links</h2>
+<div class="card" data-go="link"><div class="th" style="background-image:url(fl.jpg)"></div><div><b>Faithbased Spoken Word Open Mic</b><div class="m">Wed 7 PM · W Pico Blvd · 43 going</div></div></div>
+<div class="card" data-go="link"><div class="th" style="background-image:url(gamenight.jpg)"></div><div><b>Comedy &amp; Game Night</b><div class="m">Fri 7:30 PM · Dave &amp; Buster's · 12 going</div></div></div>
+<h2>In the chat right now</h2>
+<div class="chatprev"><div class="msg"><i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Who's pulling up to Griffith Saturday? 🙌🏿</div></div><div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Tae</small>Me and 3 others, carpooling from Inglewood</div></div><div class="msg"><i style="background-image:url(tamara.jpg)"></i><div class="bub"><small>Tamara</small>Save me a seat!!</div></div><div class="fade"></div></div>
+</div><div class="dock"><button class="btn" data-join="comm">Join the community · it's free</button></div></div>
+
+<!-- CHAT INVITE -->
+<div class="scr" id="invite"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><img src="logo.png"><span class="url">Open app</span></div>
+<div class="pad" style="text-align:center;padding-top:30px"><div style="width:86px;height:86px;border-radius:26px;margin:0 auto;background:url(ie.jpg) center/cover"></div>
+<h1>Inglewood Locals</h1><div class="m">Tae invited you to the group chat</div>
+<div class="avs" style="justify-content:center"><span style="display:flex"><i style="background-image:url(kee.jpg)"></i><i style="background-image:url(tae.jpg)"></i><i style="background-image:url(tamara.jpg)"></i></span>1,240 members · <span style="color:#5fd38d">● active now</span></div></div>
+<div class="pad"><div class="chatprev" style="text-align:left"><div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Tae</small>Best tacos in Inglewood? Go.</div></div><div class="msg"><i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Taco Mesita on Market, don't argue</div></div><div class="fade"></div></div></div>
+<div class="dock"><button class="btn" data-join="invite">Join the chat</button></div></div>
+
+<!-- LINK PAGE -->
+<div class="scr" id="link"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><img src="logo.png"><span class="url">Open app</span></div>
+<div class="cover" style="height:330px;background-image:url(fl.jpg)"></div><div class="pad"><h1>Faithbased Spoken Word Open Mic &amp; Trivia Night</h1><div class="m">Wed, Dec 16 · 7 PM · Eugene's Reception, W Pico Blvd</div>
+<div class="avs"><span style="display:flex"><i style="background-image:url(kee.jpg)"></i><i style="background-image:url(tae.jpg)"></i><i style="background-image:url(tamara.jpg)"></i></span>Kee, Tae +41 going</div>
+<div class="m">Hosted by <span class="o">Young, bLAck &amp; Outside</span>. Poetry, open mic and trivia. Free with RSVP. Address shows after you RSVP.</div></div>
+<div class="dock"><button class="btn" data-join="link">RSVP · Going 🙌🏿</button></div></div>
+
+<!-- CHAT (after join) -->
+<div class="scr" id="chat"><div class="chathead"><span data-go="hub" style="cursor:pointer;font-size:22px">‹</span><div class="lg" id="chlg"></div><div><b id="chname" style="font-size:15px">Young, bLAck &amp; Outside</b><div class="m" style="font-size:11.5px">Community chat</div></div><div class="ib"><span style="position:relative;cursor:pointer" data-go="link">📅<span class="badge">2</span></span><span style="cursor:pointer" data-go="settings">⋮</span></div></div>
+<div class="welcome" id="welcome">👋🏿 You're in! Say hi. <b>Text updates are on</b> for this community, reply STOP anytime.</div>
+<div class="pad" id="thread"><div class="msg"><i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Who's pulling up to Griffith Saturday? 🙌🏿</div></div><div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Tae</small>Me and 3 others, carpooling from Inglewood</div></div><div class="msg me"><div class="bub">Hey y'all! New here 👋🏿</div></div></div>
+<div class="dock"><div class="compose"><span>＋</span><input id="cm" placeholder="Message" style="flex:1;background:transparent;border:0;outline:0;color:#fff;font:14px Poppins"><span id="send" style="cursor:pointer"></span></div></div></div>
+
+<!-- TEXTS -->
+<div class="scr" id="texts"><div class="ios"><div class="hd"><span data-go="hub" style="cursor:pointer;float:left;color:#0a66ff">‹ Back</span><b>JoinLinks</b>Text Message</div>
+<div class="ts">Today 9:02 AM</div><div class="tx">You're in Young, bLAck &amp; Outside 🙌🏿 38 people are active in the chat right now. <a data-open="comm" data-from="Messages">joinlinks.app/c/ybo</a><br><br>Reply STOP to opt out.</div>
+<div class="ts">Tue 6:10 PM</div><div class="tx">New Link in Young, bLAck &amp; Outside: Comedy &amp; Game Night, Fri 7:30 PM at Dave &amp; Buster's. 12 going. <a data-open="link" data-from="Messages">joinlinks.app/l/cgn</a></div>
+<div class="ts">Wed 10:00 AM</div><div class="tx">Tonight 7 PM: Faithbased Spoken Word Open Mic 🎤 Address: 5023 W Pico Blvd. 43 going, see who 👉🏿 <a data-open="link" data-from="Messages">joinlinks.app/l/fsw</a></div>
+<div class="ts">Wed 4:12 PM</div><div class="tx">Heads up: Open Mic moved to 7:30 PM. <a data-open="link" data-from="Messages">joinlinks.app/l/fsw</a></div>
+<div class="ts">Thu 8:00 PM</div><div class="tx">Your community chat was busy today: 24 new messages in Inglewood Locals. <a data-go="chat">Open the chat</a></div>
+</div></div>
+
+<!-- SETTINGS -->
+<div class="scr" id="settings"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><b style="font-size:15px">Text updates</b><span></span></div><div class="pad">
+<div class="m">Texts go to (631) 572-7667 · <span class="o">Change</span></div>
+<div class="tog"><div><b style="font-size:14px">Pause all texts</b><div class="m" style="font-size:12px">Turn back on anytime</div></div><div class="sw off"></div></div>
+<h2>Communities</h2>
+<div class="tog"><div><b style="font-size:14px">Young, bLAck &amp; Outside</b><div class="m" style="font-size:12px">New Links, changes</div></div><div class="sw"></div></div>
+<div class="tog"><div><b style="font-size:14px">Inglewood Locals</b><div class="m" style="font-size:12px">New Links, busy-chat digest</div></div><div class="sw"></div></div>
+<h2>Links you're going to</h2>
+<div class="tog"><div><b style="font-size:14px">Spoken Word Open Mic</b><div class="m" style="font-size:12px">Day-before + day-of reminders</div></div><div class="sw"></div></div>
+<div class="fine" style="margin-top:14px">Msg &amp; data rates may apply. Reply STOP to any text to opt out, HELP for help.</div>
+</div></div>
+
+
+<div class="scr" id="igp"><div class="ig"><div class="top"><span data-go="hub" style="cursor:pointer">‹</span><span>youngblackoutside</span><span>⋯</span></div>
+<div class="pf"><div class="p" style="background-image:url(ybo.jpg)"></div><div class="st"><div><b>412</b>posts</div><div><b>18.4K</b>followers</div><div><b>301</b>following</div></div></div>
+<div class="bio"><b>Young, bLAck &amp; Outside</b><br>Black adults making real friends across LA 🌲🏿<br>Hikes · culture · wellness<br><a data-open="comm" data-from="Instagram">🔗 joinlinks.app/c/ybo</a></div>
+<div class="grid"><div style="background-image:url(fl.jpg)"></div><div style="background-image:url(gamenight.jpg)"></div><div style="background-image:url(ybo.jpg)"></div><div style="background-image:url(ie.jpg)"></div><div style="background-image:url(fl.jpg)"></div><div style="background-image:url(ybo.jpg)"></div></div></div></div>
+<div class="scr" id="igs"><div class="story" style="background-image:url(fl.jpg)"><div class="prog"><i></i></div><div class="who"><i style="background-image:url(kee.jpg)"></i>kee.la · 2h<span data-go="hub" style="margin-left:auto;cursor:pointer">✕</span></div><div class="sticker" data-open="link" data-from="Instagram">🔗 OPEN MIC TONIGHT</div></div></div>
+<div class="scr" id="ttp"><div class="ig tt"><div class="top"><span data-go="hub" style="cursor:pointer">‹</span><span>Inglewood Locals</span><span>⋯</span></div>
+<div style="text-align:center;padding:10px"><div style="width:96px;height:96px;border-radius:50%;margin:0 auto;background:url(ie.jpg) center/cover"></div><div style="font-weight:700;margin-top:8px">@inglewoodlocals</div><div class="st" style="justify-content:center;margin:10px 0"><div><b>212</b>Following</div><div><b>9.8K</b>Followers</div><div><b>140K</b>Likes</div></div><div style="font-size:13.5px">Everything Inglewood 🏟️ join the group chat 👇🏿</div><div style="margin-top:6px"><a data-open="invite" data-from="TikTok" style="color:#9ec5ff;cursor:pointer;font-size:13.5px">🔗 joinlinks.app/chat/inglewood</a></div></div>
+<div class="grid"><div style="background-image:url(ie.jpg)"></div><div style="background-image:url(gamenight.jpg)"></div><div style="background-image:url(fl.jpg)"></div></div></div></div>
+<div class="scr" id="smsin"><div class="ios"><div class="hd"><span data-go="hub" style="cursor:pointer;float:left;color:#0a66ff">‹</span><b>Tae</b>iMessage</div><div class="ts">Today 3:41 PM</div><div class="tx">yo you coming tonight? we got a table 👀</div><div class="tx"><a data-open="link" data-from="Messages" style="cursor:pointer">joinlinks.app/l/spoken-word-open-mic</a><br><span style="font-size:12px;color:#555">Faithbased Spoken Word Open Mic · Wed 7 PM</span></div></div></div>
+<!-- JOIN SHEET -->
+<div class="sheetbg" id="sbg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);let J='comm';
+const names={comm:['Young, bLAck & Outside','ybo.jpg'],invite:['Inglewood Locals','ie.jpg'],link:['Spoken Word Open Mic','fl.jpg']};
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id));$(id).scrollTop=0;window.scrollTo(0,0)}
+function closeS(){$('sbg').classList.remove('on')}
+function step(n){const sh=$('sheet');const what=J=='link'?'RSVP':'join';
+ if(n==1)sh.innerHTML=`<div class="grab"></div><div style="font-weight:700;font-size:19px;text-align:center">What's your number?</div><div class="m" style="text-align:center">We'll text you a code to ${what}. No password.</div><input class="in" id="ph1" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567"><button class="btn" id="c1">Continue</button><div class="m" style="text-align:center;margin-top:12px"><span class="o">Continue with Apple</span> · <span class="o">Google</span></div>`;
+ if(n==2)sh.innerHTML=`<div class="grab"></div><div style="font-weight:700;font-size:19px;text-align:center">Enter the code</div><div class="m" style="text-align:center">Sent to ${$('ph1')?.value||'your phone'} · <span class="o" id="ed">Edit</span></div><input class="otp" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······"><div class="m" style="text-align:center">Mock: type any 6 digits</div>`;
+ if(n==3)sh.innerHTML=`<div class="grab"></div><div style="font-weight:700;font-size:19px;text-align:center">${J=='link'?"You're going 🙌🏿":"Last thing"}</div><div class="m" style="text-align:center">${J=='link'?'Address and reminders are on the way.':'Pick a name people see in the chat.'}</div>${J=='link'?'':'<input class="in" placeholder="First name" value="Rebecca">'}<div class="tog"><div><b style="font-size:14px">Text me updates</b><div class="m" style="font-size:12px">${J=='link'?'Reminders + any changes':'New Links + big changes'} for ${names[J][0]}</div></div><div class="sw" id="sw1"></div></div><div class="fine">Msg &amp; data rates may apply. Reply STOP to opt out. <span class="o">Terms</span> · <span class="o">Privacy</span></div><div style="height:12px"></div><button class="btn" id="c3">${J=='link'?'Open the Link chat':J=='invite'?'Go to the chat':'Go to the group chat'}</button>`;
+ const c1=$('c1');if(c1)c1.onclick=()=>{if(($('ph1').value.replace(/\D/g,'')).length<10){$('ph1').style.borderColor='#E0582A';return}step(2)};
+ const o=$('otp');if(o){setTimeout(()=>o.focus(),250);o.oninput=()=>{o.value=o.value.replace(/\D/g,'').slice(0,6);if(o.value.length==6)setTimeout(()=>step(3),350)};$('ed').onclick=()=>step(1)}
+ const s=$('sw1');if(s)s.onclick=()=>s.classList.toggle('off');
+ const c3=$('c3');if(c3)c3.onclick=()=>{const on=!$('sw1').classList.contains('off');closeS();$('chname').textContent=names[J][0];$('chlg').style.backgroundImage=`url(${names[J][1]})`;$('welcome').innerHTML=`👋🏿 You're in! Say hi.${on?' <b>Text updates are on</b>, reply STOP anytime.':''}`;go('chat')};
+ const p=$('ph1');if(p)setTimeout(()=>p.focus(),250)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const j=e.target.closest('[data-join]');if(j){J=j.dataset.join;$('sbg').classList.add('on');step(1);return}if(e.target.id=='sbg')closeS();const sw=e.target.closest('#settings .sw');if(sw)sw.classList.toggle('off')});
+
+const hostOf={comm:'joinlinks.app/c/ybo',invite:'joinlinks.app/chat/inglewood',link:'joinlinks.app/l/spoken-word-open-mic'};
+function openIn(id,from){const ph=$('ph');const inapp=from=='Instagram'||from=='TikTok';ph.classList.toggle('inapp',inapp);$('iab').classList.toggle('tt',from=='TikTok');$('iabhost').textContent=hostOf[id]||'joinlinks.app';$('iabsrc').textContent=from;go(id)}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.stopPropagation();openIn(o.dataset.open,o.dataset.from);return}const sr=e.target.closest('[data-src]');if(sr){$('ph').classList.remove('inapp');go({ig:'igp',story:'igs',tt:'ttp',sms:'smsin'}[sr.dataset.src]);return}if(e.target.closest('[data-close]')){$('ph').classList.remove('inapp');go('hub')}},true);
+function sendMsg(){const i=$('cm');if(!i.value.trim())return;const d=document.createElement('div');d.className='msg me';d.innerHTML='<div class="bub"></div>';d.firstChild.textContent=i.value;$('thread').appendChild(d);i.value='';setTimeout(()=>{const r=document.createElement('div');r.className='msg';r.innerHTML='<i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Welcome!! 🙌🏿 pull up Saturday</div>';$('thread').appendChild(r);$('chat').scrollTop=1e5},900)}
+setTimeout(()=>{$('send').onclick=sendMsg;$('cm').onkeydown=e=>{if(e.key=='Enter')sendMsg()}},0);
+const _go=go;go=function(id){if(id=='hub')$('ph').classList.remove('inapp');_go(id)};
+</script></body></html>
