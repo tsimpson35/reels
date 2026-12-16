@@ -67,6 +67,7 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 .appban{display:flex;align-items:center;gap:10px;background:#2A2321;margin:8px 16px 0;border-radius:16px;padding:10px 12px}.appban img{width:38px;height:38px;border-radius:10px;background:#E0582A;padding:6px}.appban b{font-size:13.5px}.appban .get{margin-left:auto;background:#E0582A;color:#fff;border-radius:16px;padding:7px 14px;font-weight:600;font-size:13px;cursor:pointer}
 .store{height:50px;border-radius:25px;background:#fff;color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-top:10px}
 .perks div{display:flex;gap:10px;align-items:center;font-size:13.5px;margin:9px 0;color:#D9D0CB}.perks i{font-style:normal;width:30px;height:30px;border-radius:10px;background:#33231c;display:flex;align-items:center;justify-content:center}
+.notif{position:fixed;top:10px;left:50%;transform:translate(-50%,-140%);width:calc(100% - 20px);max-width:410px;background:rgba(245,245,247,.97);color:#000;border-radius:20px;padding:11px 14px;z-index:50;font-family:-apple-system,system-ui;font-size:13.5px;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}.notif.on{transform:translate(-50%,0)}.notif b{display:flex;justify-content:space-between;font-size:13px}.notif b span{font-weight:400;color:#777;font-size:12px}
 </style></head><body><div class="ph" id="ph"><div class="iab" id="iab"><div class="row"><span data-close style="cursor:pointer">✕</span><div class="u"><b id="iabhost">joinlinks.app</b><span id="iabsrc">Instagram</span></div><span>⋯</span></div></div>
 
 <!-- HUB -->
@@ -121,7 +122,7 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 
 <!-- TEXTS -->
 <div class="scr" id="texts"><div class="ios"><div class="hd"><span data-go="hub" style="cursor:pointer;float:left;color:#0a66ff">‹ Back</span><b>JoinLinks</b>Text Message</div>
-<div class="ts">Today 9:02 AM</div><div class="tx">You're in Young, bLAck &amp; Outside 🙌🏿 38 people are active in the chat right now. <a data-open="comm" data-from="Messages">joinlinks.app/c/ybo</a><br><br>Get the app for instant replies: <a data-app>joinlinks.app/get</a><br>Reply STOP to opt out.</div>
+<div class="ts">Today 9:02 AM · right after joining</div><div class="tx">You're in! Welcome to Young, bLAck &amp; Outside 🙌🏿 To keep up easily, download the JoinLinks app: <a data-app>joinlinks.app/get</a><br><br>Your group chat: <a data-go="chat">joinlinks.app/c/ybo</a><br>Reply STOP to opt out.</div>
 <div class="ts">Tue 6:10 PM</div><div class="tx">New Link in Young, bLAck &amp; Outside: Comedy &amp; Game Night, Fri 7:30 PM at Dave &amp; Buster's. 12 going. <a data-open="link" data-from="Messages">joinlinks.app/l/cgn</a></div>
 <div class="ts">Wed 10:00 AM</div><div class="tx">Tonight 7 PM: Faithbased Spoken Word Open Mic 🎤 Address: 5023 W Pico Blvd. 43 going, see who 👉🏿 <a data-open="link" data-from="Messages">joinlinks.app/l/fsw</a></div>
 <div class="ts">Wed 4:12 PM</div><div class="tx">Heads up: Open Mic moved to 7:30 PM. <a data-open="link" data-from="Messages">joinlinks.app/l/fsw</a></div>
@@ -152,7 +153,7 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 <div class="scr" id="smsin"><div class="ios"><div class="hd"><span data-go="hub" style="cursor:pointer;float:left;color:#0a66ff">‹</span><b>Tae</b>iMessage</div><div class="ts">Today 3:41 PM</div><div class="tx">yo you coming tonight? we got a table 👀</div><div class="tx"><a data-open="link" data-from="Messages" style="cursor:pointer">joinlinks.app/l/spoken-word-open-mic</a><br><span style="font-size:12px;color:#555">Faithbased Spoken Word Open Mic · Wed 7 PM</span></div></div></div>
 <!-- JOIN SHEET -->
 <div class="sheetbg" id="sbg"><div class="sheet" id="sheet"></div></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div class="notif" id="notif" data-go="texts"><b>Messages <span>now</span></b><div><b style="display:inline">JoinLinks</b><br>You're in! Welcome to Young, bLAck &amp; Outside 🙌🏿 To keep up easily, download the JoinLinks app: joinlinks.app/get</div></div>
 </div>
 <script>
 const $=i=>document.getElementById(i);let J='comm';
@@ -166,9 +167,9 @@ function step(n){const sh=$('sheet');const what=J=='link'?'RSVP':'join';
  const c1=$('c1');if(c1)c1.onclick=()=>{if(($('ph1').value.replace(/\D/g,'')).length<10){$('ph1').style.borderColor='#E0582A';return}step(2)};
  const o=$('otp');if(o){setTimeout(()=>o.focus(),250);o.oninput=()=>{o.value=o.value.replace(/\D/g,'').slice(0,6);if(o.value.length==6)setTimeout(()=>step(3),350)};$('ed').onclick=()=>step(1)}
  
- const c3=$('c3');if(c3)c3.onclick=()=>{const on=$('sw1').checked;closeS();$('chname').textContent=names[J][0];$('chlg').style.backgroundImage=`url(${names[J][1]})`;$('welcome').innerHTML=`👋🏿 You're in! Say hi.${on?' <b>Text updates are on</b>, reply STOP anytime.':''} <span class=\"o\" data-app style=\"cursor:pointer\">Get the app ›</span>`;go('chat')};
+ const c3=$('c3');if(c3)c3.onclick=()=>{const on=$('sw1').checked;closeS();$('chname').textContent=names[J][0];$('chlg').style.backgroundImage=`url(${names[J][1]})`;$('welcome').innerHTML=`👋🏿 You're in! Say hi.${on?' <b>Text updates are on</b>, reply STOP anytime.':''} <span class=\"o\" data-app style=\"cursor:pointer\">Get the app ›</span>`;go('chat');if(on){const n=$('notif');n.querySelector('div').innerHTML=`<b style="display:inline">JoinLinks</b><br>You're in! Welcome to ${names[J][0]} 🙌🏿 To keep up easily, download the JoinLinks app: joinlinks.app/get`;setTimeout(()=>n.classList.add('on'),1800);setTimeout(()=>n.classList.remove('on'),7500)}};
  const p=$('ph1');if(p)setTimeout(()=>p.focus(),250)}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const j=e.target.closest('[data-join]');if(j){J=j.dataset.join;$('sbg').classList.add('on');step(1);return}if(e.target.id=='sbg')closeS();const sw=e.target.closest('#settings .sw');if(sw)sw.classList.toggle('off')});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('notif').classList.remove('on');if(g.id=='notif')$('ph').classList.remove('inapp');go(g.dataset.go);return}const j=e.target.closest('[data-join]');if(j){J=j.dataset.join;$('sbg').classList.add('on');step(1);return}if(e.target.id=='sbg')closeS();const sw=e.target.closest('#settings .sw');if(sw)sw.classList.toggle('off')});
 
 const hostOf={comm:'joinlinks.app/c/ybo',invite:'joinlinks.app/chat/inglewood',link:'joinlinks.app/l/spoken-word-open-mic'};
 function openIn(id,from){const ph=$('ph');const inapp=from=='Instagram'||from=='TikTok';ph.classList.toggle('inapp',inapp);$('iab').classList.toggle('tt',from=='TikTok');$('iabhost').textContent=hostOf[id]||'joinlinks.app';$('iabsrc').textContent=from;go(id)}
