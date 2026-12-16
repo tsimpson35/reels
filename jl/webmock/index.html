@@ -4,7 +4,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:#fff;display:flex;justify-content:center;min-height:100vh}
 .ph{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#3a1f14 0,#1B1716 260px,#1B1716 100%);position:relative;overflow:hidden}
-@media(min-width:600px){body{padding:20px}.ph{height:860px;min-height:0;border-radius:46px;border:1px solid #2a2321}}
+@media(min-width:600px){body{padding:24px;align-items:flex-start}.ph{height:min(860px,calc(100vh - 48px));min-height:0;border-radius:46px;border:1px solid #2a2321;transform:translateZ(0);box-shadow:0 30px 80px rgba(0,0,0,.6)}.story{min-height:100%!important}}
 .scr{display:none;position:absolute;inset:0;overflow-y:auto;padding-bottom:110px}.scr.on{display:block}
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:rgba(27,23,22,.85);backdrop-filter:blur(10px)}
 .bar img{height:26px}.url{font-size:11px;color:#8a8380;background:#2A2321;border-radius:12px;padding:6px 10px}
