@@ -2967,6 +2967,21 @@ window.JLmap=function(){const el=document.getElementById('locmap');if(!el)return
 #wb-sh .gc img{width:44px;height:44px;border-radius:12px;object-fit:cover}
 #wb-sh .lnk{text-align:center;color:#A99D97;font-size:13px;margin-top:12px;cursor:pointer}
 </style>
+<style>
+#wb-peek{margin:14px 16px 6px;background:#231D1B;border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px 14px 0;position:relative;overflow:hidden;font-family:Poppins,system-ui;color:#fff}
+:root:not([data-theme="dark"]) #wb-peek{background:#fff;color:#1B1716;border-color:rgba(0,0,0,.06)}
+#wb-peek .hd{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:10px}
+#wb-peek .hd span{font-weight:500;font-size:11.5px;color:#5fd38d}
+#wb-peek .msg{display:flex;gap:8px;align-items:flex-end;margin-bottom:8px}
+#wb-peek .msg img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex-shrink:0}
+#wb-peek .bub{background:rgba(127,110,100,.18);border-radius:16px 16px 16px 4px;padding:7px 11px;font-size:12.5px;line-height:1.35;max-width:78%}
+#wb-peek .bub b{display:block;font-size:10.5px;color:#F0875F;font-weight:600}
+#wb-peek .blur{filter:blur(4px);opacity:.7}
+#wb-peek .fade{position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(transparent,#231D1B 70%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px}
+:root:not([data-theme="dark"]) #wb-peek .fade{background:linear-gradient(transparent,#fff 70%)}
+#wb-peek .cta{width:auto!important;height:auto!important;flex:0 0 auto;display:inline-block;background:#E0582A;color:#fff;border-radius:18px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+#wb-peek .sp{height:60px}
+</style>
 <script id="webmodejs">
 (function(){
 let guest=true,pend=null,step=0;
@@ -3030,5 +3045,17 @@ function afterJoin(){const t=evTitle(),img=evImg();const g=document.querySelecto
 document.addEventListener('click',e=>{if(guest)return;const el=e.target.closest('[data-act="join"],[data-act="joindone"],[data-act="joinskip"]');if(!el||el.closest('#wb-sh'))return;
  if(/joined|leave/i.test(el.textContent||''))return;setTimeout(afterJoin,700)},true);
 boot();
+})();
+</script>
+<script>
+(function(){
+const MSG={ybo:[['kee.jpg','Kee',"Who's pulling up to Griffith Saturday? 🙌🏿"],['tae.jpg','Tae','Me and 3 others, carpooling from Inglewood'],['tamara.jpg','Tamara','Bring water this time y’all 😭'],['kee.jpg','Kee','Meet at the Fern Dell lot, 9am']],
+ _:[['kee.jpg','Kee','Who’s coming this weekend?'],['tae.jpg','Tae','I’m in, bringing a friend'],['tamara.jpg','Tamara','Drop the address in here when you can 🙏🏿'],['kee.jpg','Kee','Pinned it up top']]};
+setInterval(()=>{const tg=document.getElementById('wb-tg');const guest=tg&&/Signed out/.test(tg.textContent);const v=document.getElementById('view');if(!v)return;
+ const jb=v.querySelector('[data-act="joinask"][data-id],[data-act="join"][data-id]');const ex=document.getElementById('wb-peek');
+ if(!guest||!jb){if(ex)ex.remove();return}if(ex)return;
+ const id=jb.dataset.id,M=MSG[id]||MSG._;const p=document.createElement('div');p.id='wb-peek';
+ p.innerHTML=`<div class="hd">Inside the group chat <span>● 38 active now</span></div>`+M.map((m,i)=>`<div class="msg ${i>=2?'blur':''}"><img src="${m[0]}"><div class="bub"><b>${m[1]}</b>${m[2]}</div></div>`).join('')+`<div class="sp"></div><div class="fade"><span class="cta" id="wb-pj">Join to chat</span></div>`;
+ const host=(getComputedStyle(jb.parentElement).display.includes('flex')&&jb.parentElement!==v)?jb.parentElement:jb;host.insertAdjacentElement('afterend',p);p.querySelector('#wb-pj').onclick=()=>jb.click()},500);
 })();
 </script>
