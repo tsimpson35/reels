@@ -2960,6 +2960,13 @@ window.JLmap=function(){const el=document.getElementById('locmap');if(!el)return
 @media(max-width:520px){#wb-tg{top:auto;bottom:6px;left:6px;opacity:.85;padding:5px 9px;font-size:11px}}
 #wb-toast{position:absolute;left:50%;top:58px;transform:translateX(-50%);background:#fff;color:#000;border-radius:16px;padding:9px 14px;font:500 13px Poppins;z-index:90;display:none;white-space:nowrap}
 </style>
+<style>
+#wb-nt{position:absolute;left:8px;right:8px;top:8px;z-index:95;background:rgba(245,245,247,.97);color:#000;border-radius:20px;padding:11px 14px;font:13px -apple-system,system-ui;line-height:1.35;box-shadow:0 8px 30px rgba(0,0,0,.35);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+#wb-nt.on{transform:none}#wb-nt .h{display:flex;justify-content:space-between;font-size:12px;color:#777;margin-bottom:2px}
+#wb-sh .gc{display:flex;align-items:center;gap:10px;background:#2E2724;border-radius:16px;padding:12px;margin-top:4px}
+#wb-sh .gc img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+#wb-sh .lnk{text-align:center;color:#A99D97;font-size:13px;margin-top:12px;cursor:pointer}
+</style>
 <script id="webmodejs">
 (function(){
 let guest=true,pend=null,step=0;
@@ -2996,6 +3003,32 @@ function boot(){if(!window.JLset||!scr())return setTimeout(boot,300);
  setTimeout(()=>{document.querySelectorAll('#sh,#jltour,.lb').forEach(e=>e.remove());try{JLset([['home']])}catch(e){}bar()},3200);
  const t=document.createElement('div');t.id='wb-tg';document.body.appendChild(t);t.onclick=()=>{guest=!guest;updTg()};updTg();
  setInterval(bar,800)}
+
+let curEv=null;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go="event"][data-id]');if(el)curEv=el.dataset.id},true);
+function evTitle(){const h=[...document.querySelectorAll('#view h1,#view h2,#view [style*="font-size:3"]')].map(x=>x.textContent.trim()).filter(t=>t.length>3)[0];return h||'this Link'}
+function evImg(){const i=document.querySelector('#view img');return i?i.src:'logo.png'}
+function notify(txt){const sc=scr();let n=document.getElementById('wb-nt');if(!n){n=document.createElement('div');n.id='wb-nt';sc.appendChild(n)}
+ n.innerHTML='<div class="h"><b style="color:#000">💬 Messages</b><span>now</span></div><b>JoinLinks</b><br>'+txt;setTimeout(()=>n.classList.add('on'),50);setTimeout(()=>n.classList.remove('on'),7000);n.onclick=()=>n.classList.remove('on')}
+function afterRsvp(){const t=evTitle(),img=evImg();const g=document.querySelector('#view [data-act="guests"][data-id],#view [data-act="save"][data-id]');const id=(g&&g.dataset.id)||curEv;const s=document.querySelector('#wb-sh .s');bar();
+ s.innerHTML=`<div class="gr"></div><h3>You're going 🙌🏿</h3><div class="m">Get in the group chat. People are already making plans.</div><div class="gc"><img src="${img}"><div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</b><span style="color:#A99D97;font-size:12px">Link chat · 32 going</span></div></div><div class="b" id="wb-gc">Join the group chat</div><div class="lnk" id="wb-nn">Not now</div>`;
+ document.getElementById('wb-sh').classList.add('on');
+ s.querySelector('#wb-gc').onclick=()=>{document.getElementById('wb-sh').classList.remove('on');if(id){try{JLset([['home'],['event',id],['thread','ev-'+id]])}catch(e){}}toast("You're in the chat 👋🏿")};
+ s.querySelector('#wb-nn').onclick=()=>document.getElementById('wb-sh').classList.remove('on');
+ if(window.__wbTexts!==false)setTimeout(()=>notify(`You're going to ${t} 🙌🏿 Keep up with what's happening in the chat, get the app: joinlinks.app/get<br><span style="color:#777">Reply STOP to opt out</span>`),1600)}
+document.addEventListener('click',e=>{if(guest)return;const el=e.target.closest('[data-act="going"],[data-act="rsvppick"]');if(!el||!scr().contains(el)||el.closest('#wb-sh'))return;
+ const v=(el.dataset.v||el.textContent||'').toLowerCase();if(/can.?t|not going|no\b/.test(v))return;setTimeout(afterRsvp,700)},true);
+
+let curCm=null;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go="community"][data-id]');if(el)curCm=el.dataset.id},true);
+function afterJoin(){const t=evTitle(),img=evImg();const g=document.querySelector('#view [data-act="joinask"][data-id],#view [data-act="join"][data-id]');const id=(g&&g.dataset.id)||curCm;const s=document.querySelector('#wb-sh .s');bar();
+ s.innerHTML=`<div class="gr"></div><h3>You're in 🙌🏿</h3><div class="m">Get in the group chat and say hi.</div><div class="gc"><img src="${img}"><div style="flex:1;min-width:0"><b style="font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</b><span style="color:#A99D97;font-size:12px">Community chat · 38 active now</span></div></div><div class="b" id="wb-gc">Join the group chat</div><div class="lnk" id="wb-nn">Not now</div>`;
+ document.getElementById('wb-sh').classList.add('on');
+ s.querySelector('#wb-gc').onclick=()=>{document.getElementById('wb-sh').classList.remove('on');if(id){try{JLset([['home'],['community',id],['thread','cm-'+id]])}catch(e){}}toast("You're in the chat 👋🏿")};
+ s.querySelector('#wb-nn').onclick=()=>document.getElementById('wb-sh').classList.remove('on');
+ if(window.__wbTexts!==false)setTimeout(()=>notify(`You're in ${t} 🙌🏿 Keep up with what's happening in the chat, get the app: joinlinks.app/get<br><span style="color:#777">Reply STOP to opt out</span>`),1600)}
+document.addEventListener('click',e=>{if(guest)return;const el=e.target.closest('[data-act="join"],[data-act="joindone"],[data-act="joinskip"]');if(!el||el.closest('#wb-sh'))return;
+ if(/joined|leave/i.test(el.textContent||''))return;setTimeout(afterJoin,700)},true);
 boot();
 })();
 </script>
