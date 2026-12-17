@@ -3055,7 +3055,7 @@ setInterval(()=>{const tg=document.getElementById('wb-tg');const guest=tg&&/Sign
  const jb=v.querySelector('[data-act="joinask"][data-id],[data-act="join"][data-id]');const ex=document.getElementById('wb-peek');
  if(!guest||!jb){if(ex)ex.remove();return}if(ex)return;
  const id=jb.dataset.id,M=MSG[id]||MSG._;const p=document.createElement('div');p.id='wb-peek';
- p.innerHTML=`<div class="hd">Inside the group chat <span>● 38 active now</span></div>`+M.map((m,i)=>`<div class="msg ${i>=2?'blur':''}"><img src="${m[0]}"><div class="bub"><b>${m[1]}</b>${m[2]}</div></div>`).join('')+`<div class="sp"></div><div class="fade"><span class="cta" id="wb-pj">Join to chat</span></div>`;
- const host=(getComputedStyle(jb.parentElement).display.includes('flex')&&jb.parentElement!==v)?jb.parentElement:jb;host.insertAdjacentElement('afterend',p);p.querySelector('#wb-pj').onclick=()=>jb.click()},500);
+ p.innerHTML=`<div class="hd">Inside the group chat <span>● 38 active now</span></div>`+M.map((m,i)=>`<div class="msg ${i>=2?'blur':''}"><img src="${m[0]}"><div class="bub"><b>${m[1]}</b>${m[2]}</div></div>`).join('')+`<div class="sp" style="height:34px"></div><div class="fade" style="height:60px"></div>`;
+ const host=(getComputedStyle(jb.parentElement).display.includes('flex')&&jb.parentElement!==v)?jb.parentElement:jb;host.insertAdjacentElement('afterend',p);},500);
 })();
 </script>
