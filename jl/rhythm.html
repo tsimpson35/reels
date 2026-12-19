@@ -2952,7 +2952,7 @@ window.JLmap=function(){const el=document.getElementById('locmap');if(!el)return
 .rh-hang .av{position:absolute;left:12px;top:14px;width:26px;height:26px;border-radius:50%;object-fit:cover}
 .rh-hang .who{font-size:12px;color:var(--sub);margin-bottom:2px}
 #rh-chips{position:absolute;left:12px;right:12px;bottom:84px;display:flex;gap:8px;z-index:6}
-#rh-chips b{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:13px;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#rh-chips b{background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 #rh-sh{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end}
 #rh-sh.on{display:flex}
 #rh-sh .p{background:var(--bg);color:var(--ink);width:100%;border-radius:24px 24px 0 0;padding:18px 18px 28px;max-height:88%;overflow:auto}
@@ -2967,10 +2967,12 @@ window.JLmap=function(){const el=document.getElementById('locmap');if(!el)return
 #rh-together{margin:10px 16px;width:calc(100% - 32px)}
 .rh-hide{display:none!important}#rh-top .seg{background:none!important;padding:0!important}
 </style>
+<style>#rh-q{flex-direction:row!important;align-items:center!important}#rh-q>span{align-self:center}</style>
+<style>#rh-q{display:flex!important}#rh-q>span:nth-child(2)>span{display:block!important}</style>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const RH=window.RH={names:{},tab:{},items:{},streak:{n:23,today:8},cid:null};
+const RH=window.RH={names:{},lc:{},lhtml:{},tab:{},items:{},streak:{n:23,today:8},cid:null};
 const HG=[{when:'Right now',t:'Coffee at Hilltop',where:'Inglewood',by:'Lyssa',img:'tamara.jpg',going:3},
  {when:'Tomorrow',t:'Morning walk, Kenneth Hahn',where:'Baldwin Hills',by:'Kee',img:'kee.jpg',going:6},
  {when:'This weekend',t:'Game night at my place',where:'Leimert Park',by:'Tae',img:'tae.jpg',going:12}];
@@ -2992,24 +2994,24 @@ function decorate(){
   const g=v.querySelector('[data-act="guests"][data-id]');
   if(g&&!$('#rh-together')){const b=document.createElement('button');b.id='rh-together';b.className='rh-btn g';b.dataset.rh='together';b.dataset.ev=g.dataset.id;b.textContent='👥 Who\'s going together?';(g.closest('section')||g.parentElement).after(b)}
   return}
- RH.cid=cid;[...v.querySelectorAll('*')].filter(d=>d.children.length===0&&/Turn on notifications for this chat only/.test(d.textContent)).forEach(d=>{let p=d;while(p.parentElement&&p.parentElement!==v&&!p.querySelector('button'))p=p.parentElement;while(p.parentElement&&p.parentElement!==v&&p.parentElement.innerText.length<90)p=p.parentElement;p.classList.add('rh-hide')});const tab=RH.tab[cid]||'chat',nm=cname(cid);
+ RH.cid=cid;const cal=v.querySelector('.bar [aria-label="Upcoming Links"]');if(cal){cal.classList.add('rh-hide');if(RH.lhtml[cid]===undefined){RH.lhtml[cid]='';cal.click();setTimeout(()=>{const sh=document.getElementById('sh');const l=sh&&sh.querySelector('.list');RH.lhtml[cid]=l?l.outerHTML:'<div class="rh-card s">No upcoming Links yet.</div>';RH.lc[cid]=l?l.querySelectorAll('.li').length:0;try{closeSheet()}catch(e){}},250)}}[...v.querySelectorAll('*')].filter(d=>d.children.length===0&&/Turn on notifications for this chat only/.test(d.textContent)).forEach(d=>{let p=d;while(p.parentElement&&p.parentElement!==v&&!p.querySelector('button'))p=p.parentElement;while(p.parentElement&&p.parentElement!==v&&p.parentElement.innerText.length<90)p=p.parentElement;p.classList.add('rh-hide')});const tab=RH.tab[cid]||'chat',nm=cname(cid);
  const bar=v.querySelector('.bar');
  if(!$('#rh-top')){const t=document.createElement('div');t.id='rh-top';bar.after(t)}
- $('#rh-top').innerHTML=`<div class="seg"><b data-rh="tab" data-t="chat" class="${tab==='chat'?'on':''}">Chat</b><b data-rh="tab" data-t="hang" class="${tab==='hang'?'on':''}">Hangouts</b></div><span class="streak" data-rh="streak">🔥 ${RH.streak.n}</span>`;
- [...v.children].forEach(c=>{if(c===bar||c.id==='rh-top'||c.id==='rh-hangs')return;c.style.display=tab==='hang'?'none':''});
- let hl=$('#rh-hangs');
+ $('#rh-top').innerHTML=`<div class="seg"><b data-rh="tab" data-t="chat" class="${tab==='chat'?'on':''}">Chat</b><b data-rh="tab" data-t="hang" class="${tab==='hang'?'on':''}">Hangouts</b><b data-rh="tab" data-t="links" class="${tab==='links'?'on':''}">Links${RH.lc[cid]?` <span style="font-size:11px;color:var(--sub)">${RH.lc[cid]}</span>`:''}</b></div><span class="streak" data-rh="streak">🔥 ${RH.streak.n}</span>`;
+ [...v.children].forEach(c=>{if(c===bar||c.id==='rh-top'||c.id==='rh-hangs'||c.id==='rh-links')return;c.style.display=tab!=='chat'?'none':''});
+ let lk=$('#rh-links');if(tab==='links'){if(!lk){lk=document.createElement('div');lk.id='rh-links';lk.style.cssText='padding:8px 12px';v.appendChild(lk)}if(lk.dataset.h!==RH.lhtml[cid]){lk.dataset.h=RH.lhtml[cid];lk.innerHTML=RH.lhtml[cid]+'<div style="height:120px"></div>'}}else lk&&lk.remove();let hl=$('#rh-hangs');
  if(tab==='hang'){if(!hl){hl=document.createElement('div');hl.id='rh-hangs';v.appendChild(hl)}
   const H=hangs(cid);hl.innerHTML=['Right now','Tomorrow','This weekend'].map(w=>{const xs=H.map((h,i)=>[h,i]).filter(([h])=>h.when===w);return `<div class="k" style="margin:16px 16px 0;font-size:12px;font-weight:700;color:var(--sub)">${w.toUpperCase()}</div>`+(xs.length?xs.map(([h,i])=>hangCard(h,i,cid)).join(''):`<div class="rh-card s">Nothing yet. <a data-rh="newhang" style="color:var(--o);font-weight:700;cursor:pointer">Start one</a></div>`)}).join('')+'<div style="height:120px"></div>';
- }else{hl&&hl.remove();
-  if(!$('#rh-q')){const q=document.createElement('div');q.id='rh-q';q.dataset.rh='answer';q.style.cssText='margin:6px 16px 8px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;cursor:pointer;color:var(--ink)';q.innerHTML=`<span style="font-size:11px;font-weight:700;color:var(--o);letter-spacing:.06em;margin-right:2px">TODAY</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:600">What's on your itinerary this weekend?</span><span style="font-size:12px;color:var(--sub);margin-left:4px;white-space:nowrap;flex:none">47 ›</span>`;$('#rh-top').after(q)}
+ }else if(tab==='chat'){hl&&hl.remove();
+  const ans=RH.ans&&RH.ans[cid];let q=$('#rh-q');if(!q){q=document.createElement('div');q.id='rh-q';$('#rh-top').after(q)}const qs=ans?'done':'open';if(q.dataset.s!==qs){q.dataset.s=qs;q.dataset.rh=ans?'replies':'answer';q.style.cssText='margin:8px 16px 4px;display:flex;align-items:center;gap:8px;background:rgba(194,84,45,'+(ans?'.06':'.12')+');border-radius:12px;padding:7px 11px;cursor:pointer;color:var(--ink)';q.innerHTML=ans?`<span style="font-size:12px;color:var(--good);font-weight:700">✓</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--sub)">You answered today's question</span><span style="flex:none;font-size:11.5px;font-weight:600;color:var(--sub)">48 replies ›</span>`:`<span style="font-size:13px">💬</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:600">What's on your itinerary this weekend?</span><span style="flex:none;font-size:11.5px;font-weight:600;color:var(--o)">Answer</span>`}
   let f=$('#rh-feed');if(!f){f=document.createElement('div');f.id='rh-feed';v.appendChild(f)}
   const its=RH.items[cid]||[];const sig=its.length+':'+its.map(x=>x.h&&x.h.me).join();if(f.dataset.sig!==sig){f.dataset.sig=sig;
    f.innerHTML=its.map(x=>x.type==='intro'?`<div style="display:flex;gap:8px;align-items:flex-end;margin:10px 16px"><img src="${x.img}" style="width:28px;height:28px;border-radius:50%;object-fit:cover"><div style="max-width:78%"><div style="font-size:12px;color:var(--o);font-weight:600;margin:0 0 3px 4px">${x.name} <span style="color:var(--sub);font-weight:500">· new here</span></div><div class="bub" style="background:var(--card);color:var(--ink);border-radius:18px;padding:10px 13px;font-size:15px;line-height:1.4">Hey y'all, I'm ${x.name} 👋🏿 ${x.loc?'Out in '+x.loc+'. ':''}${x.why?x.why.replace(/^./,c=>c.toUpperCase())+'. ':''}${x.into?'Into '+x.into.toLowerCase()+'. ':''}${x.free?'Free '+x.free.toLowerCase()+'.':''}</div><div style="display:flex;gap:6px;margin:6px 0 0 4px"><b data-rh="welcome" style="font-size:12.5px;font-weight:600;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer">👋🏿 Wave</b></div></div></div>`:hangCard(x.h,hangs(cid).indexOf(x.h),cid)).join('')+(its.length?'<div style="height:120px"></div>':'');
    if(its.length)setTimeout(()=>v.scrollTop=v.scrollHeight,50)}
  }
  if(!$('#rh-chips')){const c=document.createElement('div');c.id='rh-chips';$('#screen').appendChild(c)}
- $('#rh-chips').innerHTML='';const mi=$('#msg');if(mi&&!mi.dataset.rh){mi.dataset.rh=1;mi.placeholder='Say good morning ☀️'}
- $('#rh-chips').style.display=tab==='hang'?'none':'flex';const cm=$('#cmp');if(cm)cm.style.display=tab==='hang'?'none':'';let nb=$('#rh-newb');if(tab==='hang'){if(!nb){nb=document.createElement('button');nb.id='rh-newb';nb.className='rh-btn';nb.dataset.rh='newhang';nb.textContent='🙌🏿 Start a hangout';nb.style.cssText='position:absolute;left:16px;right:16px;bottom:30px;width:auto;z-index:6;padding:14px 0';$('#screen').appendChild(nb)}}else nb&&nb.remove();
+ const hr=new Date().getHours(),said=RH.said&&RH.said[cid];const greet=said?'':hr<12?'<b data-rh="gm">☀️ Say good morning</b>':hr<17?'<b data-rh="gm" data-p="What is everyone up to today? ">💬 What\'s everyone up to?</b>':'<b data-rh="gm" data-p="Who is out tonight? ">🌙 Who\'s out tonight?</b>';$('#rh-chips').innerHTML=greet+`<b data-rh="newhang">🙌🏿 Start a hangout</b>`;
+ $('#rh-chips').style.display=tab!=='chat'?'none':'flex';const cm=$('#cmp');if(cm)cm.style.display=tab!=='chat'?'none':'';if(tab==='links'){hl&&hl.remove()}const qq=$('#rh-q');if(qq)qq.style.display=tab==='chat'?'':'none';let nb=$('#rh-newb');if(tab==='hang'){if(!nb){nb=document.createElement('button');nb.id='rh-newb';nb.className='rh-btn';nb.dataset.rh='newhang';nb.textContent='🙌🏿 Start a hangout';nb.style.cssText='position:absolute;left:16px;right:16px;bottom:30px;width:auto;z-index:6;padding:14px 0';$('#screen').appendChild(nb)}}else nb&&nb.remove();
 }
 function newHang(pre){const cid=RH.cid;sheet(`<h3>Start a hangout</h3><div class="s">Just for ${cname(cid)}. Takes 10 seconds.</div>
  <label>What</label><input id="rh-w" placeholder="Coffee, a walk, game night…" value="${pre||''}">
@@ -3030,8 +3032,9 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-rh]');if(!a)return;e.preventDefault();e.stopPropagation();const k=a.dataset.rh,cid=RH.cid;
  if(k==='tab'){RH.tab[cid]=a.dataset.t;decorate()}
  if(k==='streak')sheet(`<h3>🔥 ${RH.streak.n}-day chat streak</h3><div class="s">The streak keeps going when 10+ people show up in the chat that day.</div><div class="rh-card" style="margin:0"><b style="font-size:28px">${RH.streak.today}/10</b><div class="s">showed up today. 2 more keeps it alive.</div></div><div class="rh-btns"><button class="rh-btn" data-rh="gm">☀️ Say good morning</button></div>`);
- if(k==='gm'){closeSh();const m=$('#msg');if(m){m.value='Good morning '+short(cname(cid))+' ☀️ ';m.focus()}}
- if(k==='answer'){const m=$('#msg');if(m){m.value='This weekend I\'m ';m.focus()}}
+ if(k==='gm'){closeSh();const m=$('#msg');if(m){m.value=a.dataset.p||('Good morning '+short(cname(cid))+' ☀️ ');m.focus();(RH.said=RH.said||{})[cid]=1}}
+ if(k==='answer'){const m=$('#msg');if(m){m.value='This weekend I\'m ';m.focus();RH.answering=cid}}
+ if(k==='replies')toast('Opens the 48 answers as a thread');
  if(k==='newhang')newHang();
  if(k==='together'){const h1=document.querySelector('#view h1,#view .h1,#view [class*=title]');RH.cid=RH.cid||'yabs';newHang('Pregame before '+(h1?h1.innerText.trim().slice(0,40):'the Link'))}
  if(k==='posthang'){const w=$('#rh-w').value.trim()||'Hangout';const when=$('#rh-when .on').textContent;const where=$('#rh-where').value.trim()||'TBD';const cap=$('#rh-cap .on').textContent;const h={when,t:w,where,by:'You',img:'terence.jpg',going:1,me:true,cap:cap==='No cap'?0:cap};(RH.items[cid]=RH.items[cid]||[]).push({type:'hang',h});closeSh();RH.tab[cid]='chat';toast('Hangout posted');decorate()}
@@ -3044,6 +3047,7 @@ document.addEventListener('click',e=>{
  if(k==='postintro'||k==='skipintro'){const c=a.dataset.c;if(k==='postintro'){(RH.items[c]=RH.items[c]||[]).push({type:'intro',name:'Terence',img:'terence.jpg',loc:$('#i1').value,age:$('#i2').value,why:$('#i3').value,free:$('#i4').value,into:$('#i5').value});RH.streak.today=Math.min(10,RH.streak.today+1)}closeSh();JLset([['home'],['community',c],['thread','cm-'+c]]);setTimeout(decorate,300)}
  if(k==='welcome'){a.textContent='👋🏿 You waved';toast('Waved')}
 },true);
+document.addEventListener('submit',e=>{if(e.target.id==='cmp'&&RH.answering){(RH.ans=RH.ans||{})[RH.answering]=1;RH.answering=null}},true);
 setInterval(decorate,400);
 })();
 </script>
