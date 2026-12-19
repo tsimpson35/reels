@@ -2980,7 +2980,7 @@ const toast=t=>{const x=$('#toast');if(!x)return;x.textContent=t;x.classList.add
 function sheet(html){let s=$('#rh-sh');if(!s){s=document.createElement('div');s.id='rh-sh';s.addEventListener('click',e=>{if(e.target===s)s.classList.remove('on')});$('#screen').appendChild(s)}s.innerHTML='<div class="p">'+html+'</div>';s.classList.add('on');return s}
 const closeSh=()=>{const s=$('#rh-sh');s&&s.classList.remove('on')};
 function hangCard(h,i,cid){return `<div class="rh-card rh-hang"><img class="av" src="${h.img}"><div class="who">${h.by} · started a hangout · ${h.when}</div><h4>${h.t}</h4><div class="s">📍 ${h.where} · ${h.going} going${h.cap?' · cap '+h.cap:''}</div>
- <div class="rh-btns"><button class="rh-btn" data-rh="in" data-i="${i}">${h.me?'You\'re in ✓':'I\'m in'}</button><button class="rh-btn g" data-rh="maybe" data-i="${i}">Maybe</button><button class="rh-btn g" data-rh="hchat" data-i="${i}">Chat</button></div>
+ <div class="rh-btns">${h.me?`<button class="rh-btn g" data-rh="hchat" data-i="${i}">You're in ✓ · Open chat</button>`:`<button class="rh-btn" data-rh="in" data-i="${i}">I'm in</button>`}</div>
  ${h.going>=10?`<div class="s" style="margin-top:10px">${h.going} people going. <a data-rh="tolink" data-i="${i}" style="color:var(--o);font-weight:700;cursor:pointer">Turn this into a Link?</a></div>`:''}</div>`}
 function hangs(cid){return (RH.items[cid]||[]).filter(x=>x.type==='hang').map(x=>x.h).concat(HG)}
 function decorate(){
@@ -3003,7 +3003,7 @@ function decorate(){
   if(!$('#rh-q')){const q=document.createElement('div');q.id='rh-q';q.className='rh-card';q.innerHTML=`<div class="k">Today's question</div><h4>What's on your itinerary this weekend?</h4><div class="s">Asked by Ronald<span class="rh-fire">🔥 Fire starter</span> · 47 replies</div><div class="rh-btns"><button class="rh-btn" data-rh="answer">Answer</button></div>`;$('#rh-top').after(q)}
   let f=$('#rh-feed');if(!f){f=document.createElement('div');f.id='rh-feed';v.appendChild(f)}
   const its=RH.items[cid]||[];const sig=its.length+':'+its.map(x=>x.h&&x.h.me).join();if(f.dataset.sig!==sig){f.dataset.sig=sig;
-   f.innerHTML=its.map(x=>x.type==='intro'?`<div class="rh-card rh-hang"><img class="av" src="${x.img}"><div class="who">${x.name} · just joined 👋🏿</div><h4>Hey, I'm ${x.name}!</h4><div class="s" style="line-height:1.6">📍 ${x.loc}${x.age?' · '+x.age:''}<br>💬 Joined because: ${x.why}<br>🗓️ Free: ${x.free}<br>✨ Into: ${x.into}</div><div class="rh-btns"><button class="rh-btn" data-rh="welcome">👋🏿 Welcome</button></div></div>`:hangCard(x.h,hangs(cid).indexOf(x.h),cid)).join('')+(its.length?'<div style="height:120px"></div>':'');
+   f.innerHTML=its.map(x=>x.type==='intro'?`<div style="display:flex;gap:8px;align-items:flex-end;margin:10px 16px"><img src="${x.img}" style="width:28px;height:28px;border-radius:50%;object-fit:cover"><div style="max-width:78%"><div style="font-size:12px;color:var(--o);font-weight:600;margin:0 0 3px 4px">${x.name} <span style="color:var(--sub);font-weight:500">· new here</span></div><div class="bub" style="background:var(--card);color:var(--ink);border-radius:18px;padding:10px 13px;font-size:15px;line-height:1.4">Hey y'all, I'm ${x.name} 👋🏿 ${x.loc?'Out in '+x.loc+'. ':''}${x.why?x.why.replace(/^./,c=>c.toUpperCase())+'. ':''}${x.into?'Into '+x.into.toLowerCase()+'. ':''}${x.free?'Free '+x.free.toLowerCase()+'.':''}</div><div style="display:flex;gap:6px;margin:6px 0 0 4px"><b data-rh="welcome" style="font-size:12.5px;font-weight:600;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 10px;cursor:pointer">👋🏿 Wave</b></div></div></div>`:hangCard(x.h,hangs(cid).indexOf(x.h),cid)).join('')+(its.length?'<div style="height:120px"></div>':'');
    if(its.length)setTimeout(()=>v.scrollTop=v.scrollHeight,50)}
  }
  if(!$('#rh-chips')){const c=document.createElement('div');c.id='rh-chips';$('#screen').appendChild(c)}
@@ -3036,12 +3036,12 @@ document.addEventListener('click',e=>{
  if(k==='posthang'){const w=$('#rh-w').value.trim()||'Hangout';const when=$('#rh-when .on').textContent;const where=$('#rh-where').value.trim()||'TBD';const cap=$('#rh-cap .on').textContent;const h={when,t:w,where,by:'You',img:'terence.jpg',going:1,me:true,cap:cap==='No cap'?0:cap};(RH.items[cid]=RH.items[cid]||[]).push({type:'hang',h});closeSh();RH.tab[cid]='chat';toast('Hangout posted');decorate()}
  if(k==='in'){const h=hangs(cid)[+a.dataset.i];if(h&&!h.me){h.me=true;h.going++;RH.streak.today=Math.min(10,RH.streak.today+1)}decorate();toast('You\'re in 🙌🏿')}
  if(k==='maybe')toast('Marked maybe');
- if(k==='hchat')toast('Hangout chat opens (just the people going)');
+ if(k==='hchat')toast('Opens a chat with just the people going');
  if(k==='tolink')sheet(`<h3>Turn this into a Link?</h3><div class="s">12 people are going. A Link gets a flyer, RSVPs and shows on the feed and Explore.</div><div class="rh-btns"><button class="rh-btn" data-rh="mklink">Make it a Link</button><button class="rh-btn g" data-rh="x">Keep it a hangout</button></div>`);
  if(k==='mklink'){closeSh();JLset([['home'],['create']]);toast('Create a Link, prefilled from the hangout')}
  if(k==='x')closeSh();
  if(k==='postintro'||k==='skipintro'){const c=a.dataset.c;if(k==='postintro'){(RH.items[c]=RH.items[c]||[]).push({type:'intro',name:'Terence',img:'terence.jpg',loc:$('#i1').value,age:$('#i2').value,why:$('#i3').value,free:$('#i4').value,into:$('#i5').value});RH.streak.today=Math.min(10,RH.streak.today+1)}closeSh();JLset([['home'],['community',c],['thread','cm-'+c]]);setTimeout(decorate,300)}
- if(k==='welcome'){a.textContent='👋🏿 Welcomed';toast('Sent a welcome')}
+ if(k==='welcome'){a.textContent='👋🏿 You waved';toast('Waved')}
 },true);
 setInterval(decorate,400);
 })();
