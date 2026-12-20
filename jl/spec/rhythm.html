@@ -2998,7 +2998,17 @@ window.JLmap=function(){const el=document.getElementById('locmap');if(!el)return
 #screen.rh-off #rh-pan{height:78px}#screen.rh-off #cmp.composer{bottom:24px!important}#screen.rh-off #rh-tg{bottom:34px}#screen.rh-off #rh-tg svg{transform:none}#screen.rh-off #rh-chips{opacity:0;pointer-events:none}
 #screen.rh-kb #rh-pan,#screen.rh-kb #rh-tg{transform:translateY(-258px)}
 #cmp.composer{background:#2E2724!important;border:0!important;box-shadow:none!important}
-</style><script>
+</style><style>
+#rh-pan{bottom:14px;height:124px;transition:height .38s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.2,.8,.2,1)}
+#cmp.composer{bottom:22px!important;transition:transform .3s cubic-bezier(.2,.8,.2,1)!important}
+#rh-tg{bottom:32px!important;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#rh-chips{bottom:90px!important;transition:opacity .28s ease,translate .38s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.2,.8,.2,1)!important}
+#screen.rh-off #rh-pan{height:80px}#screen.rh-off #cmp.composer{bottom:22px!important}#screen.rh-off #rh-tg{bottom:32px!important}
+#screen.rh-off #rh-chips{opacity:0;translate:0 14px;pointer-events:none}
+#cmp.composer>button:first-child{background:transparent!important;width:30px!important;flex:0 0 30px!important}
+#cmp.composer{padding-left:8px!important}
+</style>
+<script>
 (()=>{
 const $=s=>document.querySelector(s);
 const RH=window.RH={gs:{ybo:{n:23,today:['kee.jpg','tae.jpg','tamara.jpg','kee.jpg'],names:['Kay','Dee','Erin','Tasha'],need:5,fr:1}},used:{},my:3,qt:{},names:{},lc:{},lhtml:{},tab:{},items:{},streak:{n:23,today:8},cid:null};
