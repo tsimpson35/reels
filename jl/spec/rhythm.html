@@ -3160,4 +3160,6 @@ setInterval(()=>{document.querySelectorAll('[data-go="thread"][data-id^="cm-"]')
 
 if(/dbg/.test(location.search)){window.__log=[];const t0=Date.now();let last='';setInterval(()=>{const v=document.getElementById('view'),sc=document.getElementById('screen');const st=[(v&&v.querySelector('.bar')||{}).innerText?'thr':'x',document.getElementById('rh-goal')?'G':'-',sc&&sc.classList.contains('rh-enter')?'H':'',document.documentElement.classList.contains('rh-boot')?'B':'',v?Math.round(v.scrollTop):'',v?getComputedStyle(v).opacity.slice(0,3):''].join(',');if(st!==last){__log.push((Date.now()-t0)+':'+st);last=st}},20)}
 
+
+try{S.theme='dark';applyTheme()}catch(e){document.documentElement.setAttribute('data-theme','dark')}
 </script>
