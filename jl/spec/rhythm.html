@@ -3163,4 +3163,8 @@ if(/dbg/.test(location.search)){window.__log=[];const t0=Date.now();let last='';
 
 
 try{S.theme='dark';applyTheme()}catch(e){document.documentElement.setAttribute('data-theme','dark')}
+
+(function(){if(!matchMedia('(pointer:coarse)').matches)return;const p=document.querySelector('.phone');if(!p)return;let saved=null,lock=0;const typing=()=>document.activeElement&&document.activeElement.id==='msg';
+new MutationObserver(()=>{if(lock)return;if(!typing()){saved={t:p.style.transform,m:p.style.marginBottom,o:p.style.transformOrigin,l:p.style.left,tp:p.style.top};return}if(saved&&p.style.transform!==saved.t){lock=1;Object.assign(p.style,{transform:saved.t,marginBottom:saved.m,transformOrigin:saved.o,left:saved.l,top:saved.tp});lock=0}}).observe(p,{attributes:true,attributeFilter:['style']});
+saved={t:p.style.transform,m:p.style.marginBottom,o:p.style.transformOrigin,l:p.style.left,tp:p.style.top};})();
 </script>
