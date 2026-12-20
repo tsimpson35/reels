@@ -3095,7 +3095,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='cmp'){const cid=RH.cid,g=RH.gs[cid];if(g&&!g.me){g.me=1;g.today.push('tamara.jpg');g.names.push('you');if(g.today.length===g.need){g.n++;const st='🔥 Day '+g.n+' kept alive by '+g.names.slice(0,-1).join(', ')+' & you';const SS=window.__S;const ch=SS&&SS.chats.find(x=>x.id==='cm-'+cid);if(ch){setTimeout(()=>{ch.msgs.push({sys:1,by:'',t:st});try{JLset([['home'],['community',cid],['thread','cm-'+cid]])}catch(e){}},1400)}}}}if(e.target.id==='cmp'&&RH.answering){(RH.ans=RH.ans||{})[RH.answering]=1;RH.answering=null}},true);
 document.addEventListener('focusin',e=>{if(e.target.id==='msg'){const sc=$('#screen');sc.classList.add('rh-kb');if(!$('#rh-kb')){const k=document.createElement('div');k.id='rh-kb';const R=['qwertyuiop','asdfghjkl','zxcvbnm'];k.innerHTML=R.map((r,i)=>`<div class="r">${i==2?'<i class="m">⇧</i>':''}${[...r].map(c=>`<i>${c}</i>`).join('')}${i==2?'<i class="m">⌫</i>':''}</div>`).join('')+'<div class="r"><i class="m">123</i><i class="m">☺</i><i class="w">space</i><i class="m" style="flex-basis:70px">return</i></div>';sc.appendChild(k)}decorate()}});
 document.addEventListener('focusout',e=>{if(e.target.id==='msg')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='msg')return;$('#screen').classList.remove('rh-kb');decorate()},150)});
-document.addEventListener('mousedown',e=>{if(e.target.closest('#rh-chips,#rh-kb'))e.preventDefault()},true);
+document.addEventListener('mousedown',e=>{if(e.target.closest('#rh-chips,#rh-kb,#rh-tg,#rh-pan'))e.preventDefault()},true);
 
 
 function rhLive(v,cid){const out=[],E=x=>x.replace(/"/g,'&quot;');
