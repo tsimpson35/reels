@@ -75,6 +75,11 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 <!-- HUB -->
 <div class="scr on" id="hub"><div class="bar"><img src="logo.png"><span class="url">mock · mobile web</span></div><div class="pad hub">
 <h1>JoinLinks on mobile web</h1><div class="m">What people see when they tap a JoinLinks link on their phone (IG bio, a text, a story). Same look as the 3.0 app. Sign-in only shows up when they tap Join, RSVP or Get tickets.</div>
+<h2>Pick a flow</h2>
+<a href="../checkout/index.html">1 · Buy a ticket<span>Link page → Get tickets → phone code → Pay → ticket + Link chat</span></a>
+<a data-go="comm">2 · Join a community<span>Community page → Join → phone code → name → in the group chat</span></a>
+<a data-go="link">3 · RSVP (free Link)<span>Link page → RSVP → phone code → you're going → Link chat</span></a>
+<a data-go="post">4 · See a feed post<span>Shared post → react or reply → phone code → in the community chat</span></a>
 <h2>Start from an app</h2>
 <a data-src="ig">Instagram bio link<span>@youngblackoutside → link in bio → community page</span></a>
 <a data-src="story">Instagram story link sticker<span>Kee's story → "Open Mic tonight" sticker → Link page</span></a>
@@ -88,6 +93,19 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 <a href="../checkout/index.html">Ticket checkout (Posh-style)<span>Get tickets → sign in at checkout → one Pay screen</span></a>
 <a data-go="settings">Text update settings<span>Per community / per Link, Pause all</span></a>
 </div></div>
+
+<!-- FEED POST (shared) -->
+<div class="scr" id="post"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><img src="logo.png"><span class="url">joinlinks.app/p/kee-griffith</span></div>
+<div class="appban"><img src="logo.png"><div><b>JoinLinks</b><div class="m" style="font-size:11.5px">Open in the app</div></div><span class="get" data-app>Get</span></div>
+<div class="pad"><div style="display:flex;align-items:center;gap:10px;margin:6px 0 10px"><i style="width:38px;height:38px;border-radius:50%;background:url(kee.jpg) center/cover;flex:none"></i><div><b style="font-size:14px">Kee</b><div class="m" style="font-size:11.5px">in Young, bLAck &amp; Outside · 2h</div></div></div>
+<div style="font-size:15px;line-height:1.45;margin-bottom:10px">Sunrise hike at Griffith this Saturday. Who's pulling up? Meeting at the Fern Dell lot 6:30 AM</div>
+<div style="height:220px;border-radius:16px;background:url(ybo.jpg) center/cover;margin-bottom:10px"></div>
+<div style="display:flex;gap:8px;margin-bottom:14px"><span data-join="comm" style="padding:6px 12px;border-radius:99px;background:#2e2724;font-size:13px;cursor:pointer">🔥 24</span><span data-join="comm" style="padding:6px 12px;border-radius:99px;background:#2e2724;font-size:13px;cursor:pointer">😂 6</span><span data-join="comm" style="padding:6px 12px;border-radius:99px;background:#2e2724;font-size:13px;cursor:pointer">❤️ 11</span><span class="m" style="margin-left:auto;align-self:center;font-size:12px">9 replies</span></div>
+<div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Erin</small>I'm in, carpooling from Inglewood</div></div>
+<div class="msg"><i style="background-image:url(tamara.jpg)"></i><div class="bub"><small>Tasha</small>Bringing coffee for whoever shows up lol</div></div>
+<div class="m" style="text-align:center;margin:8px 0 14px">+ 7 more replies in the chat</div>
+<button class="btn" data-join="comm">Join to reply</button>
+<div class="m" style="text-align:center;margin-top:10px">Takes 10 seconds. No password, just your number.</div></div></div>
 
 <!-- COMMUNITY LANDING -->
 <div class="scr" id="comm"><div class="bar"><span data-go="hub" style="cursor:pointer">‹</span><img src="logo.png"><span class="url">Open app</span></div>
@@ -117,11 +135,29 @@ body{margin:0;background:#0b0b0b;font-family:Poppins,system-ui,sans-serif;color:
 <div class="dock"><button class="btn" data-join="link">RSVP · Going 🙌🏿</button></div></div>
 
 <!-- CHAT (after join) -->
-<div class="scr" id="chat"><div class="chathead"><span data-go="hub" style="cursor:pointer;font-size:22px">‹</span><div class="lg" id="chlg"></div><div><b id="chname" style="font-size:15px">Young, bLAck &amp; Outside</b><div class="m" style="font-size:11.5px">Community chat</div></div><div class="ib"><span style="position:relative;cursor:pointer" data-go="link">📅<span class="badge">2</span></span><span style="cursor:pointer" data-go="settings">⋮</span></div></div>
-<div class="welcome" id="welcome">👋🏿 You're in! Say hi.</div>
-<div class="pad" id="thread"><div class="msg"><i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Who's pulling up to Griffith Saturday? 🙌🏿</div></div><div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Tae</small>Me and 3 others, carpooling from Inglewood</div></div><div class="msg me"><div class="bub">Hey y'all! New here 👋🏿</div></div></div>
-<div class="dock"><div class="compose"><span>＋</span><input id="cm" placeholder="Message" style="flex:1;background:transparent;border:0;outline:0;color:#fff;font:14px Poppins"><span id="send" style="cursor:pointer"></span></div></div></div>
+<div class="scr" id="chat"><div class="chathead" style="align-items:center"><span data-go="hub" style="cursor:pointer;font-size:22px">‹</span>
+<div style="position:relative;flex:none;width:44px;height:44px"><svg viewBox="0 0 44 44" width="44" height="44" style="position:absolute;inset:0"><circle cx="22" cy="22" r="20.5" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle id="ring" cx="22" cy="22" r="20.5" fill="none" stroke="#E0582A" stroke-width="3" stroke-linecap="round" stroke-dasharray="128.8" stroke-dashoffset="25.8" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .6s"/></svg><div class="lg" id="chlg" style="background-image:url(ybo.jpg);background-size:cover;position:absolute;left:5px;top:5px;width:34px;height:34px;margin:0"></div><span id="fbadge" style="position:absolute;left:-2px;bottom:-5px;background:#1a1412;border:1.5px solid #E0582A;border-radius:99px;font-size:10px;font-weight:700;padding:0 5px;line-height:15px">🔥23</span></div>
+<div style="min-width:0"><b id="chname" style="font-size:15px;display:block;line-height:1.2">Young, bLAck &amp; Outside</b><span data-go="link" style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:2px 9px;border-radius:99px;border:1px solid rgba(224,88,42,.55);background:rgba(224,88,42,.14);font-size:11.5px;font-weight:600;cursor:pointer">📅 2 Links ›</span></div>
+<div class="ib"><span style="cursor:pointer" data-go="settings">⋮</span></div></div>
+<div id="goal" style="position:sticky;top:0;z-index:3;margin:8px 12px 0;display:flex;align-items:center;gap:10px;background:#2A1C17;border:1px solid rgba(224,88,42,.35);border-radius:14px;padding:8px 12px;transition:opacity .6s"><div id="gfaces" style="display:flex;padding-left:7px;flex:none"><i style="width:22px;height:22px;border-radius:50%;background:url(kee.jpg) center/cover;margin-left:-7px;border:2px solid #2A1C17"></i><i style="width:22px;height:22px;border-radius:50%;background:url(tae.jpg) center/cover;margin-left:-7px;border:2px solid #2A1C17"></i><i style="width:22px;height:22px;border-radius:50%;background:url(tamara.jpg) center/cover;margin-left:-7px;border:2px solid #2A1C17"></i><i style="width:22px;height:22px;border-radius:50%;background:url(ybo.jpg) center/cover;margin-left:-7px;border:2px solid #2A1C17"></i><i id="gslot" style="width:22px;height:22px;border-radius:50%;margin-left:-7px;border:2px dashed rgba(255,255,255,.4);box-sizing:border-box"></i></div><div style="min-width:0"><b id="gt" style="font-size:12.5px;display:block">🔥 Day 23 · 4 of 5 today</b><span id="gs" style="font-size:11.5px;color:#a8988f">1 more keeps us going</span></div></div>
+<div class="welcome" id="welcome">You're in! Say hi.</div>
+<div class="pad" id="thread" style="padding-bottom:150px"><div class="msg"><i style="background-image:url(kee.jpg)"></i><div class="bub"><small>Kee</small>Who's pulling up this weekend?</div></div><div class="msg"><i style="background-image:url(ybo.jpg)"></i><div class="bub"><small>Dee</small>Morning y'all ☀️ who's out this weekend?</div></div><div class="msg"><i style="background-image:url(tae.jpg)"></i><div class="bub"><small>Erin</small>I'm down for anything outside, it's supposed to be 75 Saturday</div></div><div class="msg"><i style="background-image:url(tamara.jpg)"></i><div class="bub"><small>Tasha</small>Somebody please plan something lol I need to get out the house</div></div><div class="msg"><i style="background-image:url(ybo.jpg)"></i><div class="bub"><small>Dee</small>A few of us are going to the Links up top 📅 come thru</div></div></div>
+<div class="dock" style="padding:0 8px 10px"><div id="pan" style="background:#211B19;border-radius:26px;padding:10px 10px 8px"><div id="chips" style="display:flex;gap:6px;margin:0 2px 8px;flex-wrap:wrap"><b data-chip="ask" style="padding:6px 12px;border-radius:99px;background:#2e2724;font-size:12px;cursor:pointer">Ask the chat</b><b data-chip="hi" style="padding:6px 12px;border-radius:99px;background:#2e2724;font-size:12px;cursor:pointer">Say hi</b></div><div id="qs" style="display:none;margin:0 2px 8px"></div><div style="display:flex;align-items:center;gap:8px"><div class="compose" style="flex:1;margin:0"><span>＋</span><input id="cm" placeholder="Message" style="flex:1;background:transparent;border:0;outline:0;color:#fff;font:16px Poppins"><span id="send" style="cursor:pointer"></span></div><span id="tg" style="flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#E0582A;cursor:pointer;font-size:16px;background:rgba(224,88,42,.14)">▾</span></div></div></div></div>
 
+<script>
+(function(){const $=i=>document.getElementById(i);const Q=["Best brunch spot?","What y'all getting into this weekend?","Rate your week 1 to 10 😂","What's your go-to coffee spot?","Who's watching anything good right now?","What's your perfect Saturday look like?","Best place to take someone visiting?","Early bird or night owl? 👀"];let qi=0,kept=0;
+const hr=new Date().getHours();const HI=[hr<12?"Good morning y'all ☀️":hr<17?"Wassup y'all":"Evening y'all 🌙","Hey y'all! I'm new here, into live music, hiking and good food","Hope everybody's having a good week"];
+function list(a){const q=$('qs');q.style.display='block';q.innerHTML=a.map(t=>`<div data-q style="padding:8px 10px;border-radius:12px;background:#2e2724;margin-bottom:5px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px"><span>${t}</span><span style="opacity:.6">✎</span></div>`).join('')+(a===HI?'':'<div data-more style="font-size:12px;color:#a8988f;cursor:pointer;padding:2px 4px">↻ New questions</div>')}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){const on=$('qs').style.display==='block'&&$('qs').dataset.k===c.dataset.chip;if(on){$('qs').style.display='none';return}$('qs').dataset.k=c.dataset.chip;list(c.dataset.chip==='ask'?Q.slice(qi,qi+4):HI);return}
+ if(e.target.closest('[data-more]')){qi=(qi+4)%Q.length;list(Q.slice(qi,qi+4));return}
+ const q=e.target.closest('[data-q]');if(q){$('cm').value=q.firstChild.textContent;$('qs').style.display='none';$('cm').focus();return}
+ if(e.target.closest('#tg')){const ch=$('chips'),o=ch.style.display!=='none';ch.style.display=o?'none':'flex';if(o)$('qs').style.display='none';$('tg').textContent=o?'▴':'▾'}},true);
+const orig=window.sendMsg;window.addEventListener('load',()=>{});
+document.addEventListener('click',e=>{if(e.target.closest('#send'))setTimeout(keep,50)},true);
+document.addEventListener('keydown',e=>{if(e.target.id==='cm'&&e.key==='Enter')setTimeout(keep,50)},true);
+function keep(){if(kept)return;kept=1;$('ring').style.strokeDashoffset=0;$('gslot').style.cssText='width:22px;height:22px;border-radius:50%;margin-left:-7px;border:2px solid #2A1C17;background:#E0582A;display:flex;align-items:center;justify-content:center;font-size:9px;font-style:normal';$('gslot').textContent='You';$('gt').textContent='🔥 Day 24 ✓ We kept it going';$('gs').textContent='5 of 5 today';$('fbadge').textContent='🔥24';const d=document.createElement('div');d.style.cssText='text-align:center;font-size:12px;color:#F0875F;margin:10px 0';d.textContent='🔥 Day 24 kept alive by Kee, Dee, Erin, Tasha & you';$('thread').appendChild(d);setTimeout(()=>{$('goal').style.opacity='0';setTimeout(()=>$('goal').style.display='none',650)},3500)}
+})();
+</script>
 <!-- TEXTS -->
 <div id="vcs"><span class="x" id="vcx">‹ Back</span><img src="logo.png"><h2>JoinLinks</h2><div class="sub">Updates from your communities</div>
 <div class="grp"><div class="row"><small>text</small>(888) 460-6227</div><div class="row"><small>website</small>joinlinks.app</div></div>
@@ -174,7 +210,7 @@ function step(n){const sh=$('sheet');const what=J=='link'?'RSVP':'join';
  const c1=$('c1');if(c1)c1.onclick=()=>{if(($('ph1').value.replace(/\D/g,'')).length<10){$('ph1').style.borderColor='#E0582A';return}step(2)};
  const o=$('otp');if(o){setTimeout(()=>o.focus(),250);o.oninput=()=>{o.value=o.value.replace(/\D/g,'').slice(0,6);if(o.value.length==6)setTimeout(()=>step(3),350)};$('ed').onclick=()=>step(1)}
  
- const c3=$('c3');if(c3)c3.onclick=()=>{const on=$('sw1').checked;closeS();$('chname').textContent=names[J][0];$('chlg').style.backgroundImage=`url(${names[J][1]})`;$('welcome').innerHTML=`👋🏿 You're in! Say hi.`;go('chat');if(on){const n=$('notif');n.querySelector('div').innerHTML=`<b style="display:inline">JoinLinks</b><br>You're in ${names[J][0]} 🙌🏿 Get the app to keep up: joinlinks.app/get`;setTimeout(()=>n.classList.add('on'),1800);setTimeout(()=>n.classList.remove('on'),7500)}};
+ const c3=$('c3');if(c3)c3.onclick=()=>{const on=$('sw1').checked;closeS();$('chname').textContent=names[J][0];$('chlg').style.backgroundImage=`url(${names[J][1]})`;$('welcome').innerHTML=`You're in! Say hi.`;go('chat');if(on){const n=$('notif');n.querySelector('div').innerHTML=`<b style="display:inline">JoinLinks</b><br>You're in ${names[J][0]} 🙌🏿 Get the app to keep up: joinlinks.app/get`;setTimeout(()=>n.classList.add('on'),1800);setTimeout(()=>n.classList.remove('on'),7500)}};
  const p=$('ph1');if(p)setTimeout(()=>p.focus(),250)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){$('notif').classList.remove('on');if(g.id=='notif')$('ph').classList.remove('inapp');go(g.dataset.go);return}const j=e.target.closest('[data-join]');if(j){J=j.dataset.join;$('sbg').classList.add('on');step(1);return}if(e.target.id=='sbg')closeS();const sw=e.target.closest('#settings .sw');if(sw)sw.classList.toggle('off')});
 
