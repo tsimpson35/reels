@@ -1,0 +1,42 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Text your guests" @132,74 150x28 Poppins 18px/600 #111111
+"WHO GETS IT" @32,126 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,172 358x347 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,173 356x56 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Going" @95,188 112x24 Poppins 16px/500 #111111
+"27" @221,190 112x20 Poppins 13px/400 #6B6B73
+@347,189 22x22 r 11px shadow rgb(217, 210, 205) 0px 0px 0px 2px inset
+button @29,229 356x56 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Early Bird" @95,244 112x24 Poppins 16px/500 #111111
+"14" @221,246 112x20 Poppins 13px/400 #6B6B73
+@347,245 22x22 r 11px shadow rgb(217, 210, 205) 0px 0px 0px 2px inset
+button @29,285 356x65 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"General Admission" @95,293 112x48 Poppins 16px/500 #111111
+"9" @221,307 112x20 Poppins 13px/400 #6B6B73
+@347,306 22x22 r 11px shadow rgb(217, 210, 205) 0px 0px 0px 2px inset
+button @29,350 356x56 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"VIP" @95,365 112x24 Poppins 16px/500 #111111
+"7" @221,367 112x20 Poppins 13px/400 #6B6B73
+@347,366 22x22 r 11px shadow rgb(217, 210, 205) 0px 0px 0px 2px inset
+button @29,406 356x56 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Maybe" @95,421 112x24 Poppins 16px/500 #111111
+"43" @221,423 112x20 Poppins 13px/400 #6B6B73
+@347,422 22x22 r 11px shadow rgb(217, 210, 205) 0px 0px 0px 2px inset
+button @29,462 356x56 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+"Everyone" @95,478 112x24 Poppins 16px/700 #111111
+"70" @221,480 112x20 Poppins 13px/400 #6B6B73
+@347,479 22x22 bg #A5391C r 11px
+"MESSAGE" @32,541 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,586 358x195 bg #FFFFFF r 20px pad 14px gap 10px
+button "Reminder" @42,600 86x33 Poppins 12.5px/600 #A5391C bg #F6DED3 r 14px pad 7px 12px
+button "Address" @134,600 76x33 Poppins 12.5px/600 #6B6B73 bg #F4F1EE r 14px pad 7px 12px
+button "Running late" @216,600 105x33 Poppins 12.5px/600 #6B6B73 bg #F4F1EE r 14px pad 7px 12px
+button "Date changed" @327,600 114x33 Poppins 12.5px/600 #6B6B73 bg #F4F1EE r 14px pad 7px 12px
+textarea "Hey! Rooftop Day Party is Sat Dec 5 · 2:00 PM. Can't wait to" @42,643 330x96 Poppins 15px/400 #111111 bg #FFFFFF pad 2px
+"73/300" @42,749 330x18 Poppins 12px/400 #6B6B73
+@28,793 358x125 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,794 356x123 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+"Also post it in the Link chat" @95,802 114x48 Poppins 16px/400 #111111
+"Pinned at the top as the latest update" @95,850 114x59 Poppins 13px/400 #6B6B73
+"On" @223,845 114x20 Poppins 13px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,48 @@
+@12,12 390x844 bg #000000
+button @28,68 28x35 Poppins 16px/400 #FFFFFF
+"New post" @148,73 80x26 Poppins 17px/700 #FFFFFF
+button "Next" @321,69 65x32 Poppins 14px/700 #FFFFFF bg #A5391C r 16px pad 0px 16px
+@12,115 390x300 bgimg url("http://localhost:8799/jl/me1.jpg")
+"Recents" @28,431 90x26 Poppins 17px/700 #FFFFFF gap 4px
+button "Select" @316,427 70x34 Poppins 13.5px/600 #FFFFFF bg #262628 r 16px pad 7px 14px
+button @12,471 96x96 Poppins 16px/400 #FFFFFF bg #1C1C1E
+button @110,471 96x96 Poppins 16px/400 #FFFFFF
+image @110,471 96x96 r 0px fit cover
+button @208,471 96x96 Poppins 16px/400 #FFFFFF
+image @208,471 96x96 r 0px fit cover
+@208,471 96x96 bg #FFFFFF@0.35
+button @306,471 96x96 Poppins 16px/400 #FFFFFF
+image @306,471 96x96 r 0px fit cover
+button @12,569 96x96 Poppins 16px/400 #FFFFFF
+image @12,569 96x96 r 0px fit cover
+button @110,569 96x96 Poppins 16px/400 #FFFFFF
+image @110,569 96x96 r 0px fit cover
+button @208,569 96x96 Poppins 16px/400 #FFFFFF
+image @208,569 96x96 r 0px fit cover
+button @306,569 96x96 Poppins 16px/400 #FFFFFF
+image @306,569 96x96 r 0px fit cover
+button @12,667 96x96 Poppins 16px/400 #FFFFFF
+image @12,667 96x96 r 0px fit cover
+button @110,667 96x96 Poppins 16px/400 #FFFFFF
+image @110,667 96x96 r 0px fit cover
+button @208,667 96x96 Poppins 16px/400 #FFFFFF
+image @208,667 96x96 r 0px fit cover
+button @306,667 96x96 Poppins 16px/400 #FFFFFF
+image @306,667 96x96 r 0px fit cover
+button @12,765 96x96 Poppins 16px/400 #FFFFFF
+image @12,765 96x96 r 0px fit cover
+button @110,765 96x96 Poppins 16px/400 #FFFFFF
+image @110,765 96x96 r 0px fit cover
+button @208,765 96x96 Poppins 16px/400 #FFFFFF
+image @208,765 96x96 r 0px fit cover
+button @306,765 96x96 Poppins 16px/400 #FFFFFF
+image @306,765 96x96 r 0px fit cover
+button @12,863 96x96 Poppins 16px/400 #FFFFFF
+image @12,863 96x96 r 0px fit cover
+button @110,863 96x96 Poppins 16px/400 #FFFFFF
+image @110,863 96x96 r 0px fit cover
+button @208,863 96x96 Poppins 16px/400 #FFFFFF
+image @208,863 96x96 r 0px fit cover
+button @306,863 96x96 Poppins 16px/400 #FFFFFF
+image @306,863 96x96 r 0px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

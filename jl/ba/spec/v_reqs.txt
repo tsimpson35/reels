@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Join requests" @145,74 123x28 Poppins 18px/600 #111111
+"Inglewood Bible Study · 3 waiting" @12,116 390x34 Poppins 13px/400 #6B6B73 pad 2px 20px 12px
+@28,150 358x342 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @43,165 44x44 Poppins 16px/400 #111111
+image @43,165 44x44 r 50% fit cover
+"Simi" @99,165 176x23 Poppins 15px/700 #111111
+"What brings you here?" @99,189 176x18 Poppins 12px/400 #6B6B73
+"“Looking for a Bible study close to home”" @99,210 176x39 Poppins 14px/400 #111111
+button @287,188 38x38 Poppins 16px/400 #111111 bg #ECEDF1 r 19px
+button @333,188 38x38 Poppins 16px/400 #111111 bg #A5391C r 19px
+button @43,278 44x44 Poppins 16px/400 #111111
+image @43,278 44x44 r 50% fit cover
+"Lyssa Janel" @99,278 176x23 Poppins 15px/700 #111111
+"What brings you here?" @99,302 176x18 Poppins 12px/400 #6B6B73
+"“A friend told me about it”" @99,324 176x39 Poppins 14px/400 #111111
+button @287,302 38x38 Poppins 16px/400 #111111 bg #ECEDF1 r 19px
+button @333,302 38x38 Poppins 16px/400 #111111 bg #A5391C r 19px
+button @43,392 44x44 Poppins 16px/400 #111111
+image @43,392 44x44 r 50% fit cover
+"JenniferL" @99,392 176x23 Poppins 15px/700 #111111
+"What brings you here?" @99,416 176x18 Poppins 12px/400 #6B6B73
+"“I want to grow in my faith with other people”" @99,437 176x39 Poppins 14px/400 #111111
+button @287,415 38x38 Poppins 16px/400 #111111 bg #ECEDF1 r 19px
+button @333,415 38x38 Poppins 16px/400 #111111 bg #A5391C r 19px
+button "Approve all 3" @123,514 168x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 34px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

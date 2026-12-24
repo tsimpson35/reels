@@ -1,0 +1,23 @@
+image @12,12 390x542 r 0px fit contain
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @294,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @346,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+@12,554 390x880 bg #F0ECE9 r 28px 28px 0px 0px pad 22px 20px 150px gap 14px
+"Soundroom:002 House Music" @32,576 350x71 Poppins 34px/800 #111111 ls -0.3px
+"Saturday, Sep 19 · 7:00 to 10:00 PM" @61,662 321x85 Poppins 15px/400 #111111
+"TENTATIVE" @61,686 74x19 Poppins 10.5px/800 #B0761F ls 0.4px bg #FBF0DC r 7px pad 2px 7px
+"The host may still move this. RSVP and we tell you if it cha" @61,708 321x39 Poppins 13px/400 #3A312C
+"Leimert Park" @66,761 237x43 Poppins 15px/400 #111111
+"Exact address shared after you RSVP" @66,784 237x20 Poppins 13px/400 #3A312C
+button @32,817 350x43 Poppins 15px/400 #111111 gap 12px
+image @32,818 40x40 r 50% fit cover
+"Ryzshaud" @84,817 74x43 Poppins 15px/600 #111111
+"Host" @84,840 74x20 Poppins 13px/600 #3A312C
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@28,756 358x78 bg #FFFCF9@0.88 r 32px border 1px #EADBD0@0.9 pad 8px gap 8px shadow rgba(80, 40, 20, 0.18) 0px 10px 30px 0px backdrop blur(24px) saturate(1.4) anim jlRbarIn 0.5s cubic-bezier(0.2, 1.2, 0.4, 1)
+button "Going" @37,765 108x60 Poppins 13px/700 #1B1716 bg #FFFFFF r 22px border 1px #EADBD0 gap 3px shadow rgba(80, 40, 20, 0.12) 0px 2px 8px 0px transition transform, background, color, box-shadow 0.18s, 0.25s, 0.25s, 0.25s
+"🙌🏿" @80,773 22x22 Poppins 22px/700 #1B1716 transition transform 0.2s
+button "Maybe" @153,765 108x60 Poppins 13px/700 #1B1716 bg #FFFFFF r 22px border 1px #EADBD0 gap 3px shadow rgba(80, 40, 20, 0.12) 0px 2px 8px 0px transition transform, background, color, box-shadow 0.18s, 0.25s, 0.25s, 0.25s
+"🤔" @196,773 22x22 Poppins 22px/700 #1B1716 transition transform 0.2s
+button "Can't go" @269,765 108x60 Poppins 13px/700 #1B1716 bg #FFFFFF r 22px border 1px #EADBD0 gap 3px shadow rgba(80, 40, 20, 0.12) 0px 2px 8px 0px transition transform, background, color, box-shadow 0.18s, 0.25s, 0.25s, 0.25s
+"😔" @312,773 22x22 Poppins 22px/700 #1B1716 transition transform 0.2s

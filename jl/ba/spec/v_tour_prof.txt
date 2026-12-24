@@ -1,0 +1,42 @@
+"@mindofterence" @130,74 155x28 Poppins 18px/600 #111111
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+image @35,129 86x86 r 43px fit cover
+button @96,188 28x28 Poppins 16px/400 #111111 bg #A5391C r 14px border 3px #F4F1EE
+"Terence" @142,157 240x30 Poppins 20px/700 #111111 gap 6px
+"Building JoinLinks. Always down for a new spot." @32,230 350x20 Poppins 14px/400 #111111
+"IG @mindofterence" @32,254 350x21 Poppins 14px/600 #A5391C
+button "Edit profile" @32,289 171x44 Poppins 14.5px/700 #FFFFFF bg #A5391C r 22px gap 7px shadow rgba(165, 57, 28, 0.25) 0px 6px 16px 0px
+button "Share profile" @211,289 171x44 Poppins 14.5px/700 #A5391C bg #FFFFFF r 22px gap 7px shadow rgba(80, 40, 20, 0.08) 0px 4px 14px 0px
+button @32,349 350x58 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 10px 14px 10px 10px gap 11px shadow rgba(0, 0, 0, 0.06) 0px 2px 12px 0px
+image @42,361 34x34 r 17px fit cover
+image @64,361 34x34 r 17px fit cover
+image @86,361 34x34 r 17px fit cover
+image @108,361 34x34 r 17px fit cover
+"Your communities" @153,359 187x20 Poppins 15px/700 #111111
+"Inglewood Bible Study, The Saturday Hike Crew" @153,381 130x17 Poppins 12.5px/400 #8A7F78
+"+5 more" @287,381 53x17 Poppins 12.5px/600 #A5391C
+button "Photos" @38,423 88x45 Poppins 15px/600 #111111 border 0px 0px 2px #111111 pad 10px 18px
+button "Links" @177,423 73x45 Poppins 15px/500 #8E8E96 pad 10px 18px
+button "Posts" @300,423 76x45 Poppins 15px/500 #8E8E96 pad 10px 18px
+button @14,472 127x127 Poppins 16px/400 #111111 r 6px
+image @14,472 127x127 r 0px fit cover
+button @144,472 127x127 Poppins 16px/400 #111111 r 6px
+image @144,472 127x127 r 0px fit cover
+button @273,472 127x127 Poppins 16px/400 #111111 r 6px
+image @273,472 127x127 r 0px fit cover
+button @14,602 127x127 Poppins 16px/400 #111111 bg #ECEDF1 r 6px
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@24,281 187x60 r 20px shadow rgba(255, 255, 255, 0.9) 0px 0px 0px 2px, rgba(12, 8, 6, 0.55) 0px 0px transition all 0.3s
+@24,347 280x190 bg #FFFFFF r 22px border 1px #EFE7E1 pad 16px 16px 14px shadow rgba(40, 20, 10, 0.22) 0px 18px 40px 0px transition top, left 0.3s, 0.3s
+button "Skip" @259,364 28x24 Poppins 13px/600 #A79C94 pad 2px 0px
+"Make it yours" @41,400 246x28 Poppins 18px/700 #1B1716 ls -0.2px
+"Add photos, your vibes and a bio so people know who you are." @41,431 246x39 Poppins 13.5px/400 #6B5F58
+button "Next →" @202,484 85x38 Poppins 14px/700 #FFFFFF bg #1B1716 r 19px pad 0px 18px

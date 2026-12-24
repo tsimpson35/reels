@@ -1,0 +1,32 @@
+image @12,12 390x210 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @346,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+image @28,180 84x84 r 42px fit cover
+"Young Adults Bible Study" @28,270 358x29 Poppins 24px/700 #111111
+"Inglewood · · Faith" @28,305 358x21 Poppins 14px/400 #6B6B73
+button "324 members" @111,305 99x21 Poppins 14px/700 #A5391C
+"Wednesday nights, come as you are." @28,332 358x21 Poppins 14px/400 #111111
+button "Join" @28,365 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+"About" @32,437 350x28 Poppins 18px/700 #111111
+@28,474 358x267 bg #FFFFFF r 22px pad 18px gap 16px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"Where" @78,504 198x23 Poppins 15px/400 #111111
+"Inglewood" @288,504 80x23 Poppins 15px/600 #111111
+"Meets" @78,552 216x23 Poppins 15px/400 #111111
+"Monthly" @306,552 62x23 Poppins 15px/600 #111111
+"Members" @78,600 250x23 Poppins 15px/400 #111111
+"324" @340,600 28x23 Poppins 15px/600 #111111
+"Faith" @46,651 61x32 Poppins 13px/600 #A5391C bg #FBEDE6 r 16px pad 0px 14px
+"Bible study" @115,651 101x32 Poppins 13px/600 #A5391C bg #FBEDE6 r 16px pad 0px 14px
+"Worship" @224,651 83x32 Poppins 13px/600 #A5391C bg #FBEDE6 r 16px pad 0px 14px
+"Community service" @46,691 158x32 Poppins 13px/600 #A5391C bg #FBEDE6 r 16px pad 0px 14px
+@28,755 358x73 bg #F4F1EE r 20px pad 16px 18px gap 12px
+"Upcoming Links, posts, chats and photos open up once you are" @78,771 290x41 Poppins 13.5px/400 #6B6B73
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

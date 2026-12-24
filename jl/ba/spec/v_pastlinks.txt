@@ -1,0 +1,29 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Past Links" @162,74 90x28 Poppins 18px/600 #111111
+"Everything you went to or hosted. Tap one to see photos and " @28,120 358x39 Poppins 13px/400 #6B6B73 pad 0px 4px
+@28,169 358x82 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,181 58x58 r 14px fit cover
+"Vinyl Night" @108,179 240x23 Poppins 15px/700 #111111
+"Sat Nov 21 · Leimert Park" @108,202 240x19 Poppins 12.5px/400 #6B6B73
+"Went · 3 photos" @108,223 240x18 Poppins 12px/600 #A5391C
+@28,261 358x82 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,272 58x58 r 14px fit cover
+"Frequencies" @108,271 240x23 Poppins 15px/700 #111111
+"Fri Nov 13 · Los Angeles" @108,294 240x19 Poppins 12.5px/400 #6B6B73
+"Went" @108,315 240x18 Poppins 12px/600 #A5391C
+@28,352 358x82 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,364 58x58 r 14px fit cover
+"Angels Day Party" @108,362 240x23 Poppins 15px/700 #111111
+"Sat Nov 7 · Inglewood" @108,385 240x19 Poppins 12.5px/400 #6B6B73
+"Hosted · 42 checked in" @108,406 240x18 Poppins 12px/600 #A5391C
+@28,444 358x82 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,455 58x58 r 14px fit cover
+"Caffeinated Fridays" @108,454 240x23 Poppins 15px/700 #111111
+"Fri Oct 30 · Culver City" @108,477 240x19 Poppins 12.5px/400 #6B6B73
+"Went" @108,498 240x18 Poppins 12px/600 #A5391C
+@28,535 358x82 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,547 58x58 r 14px fit cover
+"Black Rocks Climb" @108,545 240x23 Poppins 15px/700 #111111
+"Sun Oct 25 · Hawthorne" @108,568 240x19 Poppins 12.5px/400 #6B6B73
+"Went · 1 photo" @108,589 240x18 Poppins 12px/600 #A5391C
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

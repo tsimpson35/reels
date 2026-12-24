@@ -1,0 +1,10 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Check in" @167,74 79x28 Poppins 18px/600 #111111
+@28,126 358x260 bg #111111 r 24px
+@122,171 170x170 r 18px border 3px #FFFFFF@0.9 shadow rgba(0, 0, 0, 0.35) 0px 0px 0px 2000px
+"Point at the guest's QR code" @28,353 358x20 Poppins 13px/400 #FFFFFF
+"0 checked in" @28,402 358x39 Poppins 26px/700 #111111
+"Rooftop Day Party · 38 expected" @28,441 358x20 Poppins 13px/400 #6B6B73
+button "Scan a ticket" @28,477 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Guest list" @28,535 358x50 Poppins 15px/600 #111111 bg #ECEDF1 r 25px pad 0px 22px gap 6px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

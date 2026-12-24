@@ -1,0 +1,20 @@
+@12,12 390x734 bg #F0ECE9
+@12,12 390x104 bg #F4F1EE pad 54px 12px 6px
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+button @28,122 358x190 Poppins 16px/400 #111111 r 22px
+image @28,122 358x190 r 0px fit cover
+button "Add photos" @28,330 358x20 Poppins 13px/600 #A5391C gap 4px
+@28,360 358x228 bg #FFFFFF r 18px pad 14px 16px gap 8px
+"Already on Peerspace or Giggster?" @44,374 326x21 Poppins 14px/700 #111111
+"Paste it and JL AI fills in your photos, details and pricing" @44,399 326x38 Poppins 12.5px/400 #6B6B73
+@44,445 326x58 bg #F4F1EE r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @93,461 260x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Fill it in for me" @44,511 326x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+button "No link? Fill it in manually" @130,555 154x19 Poppins 12.5px/400 #8A7F78
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+"Make a Link, start a community, or list your venue" @89,717 236x56 Poppins 13px/500 #5E554F ls -0.1px bg #FFFFFF r 14px pad 10px 16px shadow rgba(60, 30, 15, 0.08) 0px 1px 2px 0px, rgba(60, 30, 15, 0.18) 0px 8px anim mcIn, mcBob 0.38s, 3.2s cubic-bezier(0.2, 0.9, 0.3, 1.15), ease-in-out
+@83,787 249x41 bg #181310@0.92 r 22px pad 4px gap 2px shadow rgba(255, 255, 255, 0.08) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.24) backdrop blur(12px)
+button "LINK" @87,791 57x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s
+button "COMMUNITY" @146,791 110x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s
+button "VENUE" @257,791 70x33 Poppins 11.5px/800 #111111 ls 0.9px bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.25) 0px 1px 3px 0px transition background, color 0.2s, 0.2s

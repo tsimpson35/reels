@@ -1,0 +1,19 @@
+@12,12 390x724 bg #F0ECE9 pad 70px 24px 20px gap 18px
+button @26,82 42x44 Poppins 16px/400 #111111 r 22px
+@36,144 81x4 bg #A5391C r 2px
+@123,144 81x4 bg #A5391C r 2px
+@210,144 81x4 bg #A5391C r 2px
+@297,144 81x4 bg #A5391C r 2px
+"A little about you" @36,172 342x35 Poppins 30px/700 #111111
+"Helps us find you your people." @36,225 342x23 Poppins 15px/400 #6B6B73
+"BIRTHDAY" @36,287 342x28 Poppins 13px/600 #6B6B73 ls 1.3px pad 0px 4px 8px
+button @36,315 342x58 Poppins 15px/400 #111111 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"Choose" @53,332 282x23 Poppins 15px/400 #9A918B
+"GENDER" @36,395 342x28 Poppins 13px/600 #6B6B73 ls 1.3px pad 0px 4px 8px
+button @36,422 342x58 Poppins 15px/400 #111111 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"Choose" @53,440 282x23 Poppins 15px/400 #9A918B
+"RACE AND ETHNICITY" @36,502 342x28 Poppins 13px/600 #6B6B73 ls 1.3px pad 0px 4px 8px
+button @36,530 342x58 Poppins 15px/400 #111111 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"Choose" @53,547 282x23 Poppins 15px/400 #9A918B
+button "Show me what's happening" @36,666 342x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Community settings" @113,74 188x28 Poppins 18px/600 #111111
+image @32,126 56x56 r 28px fit cover
+"Inglewood Bible Study" @100,130 282x26 Poppins 17px/700 #111111
+"8 members · You lead this" @100,159 282x20 Poppins 13px/400 #6B6B73
+"PEOPLE" @32,202 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,244 358x202 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,245 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Join requests" @95,253 202x24 Poppins 16px/400 #111111
+"3 waiting" @95,277 202x20 Poppins 13px/400 #6B6B73
+"3" @311,263 22x22 Poppins 12px/700 #FFFFFF bg #E0344B r 11px pad 0px 6px
+button @29,305 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Members and co-leaders" @95,313 242x24 Poppins 16px/400 #111111
+"8 members" @95,337 242x20 Poppins 13px/400 #6B6B73
+button @29,366 356x79 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+"Joining" @95,374 242x24 Poppins 16px/400 #111111
+"You approve requests · 1 question · Weekly" @95,398 242x39 Poppins 13px/400 #6B6B73
+"MONEY AND CHAT" @32,464 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,505 358x142 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,506 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Money" @95,514 242x24 Poppins 16px/400 #111111
+"Free to join" @95,538 242x20 Poppins 13px/400 #6B6B73
+button @29,567 356x79 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+"Chat rules" @95,575 242x24 Poppins 16px/400 #111111
+"You approve promo, spam is blocked" @95,599 242x39 Poppins 13px/400 #6B6B73
+button "Delete community" @136,676 141x23 Poppins 15px/600 #C0392B
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,50 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Inbox" @66,73 282x30 Poppins 20px/700 #111111
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+@28,140 358x40 bg #EFE7E1 r 20px pad 2px
+@30,142 177x36 bg #FFFFFF r 18px shadow rgba(80, 40, 20, 0.08) 0px 2px 8px 0px anim ibxThumb 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)
+button @30,142 177x36 Poppins 15px/600 #111111 r 18px gap 6px
+"Messages" @67,149 104x23 Poppins 15px/600 #111111
+"4" @149,151 21x18 Poppins 10.5px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 5px
+button @207,142 177x36 Poppins 15px/500 #8A7F78 r 18px gap 6px
+"Activity" @255,149 82x23 Poppins 15px/500 #8A7F78
+"7" @317,151 20x18 Poppins 10.5px/700 #FFFFFF bg #E0344B r 9px border 2px #EFE7E1 pad 0px 5px
+button "Need help?" @12,186 390x32 Poppins 13px/400 #8A7F78 pad 6px 16px gap 6px
+"Message the JL Team" @185,192 142x20 Poppins 13px/700 #A5391C
+button @12,224 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,234 52x52 r 50% fit cover
+"The Good Company Collective" @94,237 234x21 Poppins 16px/700 #111111
+"Marcus left the chat" @94,261 234x21 Poppins 14px/400 #111111
+"19m" @362,242 24x18 Poppins 12px/400 #6B6B73
+button @12,296 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,306 52x52 r 50% fit cover
+"Inland Empire Community" @94,309 234x21 Poppins 16px/700 #111111
+"I'm still undecided. Unfortunately" @94,333 234x21 Poppins 14px/400 #111111
+"12h" @368,314 18x18 Poppins 12px/400 #6B6B73
+button @12,368 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,378 52x52 r 50% fit cover
+"Dee" @94,381 234x21 Poppins 16px/700 #111111
+"Are you pulling up to the hike Saturday?" @94,405 234x21 Poppins 14px/400 #111111
+"1h" @374,386 12x18 Poppins 12px/400 #6B6B73
+button @12,440 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,450 52x52 r 50% fit cover
+"Erin Wilson" @94,453 234x21 Poppins 16px/600 #111111
+"Shared a Link: Oh My Gourd, It's Fall!" @94,477 234x21 Poppins 14px/400 #6B6B73
+"15h" @367,458 19x18 Poppins 12px/400 #6B6B73
+button @12,512 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,522 52x52 r 50% fit cover
+"Dating in LA is hard" @94,525 234x21 Poppins 16px/700 #111111
+"Shared a TikTok" @94,549 234x21 Poppins 14px/400 #111111
+"18h" @367,530 19x18 Poppins 12px/400 #6B6B73
+button @12,584 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,594 52x52 r 50% fit cover
+"Bible Study 9/8" @94,597 234x21 Poppins 16px/600 #111111
+"Welcome to Bible Study 9/8! Introduce yourself, let the chat" @94,621 234x21 Poppins 14px/400 #6B6B73
+"2d" @371,602 15x18 Poppins 12px/400 #6B6B73
+button @12,656 390x72 Poppins 16px/400 #111111 pad 10px 16px gap 14px
+image @28,666 52x52 r 50% fit cover
+"Game Night: The Creator Link Up" @94,669 234x21 Poppins 16px/600 #111111
+"Shared a Link" @94,693 234x21 Poppins 14px/400 #6B6B73
+"5d" @370,674 16x18 Poppins 12px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+button @328,688 56x56 Poppins 16px/400 #111111 bgimg linear-gradient(135deg, rgb(194, 82, 43), rgb(165, 57, 28)) r 28px shadow rgba(165, 57, 28, 0.35) 0px 10px 24px 0px, rgba(0, 0, 0, 0.12) 0px 2px

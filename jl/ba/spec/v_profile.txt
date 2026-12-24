@@ -1,0 +1,31 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"@lyssajanel" @151,74 112x28 Poppins 18px/600 #111111
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+image @35,129 86x86 r 43px fit cover
+"Lyssa Janel" @142,157 240x30 Poppins 20px/700 #111111 gap 6px
+"The Pour Before." @32,230 350x20 Poppins 14px/400 #111111
+"IG @lyssajanel" @32,254 350x21 Poppins 14px/600 #A5391C
+@32,289 350x66 bg #FDF0E8 r 16px pad 12px 14px gap 10px
+"sent you a friend request" @46,301 142x42 Poppins 14px/400 #111111
+"Lyssa" @46,302 41x20 Poppins 14px/700 #111111
+button "Accept" @198,304 79x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Decline" @287,304 81x36 Poppins 13px/600 #111111 bg #ECEDF1 r 18px pad 0px 16px gap 6px transition transform 0.15s
+button "Add friend" @32,369 171x44 Poppins 14.5px/700 #FFFFFF bg #A5391C r 22px gap 7px shadow rgba(165, 57, 28, 0.25) 0px 6px 16px 0px
+button "Message" @211,369 171x44 Poppins 14.5px/700 #A5391C bg #FFFFFF r 22px gap 7px shadow rgba(80, 40, 20, 0.08) 0px 4px 14px 0px
+button @32,429 350x58 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 10px 14px 10px 10px gap 11px shadow rgba(0, 0, 0, 0.06) 0px 2px 12px 0px
+image @42,441 34x34 r 17px fit cover
+"Communities" @87,439 253x20 Poppins 15px/700 #111111
+"Black Living Single" @87,461 113x17 Poppins 12.5px/400 #8A7F78
+button "Photos" @38,503 88x45 Poppins 15px/600 #111111 border 0px 0px 2px #111111 pad 10px 18px
+button "Links" @177,503 73x45 Poppins 15px/500 #8E8E96 pad 10px 18px
+button "Posts" @300,503 76x45 Poppins 15px/500 #8E8E96 pad 10px 18px
+"No photos yet." @12,552 390x101 Poppins 14px/400 #6B6B73 pad 40px 30px
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

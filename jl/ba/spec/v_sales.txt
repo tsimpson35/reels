@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Sales and stats" @106,74 140x28 Poppins 18px/600 #111111
+button "Edit tickets" @286,70 104x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+"$0.00" @28,124 358x45 Poppins 30px/700 #111111
+"0 tickets · Rooftop Day Party" @28,169 358x20 Poppins 13px/400 #6B6B73
+@28,203 358x183 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+"Early Bird" @45,212 267x24 Poppins 16px/400 #111111
+"$20 each" @45,236 267x20 Poppins 13px/400 #6B6B73
+"0 · $0" @326,221 43x24 Poppins 16px/700 #111111
+"General Admission" @45,272 267x24 Poppins 16px/400 #111111
+"$30 each" @45,296 267x20 Poppins 13px/400 #6B6B73
+"0 · $0" @326,282 43x24 Poppins 16px/700 #111111
+"VIP · open bar first hour" @45,333 267x24 Poppins 16px/400 #111111
+"$65 each" @45,357 267x20 Poppins 13px/400 #6B6B73
+"0 · $0" @326,342 43x24 Poppins 16px/700 #111111
+"This week" @12,385 390x43 Poppins 16.5px/700 #111111 ls 1.3px pad 18px 16px 0px
+@28,428 114x76 bg #FFFFFF r 16px pad 14px
+"426" @66,443 38x28 Poppins 20px/700 #111111
+"Views" @42,472 86x18 Poppins 12px/400 #6B6B73
+@150,428 114x76 bg #FFFFFF r 16px pad 14px
+"60" @194,443 26x28 Poppins 20px/700 #111111
+"Saves" @164,472 86x18 Poppins 12px/400 #6B6B73
+@272,428 114x76 bg #FFFFFF r 16px pad 14px
+"18" @319,443 20x28 Poppins 20px/700 #111111
+"Shares" @286,472 86x18 Poppins 12px/400 #6B6B73
+button "Boost this Link" @28,522 358x50 Poppins 15px/600 #A5391C bg #F6DED3 r 25px pad 0px 22px gap 6px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

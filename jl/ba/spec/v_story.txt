@@ -1,0 +1,32 @@
+@12,12 390x844 bg #000000
+image @12,62 390x704 r 14px fit cover
+"📍 Caribbean Heritage Festival" @73,265 267x37 Poppins 14px/700 #A5391C ls 0.2px uppercase bg #FFFFFF r 9px pad 8px 13px gap 6px shadow rgba(0, 0, 0, 0.18) 0px 2px 10px 0px
+"Slow down. You’re in the “good ole days” right now" @30,502 353x61 Georgia 26px/700 #FFFFFF
+@22,70 370x2 bg #FFFFFF r 1px
+image @24,83 32x32 r 50% fit cover
+"JenniferL" @64,89 65x21 Poppins 14px/600 #FFFFFF
+"2h" @136,89 17x21 Poppins 14px/400 #FFFFFF
+button "···" @326,82 34x34 Poppins 20px/700 #FFFFFF ls 1px
+button @368,83 26x33 Poppins 16px/400 #FFFFFF
+button @12,132 137x604 Poppins 16px/400 #111111
+button @149,132 254x604 Poppins 16px/400 #111111
+@24,700 366x60 bg #121214@0.4 r 18px border 1px #FFFFFF@0.22 pad 9px gap 10px backdrop blur(20px) saturate(1.6)
+image @34,710 40x40 r 10px fit cover
+"Caribbean Heritage Festival" @84,712 222x20 Poppins 13.5px/700 #FFFFFF
+"Sat Dec 19th · 11am" @84,732 222x17 Poppins 11.5px/400 #FFFFFF
+"View" @316,712 64x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+input @26,785 279x44 Poppins 14.5px/400 #FFFFFF r 22px border 1px #FFFFFF@0.55 pad 0px 18px
+button @319,791 26x33 Poppins 16px/400 #111111
+button @359,791 25x32 Poppins 16px/400 #111111
+@12,856 390x250 bg #D1D4DA pad 8px 4px 24px gap 9px transition transform 0.26s
+"q" @19,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"w" @57,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"e" @95,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"r" @133,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"t" @171,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"y" @209,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"u" @248,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"i" @286,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"o" @324,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+"p" @362,864 33x42 Poppins 19px/400 #111111 bg #FFFFFF r 5px shadow rgba(0, 0, 0, 0.28) 0px 1px 0px 0px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

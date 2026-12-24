@@ -1,0 +1,90 @@
+"NEEDS YOU" @28,34 77x18 Poppins 12px/700 #8A7F78 ls 1.2px
+button @360,28 30x30 Poppins 16px/400 #111111
+@28,90 44x44 bg #F6DED3 r 12px
+"for Dec 10?" @86,68 274x22 Poppins 16px/400 #111111
+"Post Thursday Trivia" @86,68 168x23 Poppins 16px/700 #111111
+"Repeating weekly" @86,93 274x21 Poppins 14px/400 #6B6B73
+button "Post" @86,121 33x35 Poppins 15px/700 #A5391C pad 6px 0px
+button "Skip" @143,121 32x35 Poppins 15px/600 #8A7F78 pad 6px 0px
+button "End series" @200,121 77x35 Poppins 15px/600 #8A7F78 pad 6px 0px
+button @12,168 390x68 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,180 44x44 r 22px fit cover
+"3 people want to join" @86,179 169x23 Poppins 16px/700 #111111
+"Inglewood Bible Study" @86,204 274x19 Poppins 14px/400 #6B6B73
+button @12,236 390x68 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,248 44x44 r 22px fit cover
+"1 person wants to join" @86,247 175x23 Poppins 16px/700 #111111
+"The Saturday Hike Crew" @86,272 274x19 Poppins 14px/400 #6B6B73
+button @12,304 390x72 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,316 32x32 r 50% fit cover
+@40,328 36x36 r 50% border 2px #F0ECE9
+image @42,330 32x32 r 50% fit cover
+"2 friend requests" @86,317 137x23 Poppins 16px/700 #111111
+"Lyssa Janel and Simi" @86,342 274x19 Poppins 14px/400 #6B6B73
+"YOUR LINKS" @28,398 82x18 Poppins 12px/700 #8A7F78 ls 1.2px
+button @12,419 390x75 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,431 44x44 r 12px fit cover
+"· Chill by the Pool" @86,435 274x22 Poppins 16px/400 #111111
+"Time changed" @86,434 118x23 Poppins 16px/700 #111111
+"Now starts 30 min later. Same spot." @86,459 274x19 Poppins 14px/400 #6B6B73
+button @12,494 390x89 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,513 44x44 r 12px fit cover
+"· Soundroom:002 House Music" @86,506 274x43 Poppins 16px/400 #111111
+"New update from the host" @86,505 212x23 Poppins 16px/700 #111111
+"Tap to read it" @86,552 274x19 Poppins 14px/400 #6B6B73
+"EARLIER" @28,605 55x18 Poppins 12px/700 #8A7F78 ls 1.2px
+button @12,626 390x68 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,638 44x44 r 50% fit cover
+"sent you a message" @86,638 274x22 Poppins 16px/400 #111111
+"Dee" @86,638 31x23 Poppins 16px/700 #111111
+"1h" @86,663 274x19 Poppins 14px/400 #6B6B73
+button @12,694 390x89 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,717 44x44 r 50% fit cover
+"invited you to Oh My Gourd, It's Fall!" @86,706 274x43 Poppins 16px/400 #111111
+"Erin Wilson" @86,706 91x23 Poppins 16px/700 #111111
+"15h" @86,752 274x19 Poppins 14px/400 #6B6B73
+button @12,783 390x68 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+image @28,795 44x44 r 50% fit cover
+"liked your post" @86,796 274x22 Poppins 16px/400 #111111
+"JenniferL" @86,795 75x23 Poppins 16px/700 #111111
+"1d" @86,820 274x19 Poppins 14px/400 #6B6B73
+button @12,851 390x89 Poppins 16px/400 #111111 pad 12px 16px gap 14px
+"accepted your friend request" @86,863 274x43 Poppins 16px/400 #111111
+"Lyssa Janel" @86,863 95x23 Poppins 16px/700 #111111
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@12,12 390x844 bg #28160E@0.32 backdrop blur(3px)
+@12,472 390x385 bg #FFFFFF r 28px 28px 0px 0px pad 12px 20px 34px shadow rgba(0, 0, 0, 0.2) 0px -10px 40px 0px anim jlPop 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+@187,484 40x5 bg #D5D5DA r 3px
+@32,499 350x66 bg #F6F6F8 r 18px pad 6px gap 12px
+image @38,505 54x54 r 12px fit cover
+"Soundroom:002 House Music" @104,509 272x23 Poppins 15px/700 #111111
+"Sat Sep 19 · 7:00 PM · Leimert Park" @104,535 272x20 Poppins 13px/400 #6B6B73
+button @32,583 85x95 Poppins 16px/400 #111111 gap 7px
+@45,583 58x58 bg #A5391C r 29px
+"Post to feed" @39,648 71x15 Poppins 12px/600 #111111
+button @121,583 85x95 Poppins 16px/400 #111111 gap 7px
+"Instagram Story" @121,648 85x30 Poppins 12px/600 #111111
+button @209,583 85x95 Poppins 16px/400 #111111 gap 7px
+@222,583 58x58 bg #ECEDF1 r 29px
+"Copy link" @223,648 57x15 Poppins 12px/600 #111111
+button @298,583 85x95 Poppins 16px/400 #111111 gap 7px
+@311,583 58x58 bg #ECEDF1 r 29px
+"Contacts" @312,648 56x15 Poppins 12px/600 #111111
+"Send to" @32,706 350x21 Poppins 14px/600 #6B6B73
+button @32,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @34,737 58x58 r 50% fit cover
+"Dee" @51,801 23x18 Poppins 12px/400 #111111
+button @108,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @110,737 58x58 r 50% fit cover
+"Jelani" @121,801 36x18 Poppins 12px/400 #111111
+button @184,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @186,737 58x58 r 50% fit cover
+"Erin" @204,801 21x18 Poppins 12px/400 #111111
+button @260,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @262,737 58x58 r 50% fit cover
+"Carla" @275,801 33x18 Poppins 12px/400 #111111
+button @336,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @338,737 58x58 r 50% fit cover
+"Lyssa" @351,801 33x18 Poppins 12px/400 #111111
+button @412,737 62x82 Poppins 16px/400 #111111 gap 6px
+image @414,737 58x58 r 50% fit cover

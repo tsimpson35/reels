@@ -1,0 +1,77 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Feed" @187,75 41x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+"11" @374,67 20x17 Poppins 10px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 4px
+button @12,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @16,128 67x67 r 50% fit cover
+"+" @60,172 28x28 Poppins 18px/600 #FFFFFF bg #A5391C r 14px border 3px #F0ECE9
+"Your story" @19,201 60x14 Poppins 12px/400 #111111
+button @96,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @101,129 65x65 r 50% fit cover
+"Caribbean Heritage Festival" @96,201 74x14 Poppins 12px/400 #111111
+button @180,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @185,129 65x65 r 50% fit cover
+"Young, bLAck, & Outside" @180,201 74x14 Poppins 12px/400 #111111
+button @264,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @269,129 65x65 r 50% fit cover
+"Chill by the Pool" @264,201 74x14 Poppins 12px/400 #111111
+button @348,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @353,129 65x65 r 50% fit cover
+"Soundroom:002 House Music" @348,201 74x14 Poppins 12px/400 #111111
+button @432,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @437,129 65x65 r 50% fit cover
+"Jelani King" @437,201 65x14 Poppins 12px/400 #111111
+button @516,126 74x89 Poppins 16px/400 #111111 gap 5px
+image @521,129 65x65 r 50% fit cover
+"The Crenshaw Loft" @516,201 74x14 Poppins 12px/400 #111111
+@28,237 358x60 bg #FFFFFF r 24px 24px 0px 0px pad 8px 8px 8px 10px gap 10px
+image @38,247 40x40 r 50% fit cover
+textarea @88,245 244x44 Poppins 15px/400 #111111 bg #ECEDF1 r 22px pad 11px 16px
+button @342,249 36x36 Poppins 16px/400 #111111 bg #A5391C@0.08 r 18px
+@28,297 358x41 bg #FFFFFF r 0px 0px 24px 24px pad 0px 0px 10px gap 6px shadow rgba(0, 0, 0, 0.05) 0px 8px 14px 0px
+button "About you" @40,297 89x31 Poppins 12.5px/600 #5C524C bg #FAF7F5 r 14px border 1px #EFE7E1 pad 5px 11px
+button "Anybody down?" @135,297 126x31 Poppins 12.5px/600 #5C524C bg #FAF7F5 r 14px border 1px #EFE7E1 pad 5px 11px
+button "Start the convo" @268,297 121x31 Poppins 12.5px/600 #5C524C bg #FAF7F5 r 14px border 1px #EFE7E1 pad 5px 11px
+@28,350 358x195 bg #FFFFFF@0.78 r 22px border 1px #A5391C@0.05 pad 14px 16px gap 10px shadow rgba(255, 255, 255, 0.8) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.07) backdrop blur(16px) saturate(1.3)
+image @45,367 42x42 r 50% fit cover
+"WeLoveKaraoke" @97,365 131x24 Poppins 16px/600 #111111
+"The Blackout Game Night" @110,392 163x19 Poppins 12.5px/700 #A5391C
+"·" @277,393 3x18 Poppins 12px/400 #6B6B73
+"1d" @283,393 12x18 Poppins 12px/400 #6B6B73
+button @347,374 22x29 Poppins 16px/400 #111111
+"We sold out three Tuesdays in a row. Adding a second night, " @45,421 324x70 Poppins 16px/400 #111111
+button @47,509 104x20 Poppins 13.5px/400 #6B6B73 gap 6px
+image @47,509 20x20 r 10px fit cover
+image @59,509 20x20 r 10px fit cover
+image @71,509 20x20 r 10px fit cover
+"+22" @97,509 54x20 Poppins 13.5px/400 #6B6B73
+"Erin" @97,509 25x19 Poppins 13.5px/600 #111111
+button @246,508 21x21 Poppins 14px/400 #111111 gap 6px
+button @289,508 35x21 Poppins 14px/400 #111111 gap 6px
+"2" @316,508 8x21 Poppins 14px/400 #111111
+button @346,508 21x21 Poppins 14px/400 #111111 gap 6px
+@28,556 358x509 bg #FFFFFF@0.78 r 22px border 1px #A5391C@0.05 pad 14px 16px gap 10px shadow rgba(255, 255, 255, 0.8) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.07) backdrop blur(16px) saturate(1.3)
+image @45,573 42x42 r 50% fit cover
+"Terence" @97,571 66x24 Poppins 16px/600 #111111
+"40m" @97,598 27x18 Poppins 12px/400 #6B6B73
+"·" @128,598 3x18 Poppins 12px/400 #6B6B73
+"Inglewood" @135,598 62x18 Poppins 12px/400 #6B6B73
+button @347,579 22x29 Poppins 16px/400 #111111
+"Anyone down for a rooftop day party Saturday? Thinking we pu" @45,626 324x70 Poppins 16px/400 #111111
+button @45,705 324x252 Poppins 16px/400 #111111
+image @45,705 324x252 r 18px fit cover
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@20,289 374x57 r 20px shadow rgba(255, 255, 255, 0.9) 0px 0px 0px 2px, rgba(12, 8, 6, 0.55) 0px 0px transition all 0.3s
+@67,352 280x229 bg #FFFFFF r 22px border 1px #EFE7E1 pad 16px 16px 14px shadow rgba(40, 20, 10, 0.22) 0px 18px 40px 0px transition top, left 0.3s, 0.3s
+"Tap in ASAP" @84,385 246x28 Poppins 18px/700 #1B1716 ls -0.2px
+"Here are some easy prompts to tap you in. Tap one like About" @84,416 246x98 Poppins 13.5px/400 #6B5F58
+button "←" @210,528 38x38 Poppins 16px/400 #1B1716 bg #F3EEE9 r 50%
+button "Got it" @256,528 74x38 Poppins 14px/700 #FFFFFF bg #1B1716 r 19px pad 0px 18px

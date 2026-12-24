@@ -1,0 +1,18 @@
+@12,12 390x844 bg #FFF6F0 pad 56px 24px 30px
+button @36,68 26x33 Poppins 16px/400 #111111
+@147,107 120x190 bg #1C1C1E r 24px shadow rgba(80, 40, 20, 0.25) 0px 10px 26px 0px
+@190,116 34x6 bg #3A3A3C r 3px
+@125,151 58x58 bg #A5391C r 29px shadow rgba(165, 57, 28, 0.35) 0px 6px 16px 0px
+@231,211 58x58 bg #F2A93B r 29px shadow rgba(120, 80, 0, 0.3) 0px 6px 16px 0px
+"Allow JoinLinks to access your camera and microphone" @36,315 342x53 Poppins 22px/800 #111111
+@36,391 40x40 bg #F6DED3 r 20px
+"How you will use this" @90,391 288x24 Poppins 15.5px/700 #111111
+"Take photos and videos for your posts and stories, and share" @90,417 288x39 Poppins 14px/400 #5A4F49
+@36,476 40x40 bg #F6DED3 r 20px
+"How we will use this" @90,476 288x24 Poppins 15.5px/700 #111111
+"Only while you are capturing something. We never record in t" @90,501 288x39 Poppins 14px/400 #5A4F49
+@36,561 40x40 bg #F6DED3 r 20px
+"How these settings work" @90,561 288x24 Poppins 15.5px/700 #111111
+"You can change access any time in your phone settings." @90,586 288x39 Poppins 14px/400 #5A4F49
+button "Continue" @36,772 342x54 Poppins 17px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

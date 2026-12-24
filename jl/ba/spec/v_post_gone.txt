@@ -1,0 +1,4 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Post" @187,74 39x28 Poppins 18px/600 #111111
+"This post is gone." @12,116 390x101 Poppins 14px/400 #6B6B73 pad 40px 30px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

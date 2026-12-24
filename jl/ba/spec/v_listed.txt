@@ -1,0 +1,10 @@
+image @12,12 390x320 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+@12,304 390x327 bg #F0ECE9 r 28px 28px 0px 0px pad 22px 20px 0px gap 12px
+@32,276 56x56 bg #1B7F4B r 28px border 4px #F0ECE9
+"Your space is listed" @32,344 350x30 Poppins 25px/700 #111111
+"Vermont Square Studio is in review and will go live soon. Li" @32,386 350x68 Poppins 15px/400 #6B6B73
+button "Share on the feed" @32,472 350x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Share to Instagram or friends" @32,534 350x50 Poppins 15px/600 #A5391C bg #F6DED3 r 25px pad 0px 22px gap 6px transition transform 0.15s
+button "View my listing" @32,596 350x35 Poppins 15px/400 #6B6B73 pad 6px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

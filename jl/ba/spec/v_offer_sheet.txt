@@ -1,0 +1,61 @@
+image @12,12 390x340 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @294,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @346,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button "View all 5 photos" @26,273 162x38 Poppins 13px/700 #111111 bg #FFFFFF@0.6 r 16px border 1px #FFFFFF@0.75 pad 8px 13px gap 6px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+@12,324 390x1027 bg #F0ECE9 r 28px 28px 0px 0px pad 22px 20px 0px gap 14px
+"VENUE" @32,346 350x17 Poppins 11px/800 #6B6B73 ls 1.2px
+"Studio in Vermont Square" @32,369 350x30 Poppins 25px/700 #111111
+"Vermont Square" @32,409 124x30 Poppins 12px/600 #111111 bg #ECEDF1 r 14px pad 6px 12px
+"850 sq ft" @166,414 56x20 Poppins 13px/400 #6B6B73
+"★ New listing" @232,414 86x20 Poppins 13px/400 #6B6B73
+@32,452 111x84 bg #FFFFFF r 16px pad 12px gap 4px
+"Capacity" @58,488 59x16 Poppins 10.5px/700 #6B6B73 ls 0.6px uppercase
+"30" @79,508 17x17 Poppins 13.5px/700 #111111
+@151,452 111x84 bg #FFFFFF r 16px pad 12px gap 4px
+"Availability" @168,488 78x16 Poppins 10.5px/700 #6B6B73 ls 0.6px uppercase
+"Every day" @173,508 68x17 Poppins 13.5px/700 #111111
+@271,452 111x84 bg #FFFFFF r 16px pad 12px gap 4px
+"Min. hours" @292,488 68x16 Poppins 10.5px/700 #6B6B73 ls 0.6px uppercase
+"2 hr min" @298,508 56x17 Poppins 13.5px/700 #111111
+"ABOUT THE SPACE" @32,550 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px 0px
+"Bright corner studio with big windows. Good for workshops, s" @32,598 350x47 Poppins 15px/400 #333333
+"GREAT FOR" @32,658 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px 0px
+"Birthday celebration" @32,706 170x37 Poppins 14px/400 #111111 bg #ECEDF1 r 18px pad 8px 14px
+"Drinks & mixer" @210,706 126x37 Poppins 14px/400 #111111 bg #ECEDF1 r 18px pad 8px 14px
+"Community meetup" @32,751 170x37 Poppins 14px/400 #111111 bg #ECEDF1 r 18px pad 8px 14px
+"Networking event" @210,751 149x37 Poppins 14px/400 #111111 bg #ECEDF1 r 18px pad 8px 14px
+"Live performance" @32,796 150x37 Poppins 14px/400 #111111 bg #ECEDF1 r 18px pad 8px 14px
+"WHAT'S INCLUDED" @32,847 350x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px 0px
+button "Submit an Offer · $55 / hour" @28,628 358x54 Poppins 16px/600 #FFFFFF bg #A5391C r 27px pad 0px 22px gap 6px shadow rgba(0, 0, 0, 0.22) 0px 8px 24px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@12,12 390x844 bg #28160E@0.32 backdrop blur(3px)
+@12,181 390x675 bg #FFFFFF r 28px 28px 0px 0px pad 12px 20px 34px shadow rgba(0, 0, 0, 0.2) 0px -10px 40px 0px anim jlPop 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+@187,193 40x5 bg #D5D5DA r 3px
+"Submit an Offer" @32,208 350x30 Poppins 20px/700 #111111
+"Tell the Studio in Vermont Square what you want to throw and" @32,242 350x38 Poppins 13px/400 #6B6B73
+@32,291 350x58 bg #F6F6F8 r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @81,308 284x25 Poppins 15px/400 #111111 pad 0px 0px 0px 1px
+"How long?" @32,365 196x24 Poppins 16px/400 #111111
+button "−" @242,359 36x36 Poppins 20px/400 #111111 bg #ECEDF1 r 18px
+"2 hr" @292,365 40x24 Poppins 16px/700 #111111
+button "+" @346,359 36x36 Poppins 20px/400 #111111 bg #ECEDF1 r 18px
+@32,408 350x48 bg #E6E2DE r 24px pad 4px gap 4px
+button "Day" @36,412 111x40 Poppins 14px/500 #6B6B73 r 20px
+button "Afternoon" @151,412 111x40 Poppins 14px/500 #6B6B73 r 20px
+button "Evening" @267,412 111x40 Poppins 14px/600 #111111 bg #FFFFFF r 20px shadow rgba(0, 0, 0, 0.08) 0px 2px 6px 0px
+@32,466 350x58 bg #F6F6F8 r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"$" @49,484 10x23 Poppins 15px/700 #8B8B93
+input @71,483 294x25 Poppins 15px/400 #111111 pad 1px 2px
+@32,532 350x76 bg #F6F6F8 r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+textarea @49,533 316x74 Poppins 15px/400 #111111 pad 14px 0px
+button @32,614 350x53 Poppins 16px/400 #111111 pad 7px 0px gap 10px
+@32,621 22x22 bg #A5391C r 6px border 2px #A5391C
+"I'll ticket this through JoinLinks. No platform fees on your" @64,621 318x39 Poppins 14px/400 #111111
+button @32,668 350x36 Poppins 16px/400 #111111 pad 7px 0px gap 10px
+@32,675 22x22 r 6px border 2px #C9C9CF
+"It's a private event, no tickets needed." @64,675 261x20 Poppins 14px/400 #111111
+@32,712 350x55 bg #FBF3EF r 14px pad 10px 12px gap 8px
+"If the host accepts, JoinLinks adds a 10% booking fee. You s" @61,722 309x35 Poppins 12.5px/400 #5E554F
+button "Send offer" @32,777 350x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+"This is just an offer. No payment is collected." @32,827 350x28 Poppins 12px/400 #6B6B73 pad 10px 0px 0px

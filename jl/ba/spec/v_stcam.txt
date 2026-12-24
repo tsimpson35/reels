@@ -1,0 +1,9 @@
+@12,12 390x844 bg #000000
+@12,56 390x682 bgimg url("http://localhost:8799/jl/me0.jpg") r 26px
+button @26,74 44x44 Poppins 16px/400 #111111
+button @185,74 44x44 Poppins 26px/600 #FFFFFF
+button @166,634 82x82 Poppins 16px/400 #111111 bg #FFFFFF r 50% border 5px #FFFFFF shadow rgba(255, 255, 255, 0.3) 0px 0px 0px 3px
+button @30,780 46x46 Poppins 16px/400 #111111 r 10px border 2px #FFFFFF
+image @32,782 42x42 r 0px fit cover
+button @338,780 46x46 Poppins 16px/400 #111111 bg #2C2C2E r 23px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,41 @@
+@12,12 390x844 bg #0B0A0A
+image @12,12 390x585 r 0px fit cover
+image @12,600 194x290 r 0px fit cover
+image @209,600 194x290 r 0px fit cover
+image @12,12 390x314 r 0px fit cover
+image @12,329 194x262 r 0px fit cover
+image @209,329 194x262 r 0px fit cover
+image @12,594 390x262 r 0px fit cover
+image @12,12 390x287 r 0px fit cover
+image @12,302 194x290 r 0px fit cover
+image @209,302 194x290 r 0px fit cover
+image @12,596 390x260 r 0px fit cover
+image @12,12 390x260 r 0px fit cover
+image @12,275 194x290 r 0px fit cover
+image @209,275 194x290 r 0px fit cover
+image @12,568 390x293 r 0px fit cover
+@131,88 153x46 bg #0A0A0A@0.62 r 26px border 1px #FFFFFF@0.14 pad 8px 18px 8px 12px gap 8px shadow rgba(0, 0, 0, 0.35) 0px 6px 20px 0px backdrop blur(18px) saturate(1.6)
+image @144,97 28x28 r 0px fit fill
+"JoinLinks" @180,97 85x28 Poppins 18px/700 #FFFFFF ls -0.2px
+@28,66 68x3 bg #FFFFFF@0.35 r 2px
+@28,66 68x3 bg #FFFFFF r 2px anim wb0 16s linear
+@101,66 68x3 bg #FFFFFF@0.35 r 2px
+@101,66 25x3 bg #FFFFFF r 2px anim wb1 16s linear
+@173,66 68x3 bg #FFFFFF@0.35 r 2px
+@246,66 68x3 bg #FFFFFF@0.35 r 2px
+@318,66 68x3 bg #FFFFFF@0.35 r 2px
+"Find the move." @32,553 350x80 Poppins 38px/700 #FFFFFF ls -0.5px
+"Or host it." @32,586 181x54 Poppins 38px/700 #F07A3E ls -0.5px
+"Your people, your plans, all in one place." @32,643 350x23 Poppins 15px/400 #FFFFFF
+button "Continue with phone" @32,708 350x56 Poppins 16px/600 #FFFFFF bg #A5391C r 28px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Sign in another way" @132,776 151x36 Poppins 15px/600 #FFFFFF
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+@12,12 390x844 bg #28160E@0.32 backdrop blur(3px)
+@12,485 390x371 bg #FFFFFF r 28px 28px 0px 0px pad 12px 20px 34px shadow rgba(0, 0, 0, 0.2) 0px -10px 40px 0px anim jlPop 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+@187,497 40x5 bg #D5D5DA r 3px
+"Sign in another way" @36,516 342x33 Poppins 22px/700 #111111 ls -0.3px
+"Pick what you used last time." @36,554 342x21 Poppins 14px/400 #6B6B73
+button "Continue with Apple" @36,595 342x54 Poppins 16px/600 #FFFFFF bg #000000 r 27px gap 10px
+button "Continue with Google" @36,659 342x54 Poppins 16px/600 #111111 bg #FFFFFF r 27px border 1.5px #E3DDD8 gap 10px
+button "Continue with email" @36,723 342x54 Poppins 16px/600 #111111 bg #FFFFFF r 27px border 1.5px #E3DDD8 gap 10px
+"No passwords, ever. We text or email you a code. By continui" @36,787 342x35 Poppins 12px/400 #8A817B

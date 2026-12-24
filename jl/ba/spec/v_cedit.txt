@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Edit community" @123,74 145x28 Poppins 18px/600 #111111
+button "Save" @325,70 65x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@12,116 390x871 bg #F0ECE9 pad 10px 16px 60px gap 10px
+button @28,126 358x160 Poppins 16px/400 #111111 r 22px
+image @28,126 358x160 r 0px fit cover
+button "Change cover" @276,304 110x20 Poppins 13px/600 #A5391C gap 4px
+button @42,288 84x84 Poppins 16px/400 #111111 r 42px border 4px #F4F1EE
+image @46,292 76x76 r 0px fit cover
+"Change logo" @138,344 84x28 Poppins 13px/400 #6B6B73 pad 0px 0px 8px
+"NAME" @28,382 358x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,425 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @45,442 324x25 Poppins 15px/400 #111111 pad 1px 2px
+"AREA" @28,493 358x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,537 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @79,553 290x25 Poppins 15px/400 #111111 pad 1px 2px
+"DESCRIPTION" @28,605 358x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,648 358x92 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+textarea "Tuesday night Bible study in Inglewood. Come as you are." @45,649 324x90 Poppins 15px/400 #111111 pad 14px 0px
+"WHAT IT'S ABOUT" @28,750 358x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+button "Outdoors" @28,794 95x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Game Night" @131,794 115x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Faith" @254,794 65x39 Poppins 14px/500 #FFFFFF bg #A5391C r 24px pad 9px 15px
+button "Fitness" @28,841 79x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Nightlife" @115,841 88x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Networking" @211,841 110x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

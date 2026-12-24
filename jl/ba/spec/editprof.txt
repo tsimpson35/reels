@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Edit profile" @148,74 96x28 Poppins 18px/600 #111111
+button "Save" @325,70 65x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+image @158,133 98x98 r 43px fit cover
+button "Change profile photo" @131,244 152x21 Poppins 14px/700 #A5391C
+"YOUR NAME" @28,265 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,301 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @45,317 324x25 Poppins 15px/400 #111111 pad 1px 2px
+"HANDLE" @28,365 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,400 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"@" @45,414 22x30 Poppins 20px/600 #A5391C
+input @79,417 290x25 Poppins 15px/400 #111111 pad 1px 2px
+"BIRTHDAY" @28,464 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,500 358x58 bg #ECE7E3 r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"March 1999" @77,517 292x24 Poppins 16px/400 #6B6B73
+"Contact the JL Team to change" @28,562 358x23 Poppins 12.5px/400 #8A7F78 pad 4px 6px 0px
+"OCCUPATION" @28,591 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,626 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @45,643 324x25 Poppins 15px/400 #111111 pad 1px 2px
+"0/30" @28,688 358x18 Poppins 12px/400 #6B6B73 pad 0px 6px
+"COLLEGE" @28,702 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,737 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @79,754 290x25 Poppins 15px/400 #111111 pad 1px 2px
+"INSTAGRAM" @28,801 358x30 Poppins 13px/600 #6B6B73 ls 1.3px pad 10px 4px 0px
+@28,837 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @79,853 290x25 Poppins 15px/400 #111111 pad 1px 2px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

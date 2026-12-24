@@ -1,0 +1,86 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Discover" @170,75 75x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+"1" @377,67 17x17 Poppins 10px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 4px
+@28,126 358x48 bg #FFFFFF r 24px pad 0px 16px gap 10px shadow rgba(80, 40, 20, 0.06) 0px 4px 14px 0px
+input @73,138 297x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Links" @75,186 58x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Communities" @141,186 115x36 Poppins 13px/700 #FFFFFF bg #A5391C r 20px pad 8px 12px
+button "Venues" @265,186 74x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+"Trending" @28,248 87x25 Poppins 16.5px/700 #111111 ls 1.3px
+button "See more" @292,246 94x29 Poppins 12.5px/700 #A5391C bg #A5391C@0.09 r 14px pad 5px 8px 5px 11px gap 2px
+@28,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @28,285 232x150 r 0px fit cover
+image @40,387 38x38 r 19px fit cover
+"Young, bLAck, & Outside" @40,445 208x17 Poppins 14px/700 #111111
+"Helping Black adults across LA make genuine friendships thro" @40,467 208x34 Poppins 12.5px/400 #5E5650
+"1.2k members" @40,507 208x18 Poppins 12px/400 #6B6B73
+button "Join" @40,531 208x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@272,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @272,285 232x150 r 0px fit cover
+image @284,387 38x38 r 19px fit cover
+"Black Living Single" @284,445 208x17 Poppins 14px/700 #111111
+"A safe space for thriving Black singles. No pressure. No mat" @284,467 208x34 Poppins 12.5px/400 #5E5650
+"951 members" @284,507 208x18 Poppins 12px/400 #6B6B73
+button "Join" @284,531 208x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@516,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @516,285 232x150 r 0px fit cover
+image @528,387 38x38 r 19px fit cover
+"Caffeinated Fridays" @528,445 208x17 Poppins 14px/700 #111111
+"Cowork from a new Black-owned cafe every Friday." @528,467 208x34 Poppins 12.5px/400 #5E5650
+"862 members" @528,507 208x18 Poppins 12px/400 #6B6B73
+button "Join" @528,531 208x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@760,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @760,285 232x150 r 0px fit cover
+image @772,387 38x38 r 19px fit cover
+"MyGirlfriendsLA" @772,445 208x17 Poppins 14px/700 #111111
+"A growing sisterhood for women in their 20s and 30s looking " @772,467 208x34 Poppins 12.5px/400 #5E5650
+"735 members" @772,507 208x18 Poppins 12px/400 #6B6B73
+button "Joined" @772,531 208x36 Poppins 13px/600 #111111 bg #ECEDF1 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@1004,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1004,285 232x150 r 0px fit cover
+image @1016,387 38x38 r 19px fit cover
+"Mingle and Plei" @1016,445 208x17 Poppins 14px/700 #111111
+"Dance, mingle, play. Game nights in the IE." @1016,467 208x34 Poppins 12.5px/400 #5E5650
+"703 members" @1016,507 208x18 Poppins 12px/400 #6B6B73
+button "Join" @1016,531 208x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@1248,285 232x294 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1248,285 232x150 r 0px fit cover
+image @1260,387 38x38 r 19px fit cover
+"Black Rocks Climbing" @1260,445 208x17 Poppins 14px/700 #111111
+"Indoor climbing nights, beginners welcome." @1260,467 208x34 Poppins 12.5px/400 #5E5650
+"640 members" @1260,507 208x18 Poppins 12px/400 #6B6B73
+button "Join" @1260,531 208x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+"Our Picks" @28,599 91x25 Poppins 16.5px/700 #111111 ls 1.3px
+"SPONSORED" @299,601 87x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FBEDE6 r 10px pad 3px 9px
+button @28,634 300x190 Poppins 16px/400 #111111 r 20px
+image @28,634 300x190 r 0px fit cover
+"FEATURED" @38,644 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Young, bLAck, & Outside" @42,772 272x19 Poppins 16px/800 #FFFFFF
+"1.2k members · Outdoors" @42,793 272x19 Poppins 12.5px/400 #FFFFFF
+button @340,634 300x190 Poppins 16px/400 #111111 r 20px
+image @340,634 300x190 r 0px fit cover
+"FEATURED" @350,644 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Black Living Single" @354,772 272x19 Poppins 16px/800 #FFFFFF
+"951 members · Networking" @354,793 272x19 Poppins 12.5px/400 #FFFFFF
+button @652,634 300x190 Poppins 16px/400 #111111 r 20px
+image @652,634 300x190 r 0px fit cover
+"FEATURED" @662,644 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Black Supper Club Society" @666,772 272x19 Poppins 16px/800 #FFFFFF
+"478 members · Dining" @666,793 272x19 Poppins 12.5px/400 #FFFFFF
+button @964,634 300x190 Poppins 16px/400 #111111 r 20px
+image @964,634 300x190 r 0px fit cover
+"FEATURED" @974,644 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Black Rocks Climbing" @978,772 272x19 Poppins 16px/800 #FFFFFF
+"640 members · Fitness" @978,793 272x19 Poppins 12.5px/400 #FFFFFF
+"Fitness" @28,846 69x25 Poppins 16.5px/700 #111111 ls 1.3px
+button "See more" @292,844 94x29 Poppins 12.5px/700 #A5391C bg #A5391C@0.09 r 14px pad 5px 8px 5px 11px gap 2px
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

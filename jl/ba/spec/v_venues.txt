@@ -1,0 +1,35 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Marketplace" @153,75 109x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+@28,126 358x48 bg #FFFFFF r 24px pad 0px 16px gap 10px shadow rgba(80, 40, 20, 0.06) 0px 4px 14px 0px
+input @73,140 269x21 Poppins 12.5px/400 #111111 pad 1px 2px
+button "Inglewood" @28,182 109x21 Poppins 14px/700 #A5391C gap 4px
+button "Sort" @341,182 45x21 Poppins 14px/600 #111111 gap 4px
+button "All" @28,215 51x39 Poppins 14px/700 #FFFFFF bg #A5391C r 20px pad 9px 16px
+button "Affordable" @87,215 109x39 Poppins 14px/700 #111111 bg #FFFFFF r 20px pad 9px 16px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Birthdays" @203,215 102x39 Poppins 14px/700 #111111 bg #FFFFFF r 20px pad 9px 16px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Day parties" @313,215 115x39 Poppins 14px/700 #111111 bg #FFFFFF r 20px pad 9px 16px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Dinner parties" @436,215 134x39 Poppins 14px/700 #111111 bg #FFFFFF r 20px pad 9px 16px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Workshops" @578,215 114x39 Poppins 14px/700 #111111 bg #FFFFFF r 20px pad 9px 16px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+@28,270 358x369 bg #FFFFFF r 28px pad 10px 10px 14px shadow rgba(0, 0, 0, 0.08) 0px 8px 26px 0px
+image @38,280 338x240 r 0px fit cover
+"INGLEWOOD" @48,290 112x30 Poppins 10.5px/800 #111111 ls 0.8px bg #FFFFFF@0.6 r 14px border 1px #FFFFFF@0.75 pad 6px 11px gap 4px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @330,290 36x36 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 18px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Bombay Lounge" @46,532 322x22 Poppins 18px/700 #111111
+"100 guests · 2 hr min" @46,558 322x20 Poppins 13px/400 #6B6B73
+"From $200" @46,595 130x24 Poppins 16px/700 #111111
+"/ hour" @133,599 44x18 Poppins 13px/500 #6B6B73
+button "Submit an Offer" @232,589 136x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@28,653 358x369 bg #FFFFFF r 28px pad 10px 10px 14px shadow rgba(0, 0, 0, 0.08) 0px 8px 26px 0px
+image @38,663 338x240 r 0px fit cover
+"INGLEWOOD" @48,673 112x30 Poppins 10.5px/800 #111111 ls 0.8px bg #FFFFFF@0.6 r 14px border 1px #FFFFFF@0.75 pad 6px 11px gap 4px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @330,673 36x36 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 18px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

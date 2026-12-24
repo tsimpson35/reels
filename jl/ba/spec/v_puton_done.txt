@@ -1,0 +1,17 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Boosted" @170,74 75x28 Poppins 18px/600 #111111
+@165,146 84x84 bg #111111 r 42px
+"You're On 🔥" @32,246 350x39 Poppins 26px/800 #111111
+"Your post is live in people's feeds near you through Sunday." @32,291 350x43 Poppins 14.5px/400 #6B6B73
+@28,364 114x78 bg #FFFFFF r 16px pad 14px
+"0" @42,378 86x33 Poppins 22px/800 #111111
+"Seen by" @42,411 86x18 Poppins 12px/400 #6B6B73
+@150,364 114x78 bg #FFFFFF r 16px pad 14px
+"0" @164,378 86x33 Poppins 22px/800 #111111
+"Taps" @164,411 86x18 Poppins 12px/400 #6B6B73
+@272,364 114x78 bg #FFFFFF r 16px pad 14px
+"0" @286,378 86x33 Poppins 22px/800 #111111
+"Hellos" @286,411 86x18 Poppins 12px/400 #6B6B73
+"We'll ping you as people see it. Check back here anytime." @12,442 390x66 Poppins 12.5px/400 #6B6B73 pad 14px 24px
+button "See it in the feed" @28,508 358x50 Poppins 15px/600 #FFFFFF bg #111111 r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

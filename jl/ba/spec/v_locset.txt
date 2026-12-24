@@ -1,0 +1,19 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Location" @168,74 78x28 Poppins 18px/600 #111111
+"Community and location go hand in hand. Pick your area or sc" @32,114 350x41 Poppins 14px/400 #6B6B73
+@32,173 350x58 bg #FFFFFF@0.8 r 20px border 1px #502814@0.1 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @81,189 284x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Hyde Park" @12,269 126x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "🎓 LMU" @146,269 100x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "View Park" @254,269 123x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "Ladera Heights" @385,269 161x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "Westchester" @554,269 144x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "🎓 El Camino" @706,269 143x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "Crenshaw" @857,269 126x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "Hawthorne" @992,269 133x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+button "🎓 USC" @1132,269 100x40 Poppins 14px/600 #1B1716 bg #FFFFFF@0.7 r 20px border 1px #502814@0.1 pad 0px 26px gap 6px transition transform 0.15s
+@12,329 390x400 bg #F1E9E1 r 20px border 1px #502814@0.08
+button @25,662 364x53 Poppins 16px/400 #111111 bg #FFFCF9@0.92 r 16px pad 10px 14px gap 10px shadow rgba(80, 40, 20, 0.15) 0px 4px 16px 0px backdrop blur(12px)
+"Inglewood" @69,672 306x18 Poppins 14.5px/700 #111111
+"See what's going on around here" @69,691 306x15 Poppins 12px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

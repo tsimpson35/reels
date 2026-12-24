@@ -1,0 +1,23 @@
+image @12,12 390x340 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+"JOINLINKS+" @34,209 346x20 Poppins 13px/700 #FFFFFF ls 1.4px gap 8px
+image @34,210 18x18 r 0px fit fill
+"Pull up anywhere." @34,236 346x35 Poppins 32px/800 #FFFFFF ls -0.5px
+"$4.99 a month. Cancel any time." @34,277 346x23 Poppins 15px/400 #FFFFFF
+@12,324 390x483 bg #F0ECE9 r 28px 28px 0px 0px pad 22px 20px 28px gap 0px
+"Bay Area" @32,348 90x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Atlanta" @130,348 79x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Houston" @217,348 85x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"New York" @310,348 91x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"DMV" @410,348 59x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Chicago" @477,348 86x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Vegas" @571,348 72x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Phoenix" @651,348 82x36 Poppins 13.5px/600 #111111 bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+"Every city, not just SoCal" @34,418 346x26 Poppins 17px/700 #111111
+"The Bay, Atlanta, Houston, NY, the DMV. See what's going on " @34,447 346x41 Poppins 14px/400 #6B6B73
+"Links that repeat" @34,520 346x26 Poppins 17px/700 #111111
+"Set your dates once. Each one posts when you say yes." @34,549 346x41 Poppins 14px/400 #6B6B73
+"No weekly cap" @34,622 346x26 Poppins 17px/700 #111111
+"Post as many Links and join as many communities as you want." @34,651 346x41 Poppins 14px/400 #6B6B73
+button "Get JoinLinks+ · $4.99/mo" @32,725 350x54 Poppins 16px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

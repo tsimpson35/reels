@@ -1,0 +1,60 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Links" @184,74 45x28 Poppins 18px/600 #111111
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+button "Inglewood" @28,120 134x36 Poppins 13.5px/700 #111111 bg #FFFFFF r 18px pad 0px 12px 0px 10px gap 6px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+button "All" @170,120 52x36 Poppins 13.5px/700 #FFFFFF bg #A5391C r 18px pad 0px 17px
+button "Popular 🔥" @230,120 105x36 Poppins 13.5px/700 #111111 bg #FFFFFF r 18px pad 0px 17px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+button "Free" @342,120 64x36 Poppins 13.5px/700 #111111 bg #FFFFFF r 18px pad 0px 17px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+button "Saved ♥" @414,120 94x36 Poppins 13.5px/700 #111111 bg #FFFFFF r 18px pad 0px 17px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+button @28,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"TODAY" @35,172 34x14 Poppins 9px/800 #111111 ls 0.4px
+"14" @45,185 14x20 Poppins 13px/800 #111111
+button @82,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"FRI" @99,172 15x14 Poppins 9px/800 #111111 ls 0.4px
+"18" @99,185 13x20 Poppins 13px/800 #111111
+button @136,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"SAT" @151,172 19x14 Poppins 9px/800 #111111 ls 0.4px
+"19" @154,185 13x20 Poppins 13px/800 #111111
+button @190,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"SUN" @204,172 20x14 Poppins 9px/800 #111111 ls 0.4px
+"20" @206,185 16x20 Poppins 13px/800 #111111
+button @244,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"MON" @256,172 23x14 Poppins 9px/800 #111111 ls 0.4px
+"21" @262,185 12x20 Poppins 13px/800 #111111
+button @298,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"TUE" @313,172 18x14 Poppins 9px/800 #111111 ls 0.4px
+"22" @315,185 15x20 Poppins 13px/800 #111111
+button @352,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"WED" @365,172 22x14 Poppins 9px/800 #111111 ls 0.4px
+"23" @368,185 15x20 Poppins 13px/800 #111111
+button @406,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"THU" @420,172 19x14 Poppins 9px/800 #111111 ls 0.4px
+"24" @422,185 16x20 Poppins 13px/800 #111111
+button @460,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"FRI" @477,172 15x14 Poppins 9px/800 #111111 ls 0.4px
+"25" @476,185 16x20 Poppins 13px/800 #111111
+button @514,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"SAT" @529,172 19x14 Poppins 9px/800 #111111 ls 0.4px
+"26" @530,185 16x20 Poppins 13px/800 #111111
+button @568,166 48x44 Poppins 16px/400 #111111 bg #FFFFFF r 12px gap 0px shadow rgb(230, 222, 216) 0px 0px 0px 1.5px inset
+"SUN" @582,172 20x14 Poppins 9px/800 #111111 ls 0.4px
+"27" @585,185 14x20 Poppins 13px/800 #111111
+"TONIGHT · DEC 14" @30,224 163x28 Poppins 18px/800 #A5391C ls 0.6px
+@205,237 179x2 bg #A5391C r 1px
+@28,268 358x250 r 24px shadow rgba(80, 40, 20, 0.16) 0px 10px 26px 0px
+image @28,268 358x250 r 0px fit cover
+"THU" @40,280 47x30 Poppins 12px/800 #A5391C ls 0.3px bg #FFFFFF@0.92 r 14px pad 6px 11px
+@338,280 36x36 bg #FFFFFF@0.92 r 18px
+"INAYAH" @44,458 326x22 Poppins 18px/700 #FFFFFF
+"Thu 7:00 PM · Los Angeles" @44,484 326x20 Poppins 13px/400 #FFFFFF gap 5px
+@28,532 358x250 r 24px shadow rgba(80, 40, 20, 0.16) 0px 10px 26px 0px
+image @28,532 358x250 r 0px fit cover
+"THU" @40,544 47x30 Poppins 12px/800 #A5391C ls 0.3px bg #FFFFFF@0.92 r 14px pad 6px 11px
+@338,544 36x36 bg #FFFFFF@0.92 r 18px
+"Black Creative Meetup: Connect with a Working Director in Fi" @44,701 326x43 Poppins 18px/700 #FFFFFF
+"Thu 7:00 PM · Los Angeles" @44,748 326x20 Poppins 13px/400 #FFFFFF gap 5px
+@28,796 358x250 r 24px shadow rgba(80, 40, 20, 0.16) 0px 10px 26px 0px
+image @28,796 358x250 r 0px fit cover
+"THU" @40,808 47x30 Poppins 12px/800 #A5391C ls 0.3px bg #FFFFFF@0.92 r 14px pad 6px 11px
+@338,808 36x36 bg #FFFFFF@0.92 r 18px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

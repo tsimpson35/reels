@@ -1,0 +1,9 @@
+@12,12 390x844 bg #000000
+@12,12 390x752 bgimg url("http://localhost:8799/jl/me1.jpg") r 0px 0px 26px 26px
+button @20,68 40x40 Poppins 16px/400 #111111
+button "Where you at?" @26,781 160x52 Poppins 14px/700 #FFFFFF bg #FFFFFF@0.08 r 26px pad 0px 16px gap 7px shadow rgba(255, 255, 255, 0.3) 0px 0px 0px 1px
+button @196,781 192x52 Poppins 15px/700 #111111 ls -0.1px bg #FFFFFF r 26px pad 0px 6px 0px 8px gap 14px shadow rgba(0, 0, 0, 0.45) 0px 6px 22px 0px, rgba(255, 255, 255, 0.5) 0px 0px
+"Your story" @204,789 124x36 Poppins 15px/700 #111111 ls -0.1px gap 10px
+image @204,789 36x36 r 18px fit cover
+@342,787 40x40 bg #A5391C r 20px shadow rgba(165, 57, 28, 0.4) 0px 3px 8px 0px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

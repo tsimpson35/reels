@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JoinLinks mention flow ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,system-ui,sans-serif}
+body{background:#F0ECE9;color:#1B1716;padding:32px 20px 60px}
+h1{font-size:26px;font-weight:700;text-align:center}.sub{text-align:center;color:#6B635E;font-size:14px;margin:6px auto 0;max-width:640px}
+.wrap{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;margin-top:30px}
+.col{width:330px}.lab{font-size:13px;font-weight:700;color:#A5391C;letter-spacing:.5px}.tt{font-size:18px;font-weight:700;margin:2px 0 4px}.ds{font-size:13px;color:#5E554F;line-height:1.45;min-height:76px}
+.ph{width:330px;height:690px;border-radius:44px;background:#111;padding:10px;margin-top:12px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.sc{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.st{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:13px;font-weight:600}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px}.hd b{font-size:16px}.x{font-size:20px;color:#444}
+.pbtn{background:#A5391C;color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:16px}
+.cmp{display:flex;gap:10px;padding:6px 16px}.me{width:36px;height:36px;border-radius:18px;object-fit:cover;flex:0 0 36px}
+.txt{font-size:15px;line-height:1.45;padding-top:6px}.cur{display:inline-block;width:2px;height:17px;background:#A5391C;vertical-align:-3px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.at{color:#A5391C;font-weight:600}.chip{display:inline-flex;align-items:center;gap:4px;background:#F6DED3;color:#A5391C;font-weight:600;border-radius:12px;padding:0 8px 0 3px;font-size:14px;line-height:22px;vertical-align:1px}.chip img{width:16px;height:16px;border-radius:8px;object-fit:cover}
+.sp{flex:1}
+.kb{height:205px;background:#D3D5DB;display:grid;grid-template-rows:repeat(4,1fr);gap:9px;padding:10px 4px 26px}
+.kr{display:flex;gap:5px;justify-content:center}.k{flex:0 0 27px;height:38px;background:#fff;border-radius:5px;box-shadow:0 1px 0 #8a8a8e;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tabs{display:flex;gap:6px;padding:8px 12px}.tab{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:14px;background:#F4F1EE;color:#6B635E}.tab.on{background:#1B1716;color:#fff}
+.row{display:flex;align-items:center;gap:10px;padding:7px 14px}.row img,.row .ic{width:36px;height:36px;border-radius:18px;object-fit:cover;flex:0 0 36px}.row .sq{border-radius:10px}
+.row b{font-size:14px;font-weight:600;display:block;line-height:1.2}.row span{font-size:12px;color:#8A8F98}.row.hi{background:#FBF3EF}
+.tag{margin-left:auto;font-size:10.5px;font-weight:700;color:#8A7F78;background:#F4F1EE;border-radius:8px;padding:2px 7px}
+.pop{position:absolute;left:10px;right:10px;background:#fff;border-radius:18px;box-shadow:0 -6px 26px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04)}
+.hdr2{font-size:11px;font-weight:700;letter-spacing:.5px;color:#8A8F98;padding:10px 14px 2px}
+.carousel{display:flex;gap:12px;padding:10px 14px 12px;overflow:hidden}.av{width:56px;text-align:center;font-size:11px;font-weight:500;color:#444}.av img{width:52px;height:52px;border-radius:26px;object-fit:cover;display:block;margin:0 auto 4px}.av.sel img{outline:2.5px solid #A5391C;outline-offset:2px}
+.tool{display:flex;gap:8px;padding:8px 14px;border-top:1px solid #F1EBE7;align-items:center}.tb{width:34px;height:34px;border-radius:17px;border:1px solid #ECE4DE;display:flex;align-items:center;justify-content:center;font-size:15px;color:#A5391C;font-weight:700}.tb.on{background:#A5391C;color:#fff;border-color:#A5391C}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:72%;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2)}.dim{position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.grab{width:38px;height:5px;border-radius:3px;background:#D6CFCA;margin:9px auto 6px}.srch{margin:4px 14px 4px;height:38px;border-radius:19px;background:#F4F1EE;display:flex;align-items:center;padding:0 14px;font-size:14px;color:#8A8F98;gap:8px}
+.ck{margin-left:auto;width:22px;height:22px;border-radius:11px;border:2px solid #D6CFCA}.ck.on{background:#A5391C;border-color:#A5391C;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.done{position:absolute;left:14px;right:14px;bottom:28px;height:46px;border-radius:23px;background:#A5391C;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.sel{display:flex;gap:6px;padding:4px 14px 6px;flex-wrap:wrap}
+.why{max-width:1060px;margin:40px auto 0;background:#fff;border-radius:18px;padding:22px 24px;font-size:14px;line-height:1.6}.why h2{font-size:17px;margin-bottom:6px}.why li{margin-left:18px}
+.pick{color:#A5391C;font-weight:700}
+</style></head><body>
+<h1>Mention flow: 3 directions</h1><p class="sub" style="margin-top:10px"><a href="try.html" style="color:#A5391C;font-weight:700">Try A + C live →</a></p>
+<p class="sub">Today: typing @ opens a tiny box inside the text field with expand/close buttons, then a "Mention helpers" sheet, then full-screen pickers. Too many steps and it fights the keyboard. Each idea below is one tap from typing @ to a tagged person, community or Link.</p>
+<div class="wrap">
+
+<!-- A -->
+<div class="col"><div class="lab">OPTION A</div><div class="tt">Inline list above the keyboard</div><div class="ds">Type @ and a list rises above the keyboard (Instagram / Threads style). Keep typing to filter. People, communities and Links mixed, with a small tag on each. Tap one and it becomes an orange chip in the text.</div>
+<div class="ph"><div class="sc"><div class="st"><span>9:41</span><span>●●● ▮</span></div>
+<div class="hd"><span class="x">✕</span><b>New post</b><span class="pbtn">Post</span></div>
+<div class="cmp"><img class="me" src="tae.jpg"><div class="txt">Pulling up to the hike Saturday with <span class="at">@bla</span><span class="cur"></span></div></div>
+<div class="sp"></div>
+<div class="pop" style="bottom:215px">
+ <div class="row hi"><img src="kee.jpg"><div><b>Black Women Spin</b><span>@blackwomenspin · Los Angeles</span></div><span class="tag">PERSON</span></div>
+ <div class="row"><img class="sq" src="ybo.jpg"><div><b>Black in Tech LA</b><span>373 members</span></div><span class="tag">COMMUNITY</span></div>
+ <div class="row"><img class="sq" src="ev_freq.jpg"><div><b>Black Bowlers LA: Night Out</b><span>Sat 7pm · Inglewood</span></div><span class="tag">LINK</span></div>
+ <div class="row"><img src="tamara.jpg"><div><b>Blake Simmons</b><span>@blakes · You both follow Dee</span></div><span class="tag">PERSON</span></div>
+</div>
+<div class="kb"><div class="kr"><span class="k" style="">q</span><span class="k" style="">w</span><span class="k" style="">e</span><span class="k" style="">r</span><span class="k" style="">t</span><span class="k" style="">y</span><span class="k" style="">u</span><span class="k" style="">i</span><span class="k" style="">o</span><span class="k" style="">p</span></div><div class="kr"><span class="k" style="">a</span><span class="k" style="">s</span><span class="k" style="">d</span><span class="k" style="">f</span><span class="k" style="">g</span><span class="k" style="">h</span><span class="k" style="">j</span><span class="k" style="">k</span><span class="k" style="">l</span></div><div class="kr"><span class="k" style="">⇧</span><span class="k" style="">z</span><span class="k" style="">x</span><span class="k" style="">c</span><span class="k" style="">v</span><span class="k" style="">b</span><span class="k" style="">n</span><span class="k" style="">m</span><span class="k" style="">⌫</span></div><div class="kr"><span class="k" style="flex:0 0 42px;font-size:12px">123</span><span class="k" style="flex:0 0 150px"></span><span class="k" style="">⏎</span></div></div>
+</div></div></div>
+
+<!-- B -->
+<div class="col"><div class="lab">OPTION B</div><div class="tt">Recents carousel first, then search</div><div class="ds">Type @ and a strip of faces you talk to most shows right away, nothing typed yet. One tap tags them. Tabs switch to Communities or Links. Typing more turns the strip into a filtered list.</div>
+<div class="ph"><div class="sc"><div class="st"><span>9:41</span><span>●●● ▮</span></div>
+<div class="hd"><span class="x">✕</span><b>New post</b><span class="pbtn">Post</span></div>
+<div class="cmp"><img class="me" src="tae.jpg"><div class="txt">Game night was a movie 🔥 shoutout <span class="chip"><img src="kee.jpg">Kee</span> and <span class="at">@</span><span class="cur"></span></div></div>
+<div class="sp"></div>
+<div class="pop" style="bottom:215px">
+ <div class="tabs"><span class="tab on">People</span><span class="tab">Communities</span><span class="tab">Links</span></div>
+ <div class="hdr2">RECENT</div>
+ <div class="carousel"><div class="av sel"><img src="kee.jpg">Kee</div><div class="av"><img src="diion2.jpg">Diion</div><div class="av"><img src="tamara.jpg">Tamara</div><div class="av"><img src="av_erin.jpg">Erin</div><div class="av"><img src="av_carla.jpg">Carla</div></div>
+ <div class="hdr2">WENT TO THIS LINK</div>
+ <div class="row"><img src="av_erin.jpg"><div><b>Erin Wilson</b><span>Going to Game Night</span></div></div>
+</div>
+<div class="kb"><div class="kr"><span class="k" style="">q</span><span class="k" style="">w</span><span class="k" style="">e</span><span class="k" style="">r</span><span class="k" style="">t</span><span class="k" style="">y</span><span class="k" style="">u</span><span class="k" style="">i</span><span class="k" style="">o</span><span class="k" style="">p</span></div><div class="kr"><span class="k" style="">a</span><span class="k" style="">s</span><span class="k" style="">d</span><span class="k" style="">f</span><span class="k" style="">g</span><span class="k" style="">h</span><span class="k" style="">j</span><span class="k" style="">k</span><span class="k" style="">l</span></div><div class="kr"><span class="k" style="">⇧</span><span class="k" style="">z</span><span class="k" style="">x</span><span class="k" style="">c</span><span class="k" style="">v</span><span class="k" style="">b</span><span class="k" style="">n</span><span class="k" style="">m</span><span class="k" style="">⌫</span></div><div class="kr"><span class="k" style="flex:0 0 42px;font-size:12px">123</span><span class="k" style="flex:0 0 150px"></span><span class="k" style="">⏎</span></div></div>
+</div></div></div>
+
+<!-- C -->
+<div class="col"><div class="lab">OPTION C</div><div class="tt">@ button opens a tag sheet</div><div class="ds">Typing @ still works like A. Plus an @ button in the toolbar opens one sheet: search, three tabs, tick as many as you want, Done. Chips land at the end of the post. Best for tagging a whole crew after a Link.</div>
+<div class="ph"><div class="sc"><div class="st"><span>9:41</span><span>●●● ▮</span></div>
+<div class="hd"><span class="x">✕</span><b>New post</b><span class="pbtn">Post</span></div>
+<div class="cmp"><img class="me" src="tae.jpg"><div class="txt">Sunday reset with the crew</div></div>
+<div class="sp"></div>
+<div class="tool"><span class="tb">▣</span><span class="tb on">@</span><span class="tb">⌘</span></div>
+<div class="dim"></div>
+<div class="sheet"><div class="grab"></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;padding:0 16px 4px"><b style="font-size:16px">Tag</b><span style="font-size:13px;color:#8A8F98">3 selected</span></div>
+ <div class="srch">⌕ Search people, communities, Links</div>
+ <div class="tabs"><span class="tab on">People</span><span class="tab">Communities</span><span class="tab">Links</span></div>
+ <div class="sel"><span class="chip"><img src="kee.jpg">Kee ✕</span><span class="chip"><img src="diion2.jpg">Diion ✕</span><span class="chip"><img src="tamara.jpg">Tamara ✕</span></div>
+ <div class="row"><img src="kee.jpg"><div><b>Kee</b><span>@keeoutside</span></div><span class="ck on">✓</span></div>
+ <div class="row"><img src="diion2.jpg"><div><b>Diion</b><span>@diion</span></div><span class="ck on">✓</span></div>
+ <div class="row"><img src="tamara.jpg"><div><b>Tamara</b><span>@tamaraj</span></div><span class="ck on">✓</span></div>
+ <div class="row"><img src="av_carla.jpg"><div><b>Carla</b><span>@carlamakes</span></div><span class="ck"></span></div>
+ <div class="done">Tag 3</div>
+</div>
+</div></div></div>
+</div>
+
+<div class="why"><h2>My pick: <span class="pick">A + C together</span></h2>
+<ul><li><b>A</b> is the default because it's what people already know from IG and Threads: type @, tap a name, done. No extra screens, and it never covers what you're writing.</li>
+<li><b>C</b> covers the "tag the whole crew" case after a Link, a common post right after a Link.</li>
+<li><b>B's</b> recent faces could go at the top of A's list when you've only typed "@".</li>
+<li>Either way, kill the "Mention helpers" sheet and the expand/close box.</li></ul></div>
+</body></html>

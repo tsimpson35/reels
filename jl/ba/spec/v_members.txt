@@ -1,0 +1,51 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Inglewood Bible Study" @106,74 202x28 Poppins 18px/600 #111111
+@28,120 358x46 bg #FFFFFF r 23px pad 0px 16px gap 10px shadow rgba(80, 40, 20, 0.06) 0px 4px 14px 0px
+input @72,131 298x25 Poppins 15px/400 #111111 pad 1px 2px
+@28,176 358x555 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,177 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,185 44x44 r 50% fit cover
+"Dee" @101,185 93x24 Poppins 16px/700 #111111
+"@in2pink" @101,210 191x20 Poppins 13px/400 #6B6B73
+"Organizer" @304,198 65x20 Poppins 13px/600 #A5391C gap 4px
+button @29,239 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,247 44x44 r 50% fit cover
+"Erin Wilson" @101,247 80x24 Poppins 16px/700 #111111
+"@erinwilson" @101,272 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,253 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,300 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,308 44x44 r 50% fit cover
+"Carla MEd" @101,308 80x24 Poppins 16px/700 #111111
+"@carlamed" @101,333 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,315 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,362 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,370 44x44 r 50% fit cover
+"JenniferL" @101,370 80x24 Poppins 16px/700 #111111
+"@jenniferl" @101,395 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,376 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,423 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,431 44x44 r 50% fit cover
+"Simi" @101,431 165x24 Poppins 16px/700 #111111
+"@simi" @101,456 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,438 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,485 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,493 44x44 r 50% fit cover
+"Ryzshaud" @101,493 165x24 Poppins 16px/700 #111111
+"@ryzshaud" @101,518 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,499 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,546 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,554 44x44 r 50% fit cover
+"Lyssa Janel" @101,554 165x24 Poppins 16px/700 #111111
+"@lyssajanel" @101,579 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,561 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,608 356x62 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 12px
+image @45,616 44x44 r 50% fit cover
+"Jelani King" @101,616 86x24 Poppins 16px/700 #111111
+"@jelaniking" @101,641 176x20 Poppins 13px/400 #6B6B73
+"Admin" @289,622 80x32 Poppins 13px/600 #A5391C bg #F4F1EE r 14px pad 6px 10px gap 4px
+button @29,669 356x61 Poppins 16px/400 #111111 pad 8px 16px gap 12px
+image @45,677 44x44 r 50% fit cover
+"WeLoveKaraoke" @101,677 80x24 Poppins 16px/700 #111111
+"@welovekaraoke" @101,702 165x20 Poppins 13px/400 #6B6B73
+"Member" @278,684 91x32 Poppins 13px/600 #8A7F78 bg #F4F1EE r 14px pad 6px 10px gap 4px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,27 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Boost" @181,74 51x28 Poppins 18px/600 #111111
+"What do you want to Boost?" @28,122 358x36 Poppins 24px/800 #111111 ls -0.3px
+"Up to 2,000 people near you see it in For You, marked Promot" @28,160 358x42 Poppins 14px/400 #6B6B73
+button "Post" @28,216 83x38 Poppins 13.5px/700 #FFFFFF bg #111111 r 12px pad 9px 4px
+button "Event" @117,216 83x38 Poppins 13.5px/700 #111111 bg #FFFFFF r 12px pad 9px 4px
+button "Community" @206,216 92x38 Poppins 13.5px/700 #111111 bg #FFFFFF r 12px pad 9px 4px
+button "You" @303,216 83x38 Poppins 13.5px/700 #111111 bg #FFFFFF r 12px pad 9px 4px
+button @28,268 120x144 Poppins 16px/400 #111111 bg #FFFFFF r 14px border 2px #111111
+image @30,270 116x74 r 0px fit cover
+"Anyone down for a rooftop day party Saturday? Thinking we pu" @38,358 100x30 Poppins 12px/700 #111111
+"40m" @38,388 100x16 Poppins 10.5px/400 #8A7F78
+"HOW IT'LL LOOK" @30,432 354x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+@28,474 358x274 bg #FFFFFF r 20px pad 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @40,488 34x34 r 17px fit cover
+"Terence" @82,486 292x21 Poppins 14px/700 #111111
+"Inglewood" @82,507 292x17 Poppins 11.5px/400 #8A7F78
+"Anyone down for a rooftop day party Saturday? Thinking we pu" @40,532 334x39 Poppins 14px/400 #111111
+image @40,579 334x150 r 12px fit cover
+"WHEN" @30,765 354x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+button @28,807 175x67 Poppins 16px/400 #111111 bg #FFFFFF r 14px border 2px #111111 pad 12px
+"This weekend" @42,821 147x21 Poppins 14px/700 #111111
+"Fri – Sun" @42,842 147x18 Poppins 12px/400 #8A7F78
+button @211,807 175x67 Poppins 16px/400 #111111 bg #FFFFFF r 14px border 2px #000000@0 pad 12px
+"Starting now" @225,821 147x21 Poppins 14px/700 #111111
+"Next 3 days" @225,842 147x18 Poppins 12px/400 #8A7F78
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

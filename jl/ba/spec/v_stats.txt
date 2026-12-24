@@ -1,0 +1,32 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Stats" @184,74 47x28 Poppins 18px/600 #111111
+"Rooftop Day Party" @12,116 390x34 Poppins 13px/400 #6B6B73 pad 4px 20px 10px
+@28,150 174x108 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"842" @42,164 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Views" @42,205 146x20 Poppins 13px/600 #111111
+"people opened it" @42,226 146x18 Poppins 12px/400 #6B6B73
+@212,150 174x108 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"96" @226,164 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Saves" @226,205 146x20 Poppins 13px/600 #111111
+"bookmarked it" @226,226 146x18 Poppins 12px/400 #6B6B73
+@28,268 174x108 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"54" @42,282 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Shares" @42,323 146x20 Poppins 13px/600 #111111
+"sent it to someone" @42,344 146x18 Poppins 12px/400 #6B6B73
+@212,268 174x108 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"39" @226,282 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Going" @226,323 146x20 Poppins 13px/600 #111111
+"said yes" @226,344 146x18 Poppins 12px/400 #6B6B73
+@28,386 174x128 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"18" @42,400 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Maybe" @42,441 146x20 Poppins 13px/600 #111111
+"undecided" @42,462 146x18 Poppins 12px/400 #6B6B73
+@212,386 174x128 bg #FFFFFF r 20px pad 14px gap 2px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"23" @226,400 146x39 Poppins 26px/700 #111111 ls -0.5px
+"Joined your community" @226,441 146x39 Poppins 13px/600 #111111
+"from this Link" @226,482 146x18 Poppins 12px/400 #6B6B73
+@28,527 358x91 bg #FDF4EE r 20px pad 14px 16px
+"6% of people who opened it said yes" @44,541 326x21 Poppins 14px/700 #B0764F
+"A clearer flyer and a start time in the title usually moves " @44,565 326x39 Poppins 13px/400 #6B6B73
+button "Boost this Link" @28,634 358x50 Poppins 15px/600 #A5391C bg #F6DED3 r 25px pad 0px 22px gap 6px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

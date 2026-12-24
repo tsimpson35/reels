@@ -1,0 +1,8 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Memberships" @144,74 125x28 Poppins 18px/600 #111111
+@28,126 358x62 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,127 356x60 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+image @45,137 40x40 r 20px fit cover
+"The Blackout Game Night" @99,135 238x24 Poppins 16px/600 #111111
+"$10/mo · Renews Jan 5" @99,159 238x20 Poppins 13px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

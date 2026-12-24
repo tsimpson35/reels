@@ -1,0 +1,36 @@
+@12,12 390x1131 bg #F0ECE9
+image @12,12 390x300 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button "Drafts" @26,229 65x41 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 22px border 1px #FFFFFF@0.22 pad 10px 12px backdrop blur(20px) saturate(1.6)
+button "Upload flyer" @256,231 132x40 Poppins 13px/600 #FFFFFF bg #121214@0.4 r 20px border 1px #FFFFFF@0.22 pad 9px 14px gap 6px backdrop blur(20px) saturate(1.6)
+@12,284 390x859 bg #F4F1EE r 28px 28px 0px 0px pad 20px 16px 40px gap 10px
+input @28,304 358x51 Poppins 26px/700 #111111 border 0px 0px 1.5px #111111 pad 0px 4px 10px
+@28,365 358x50 bg #FFFFFF r 24px border 1px #EFE4DD pad 4px gap 2px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "RSVP" @33,370 78x40 Poppins 14px/700 #FFFFFF bg #A5391C r 20px pad 0px 12px
+button "Sell tickets" @113,370 118x40 Poppins 14px/600 #5E554F r 20px pad 0px 12px
+button "Outside tickets" @233,370 148x40 Poppins 14px/600 #5E554F r 20px pad 0px 12px
+button @28,425 358x58 Poppins 15px/400 #111111 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"Sat, Dec 19, 2026" @79,442 290x24 Poppins 16px/400 #111111
+button @28,493 358x58 Poppins 15px/400 #111111 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"7:00 PM" @79,510 242x24 Poppins 16px/400 #111111
+"Starts" @333,512 36x19 Poppins 12.5px/400 #6B6B73
+button "End time" @34,559 75x20 Poppins 13px/600 #A5391C gap 4px
+"Not locked in?" @171,559 90x20 Poppins 13px/400 #8B8B93
+button "Tentative" @267,559 62x20 Poppins 13px/600 #A5391C
+"or" @336,559 13x20 Poppins 13px/400 #8B8B93
+button "TBD" @355,559 25x20 Poppins 13px/600 #A5391C
+@28,588 358x60 bg #FFFFFF r 18px border 1px #DDD6D0 shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+@29,589 356x58 bg #FFFFFF pad 0px 16px gap 12px
+input @79,606 290x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Make it virtual" @28,654 123x20 Poppins 13px/600 #A5391C pad 0px 6px gap 4px
+button "Need a space? Book a venue" @28,680 218x20 Poppins 13px/600 #A5391C pad 0px 6px gap 4px
+@28,709 358x92 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+textarea @79,710 290x90 Poppins 15px/400 #111111 pad 14px 0px
+@28,811 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @79,828 290x25 Poppins 15px/400 #111111 pad 1px 2px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+"Make a Link, start a community, or list your venue" @89,717 236x56 Poppins 13px/500 #5E554F ls -0.1px bg #FFFFFF r 14px pad 10px 16px shadow rgba(60, 30, 15, 0.08) 0px 1px 2px 0px, rgba(60, 30, 15, 0.18) 0px 8px anim mcIn, mcBob 0.38s, 3.2s cubic-bezier(0.2, 0.9, 0.3, 1.15), ease-in-out
+@83,787 249x41 bg #181310@0.92 r 22px pad 4px gap 2px shadow rgba(255, 255, 255, 0.08) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.24) backdrop blur(12px)
+button "LINK" @87,791 57x33 Poppins 11.5px/800 #111111 ls 0.9px bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.25) 0px 1px 3px 0px transition background, color 0.2s, 0.2s
+button "COMMUNITY" @146,791 110x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s
+button "VENUE" @257,791 70x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s

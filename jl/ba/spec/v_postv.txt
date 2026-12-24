@@ -1,0 +1,30 @@
+button @24,24 42x44 Poppins 16px/400 #111111 r 22px
+button @348,24 42x44 Poppins 16px/400 #111111 r 22px
+button @30,76 52x52 Poppins 16px/400 #111111
+image @30,76 52x52 r 50% fit cover
+"Erin Wilson" @94,79 189x26 Poppins 17px/600 #111111 gap 5px
+"@erinwilson 12/3/2026 8pm" @94,105 189x20 Poppins 13.5px/400 #7A6E67
+"Thrifting on Melrose then brunch. Need 2 more." @30,142 354x51 Poppins 17px/400 #111111
+"4" @58,207 39x24 Poppins 15px/400 #4A4A52 gap 6px
+"2" @155,207 39x24 Poppins 15px/400 #4A4A52 gap 6px
+button @332,207 24x24 Poppins 16px/400 #111111
+@30,262 354x139 bg #FFFFFF r 20px pad 14px 16px 8px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @46,277 40x40 r 50% fit cover
+"Diion" @98,276 238x24 Poppins 16px/600 #111111 gap 5px
+"12/4/2026 8am" @98,300 238x18 Poppins 12px/400 #7A6E67
+"Pull up!!" @46,328 322x23 Poppins 16px/400 #111111
+"@Erin Wilson" @46,328 101x23 Poppins 16px/400 #A5391C
+button @316,365 24x24 Poppins 16px/400 #111111
+@66,411 318x139 bg #FFFFFF r 20px pad 14px 16px 8px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @82,425 40x40 r 50% fit cover
+"Kee" @134,425 202x24 Poppins 16px/600 #111111 gap 5px
+"12/3/2026 4pm" @134,449 202x18 Poppins 12px/400 #7A6E67
+"Same, let's go" @82,476 286x23 Poppins 16px/400 #111111
+"@Erin Wilson" @82,476 101x23 Poppins 16px/400 #A5391C
+"1" @104,513 35x24 Poppins 15px/400 #4A4A52 gap 6px
+button @322,513 24x24 Poppins 16px/400 #111111
+button "View 2 more replies" @70,559 163x20 Poppins 13.5px/600 #8A7F78 gap 8px
+button @12,775 390x81 Poppins 16px/400 #111111 bg #F5EEE9 border 1px 0px 0px #E3DCD6 pad 10px 14px 24px gap 10px
+image @26,790 38x38 r 50% fit cover
+"Reply to @erinwilson" @74,786 314x46 Poppins 15px/400 #8A7F78 bg #FFFFFF r 23px pad 0px 16px shadow rgba(80, 40, 20, 0.06) 0px 2px 10px 0px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

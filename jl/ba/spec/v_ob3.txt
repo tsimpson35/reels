@@ -1,0 +1,41 @@
+@12,12 390x724 bg #F0ECE9 pad 70px 24px 20px gap 18px
+button @26,82 42x44 Poppins 16px/400 #111111 r 22px
+@36,144 81x4 bg #A5391C r 2px
+@123,144 81x4 bg #A5391C r 2px
+@210,144 81x4 bg #A5391C r 2px
+@297,144 81x4 bg #E6E6EA r 2px
+"What's your vibe?" @36,172 342x35 Poppins 30px/700 #111111
+"Pick a few and we will line up your feed." @36,225 342x23 Poppins 15px/400 #6B6B73
+button "Basketball" @36,265 93x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Pickleball" @136,265 86x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Run Club" @229,265 83x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Volleyball" @36,306 88x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Soccer" @131,306 69x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Tennis" @207,306 67x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Golf" @281,306 50x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Hiking" @36,346 64x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Fitness" @107,346 69x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Yoga" @184,346 58x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Skating" @249,346 73x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Football" @36,387 77x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Day Parties" @120,387 98x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Hip Hop" @224,387 75x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "R&B" @306,387 50x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Afrobeats" @36,427 88x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "House Music" @131,427 106x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Jazz" @244,427 52x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Brunch" @304,427 70x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Game Night" @36,468 103x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Karaoke" @146,468 78x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Comedy" @231,468 80x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Trivia" @318,468 59x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Line Dancing" @36,508 108x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Book Club" @151,508 90x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Faith" @248,508 56x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Networking" @36,549 98x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Art" @141,549 43x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Food" @191,549 56x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Dating" @254,549 68x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Volunteering" @36,589 108x34 Poppins 13px/500 #111111 bg #ECEDF1 r 24px pad 7px 12px
+button "Pick at least one" @36,666 342x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

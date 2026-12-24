@@ -1,0 +1,13 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Humans of JoinLinks" @113,74 188x28 Poppins 18px/600 #111111
+"We'll intro you to the feed so you can get tapped in." @28,122 358x55 Poppins 24px/800 #111111 ls -0.3px
+"Answer 3 quick ones. JoinLinks posts it about you for a week" @28,185 358x42 Poppins 14px/400 #6B6B73
+button "WHAT BROUGHT YOU TO LA?" @30,245 213x18 Poppins 12px/700 #8A7F78 ls 1px gap 6px
+textarea @28,269 358x66 Poppins 15px/400 #111111 bg #FFFFFF r 14px pad 12px 14px
+button "YOUR PERFECT SATURDAY?" @30,359 204x18 Poppins 12px/700 #8A7F78 ls 1px gap 6px
+textarea @28,383 358x66 Poppins 15px/400 #111111 bg #FFFFFF r 14px pad 12px 14px
+button "WHO SHOULD HIT YOU UP?" @30,473 199x18 Poppins 12px/700 #8A7F78 ls 1px gap 6px
+textarea @28,497 358x66 Poppins 15px/400 #111111 bg #FFFFFF r 14px pad 12px 14px
+button "See how it'll look" @28,581 358x50 Poppins 15px/600 #A5391C bg #F6DED3 r 25px pad 0px 22px gap 6px transition transform 0.15s
+button "Post my intro" @28,643 358x52 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

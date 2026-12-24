@@ -1,0 +1,90 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Discover" @170,75 75x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+"11" @374,67 20x17 Poppins 10px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 4px
+@28,126 358x48 bg #FFFFFF r 24px pad 0px 16px gap 10px shadow rgba(80, 40, 20, 0.06) 0px 4px 14px 0px
+input @73,138 297x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Links" @75,186 58x36 Poppins 13px/700 #FFFFFF bg #A5391C r 20px pad 8px 12px
+button "Communities" @141,186 115x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Venues" @265,186 74x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+"Today" @28,248 60x25 Poppins 16.5px/700 #111111 ls 1.3px
+button "See more" @292,246 94x29 Poppins 12.5px/700 #A5391C bg #A5391C@0.09 r 14px pad 5px 8px 5px 11px gap 2px
+@28,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @28,285 230x306 r 0px fit cover
+"TONIGHT" @36,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @222,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Mingle and Plei IE Game Night" @30,600 226x17 Poppins 14px/700 #111111
+"Mon Dec 14th · 7pm" @30,619 226x18 Poppins 12px/400 #6B6B73
+"Starting at Free" @30,639 226x18 Poppins 12px/400 #8B8B93 gap 6px
+@270,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @270,285 230x306 r 0px fit cover
+"TONIGHT" @278,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @464,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Caffeinated Fridays (Coworking)" @272,600 226x34 Poppins 14px/700 #111111
+"Mon Dec 14th · 9am" @272,636 226x18 Poppins 12px/400 #6B6B73
+"4 going" @272,656 226x21 Poppins 12px/400 #8B8B93 gap 6px
+@272,656 21x21 r 50% border 1.5px #FFFFFF
+image @274,657 18x18 r 50% fit cover
+@287,656 21x21 r 50% border 1.5px #FFFFFF
+image @289,657 18x18 r 50% fit cover
+@302,656 21x21 r 50% border 1.5px #FFFFFF
+image @304,657 18x18 r 50% fit cover
+@512,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @512,285 230x306 r 0px fit cover
+"TONIGHT" @520,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @706,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Frequencies" @514,600 226x17 Poppins 14px/700 #111111
+"Mon Dec 14th · 6pm" @514,619 226x18 Poppins 12px/400 #6B6B73
+"1 going" @514,639 226x21 Poppins 12px/400 #8B8B93 gap 6px
+@514,639 21x21 r 50% border 1.5px #FFFFFF
+image @516,640 18x18 r 50% fit cover
+@754,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @754,285 230x306 r 0px fit cover
+"TONIGHT" @762,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @948,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Black Rocks" @756,600 226x17 Poppins 14px/700 #111111
+"Mon Dec 14th · 7pm" @756,619 226x18 Poppins 12px/400 #6B6B73
+"3 going" @756,639 226x21 Poppins 12px/400 #8B8B93 gap 6px
+@756,639 21x21 r 50% border 1.5px #FFFFFF
+image @758,640 18x18 r 50% fit cover
+@771,639 21x21 r 50% border 1.5px #FFFFFF
+image @773,640 18x18 r 50% fit cover
+@786,639 21x21 r 50% border 1.5px #FFFFFF
+image @788,640 18x18 r 50% fit cover
+@996,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @996,285 230x306 r 0px fit cover
+"TONIGHT" @1004,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @1190,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"106 & Angels" @998,600 226x17 Poppins 14px/700 #111111
+"Mon Dec 14th · 7pm" @998,619 226x18 Poppins 12px/400 #6B6B73
+"2 going" @998,639 226x21 Poppins 12px/400 #8B8B93 gap 6px
+@998,639 21x21 r 50% border 1.5px #FFFFFF
+image @1000,640 18x18 r 50% fit cover
+@1013,639 21x21 r 50% border 1.5px #FFFFFF
+image @1015,640 18x18 r 50% fit cover
+@1238,285 230x306 r 20px shadow rgba(0, 0, 0, 0.2) 0px 10px 26px 0px
+image @1238,285 230x306 r 0px fit cover
+"TONIGHT" @1246,293 65x25 Poppins 10px/700 #FFFFFF bg #121214@0.4 r 10px border 1px #FFFFFF@0.22 pad 4px 9px backdrop blur(20px) saturate(1.6)
+button @1432,293 28x28 Poppins 16px/400 #FFFFFF bg #121214@0.4 r 14px border 1px #FFFFFF@0.22 backdrop blur(20px) saturate(1.6)
+"Bring Your Own Vinyl Night" @1240,600 226x17 Poppins 14px/700 #111111
+"Mon Dec 14th · 8pm" @1240,619 226x18 Poppins 12px/400 #6B6B73
+"Be the first to go" @1240,639 226x18 Poppins 12px/400 #8B8B93 gap 6px
+"Our Picks" @28,697 91x25 Poppins 16.5px/700 #111111 ls 1.3px
+"SPONSORED" @299,698 87x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FBEDE6 r 10px pad 3px 9px
+button @28,732 300x190 Poppins 16px/400 #111111 r 20px
+image @28,732 300x190 r 0px fit cover
+"FEATURED" @38,742 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+button @340,732 300x190 Poppins 16px/400 #111111 r 20px
+image @340,732 300x190 r 0px fit cover
+"FEATURED" @350,742 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+button @652,732 300x190 Poppins 16px/400 #111111 r 20px
+image @652,732 300x190 r 0px fit cover
+"FEATURED" @662,742 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+button @964,732 300x190 Poppins 16px/400 #111111 r 20px
+image @964,732 300x190 r 0px fit cover
+"FEATURED" @974,742 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px

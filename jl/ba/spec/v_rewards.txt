@@ -1,0 +1,52 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Rewards" @167,74 79x28 Poppins 18px/600 #111111
+button "Redeem" @32,118 61x44 Poppins 14.5px/700 #111111 border 0px 0px 2.5px #111111 pad 10px 0px
+button "My status" @113,118 71x44 Poppins 14.5px/500 #8A7F78 border 0px 0px 2.5px #8A7F78 pad 10px 0px
+button "Earn" @204,118 32x44 Poppins 14.5px/500 #8A7F78 border 0px 0px 2.5px #8A7F78 pad 10px 0px
+"1,850 points" @32,182 79x18 Poppins 13px/700 #111111
+"You have a free ticket waiting." @32,207 350x62 Poppins 27px/800 #111111 ls -0.4px
+image @32,281 30x30 r 15px fit cover
+image @53,281 30x30 r 15px fit cover
+image @74,281 30x30 r 15px fit cover
+image @95,281 30x30 r 15px fit cover
+"You pulled up to 7 events this year" @135,286 221x20 Poppins 13px/400 #5E554F
+"REDEEM" @32,343 350x18 Poppins 12px/700 #8A7F78 ls 1.2px
+button @28,370 173x231 Poppins 16px/400 #111111 bg #FFFFFF r 16px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+@28,370 173x112 bgimg url("http://localhost:8799/jl/ev_mingle.jpg")
+"FREE" @86,406 57x26 Poppins 26px/800 #FFFFFF ls -0.5px
+"TICKET" @86,436 57x10 Poppins 10px/700 #FFFFFF ls 1.8px
+"1,000 PTS" @36,378 70x23 Poppins 11px/800 #111111 ls 0.3px bg #FFFFFF r 9px pad 3px 8px
+"Free ticket" @40,494 149x21 Poppins 14px/700 #111111
+"Any JoinLinks-ticketed event" @40,517 149x30 Poppins 11.5px/400 #7A7069
+"Redeem →" @40,564 149x26 Poppins 12px/700 #A5391C pad 8px 0px 0px
+button @213,370 173x231 Poppins 16px/400 #111111 bg #FFFFFF r 16px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+@213,370 173x112 bg #F6DED3
+@225,379 149x80 bg #FFFFFF r 12px pad 8px 9px shadow rgba(0, 0, 0, 0.35) 0px 6px 18px 0px
+image @234,387 18x18 r 9px fit cover
+"You" @258,391 19x10 Poppins 9.5px/700 #111111
+"PROMOTED" @317,392 48x9 Poppins 8.5px/700 #8A7F78
+@234,411 120x5 bg #EDE6E0 r 3px
+@234,419 84x5 bg #EDE6E0 r 3px
+"248" @251,436 19x10 Poppins 10px/700 #111111
+"31" @295,436 10x10 Poppins 10px/700 #111111
+"▲ 2,000 reach" @313,431 52x20 Poppins 10px/700 #1B7F4B gap 2px
+"2,000 PTS" @221,378 72x23 Poppins 11px/800 #111111 ls 0.3px bg #FFFFFF r 9px pad 3px 8px
+"Boost" @225,494 149x21 Poppins 14px/700 #111111
+"An event, community or post, up to 2,000 people in its own f" @225,517 149x45 Poppins 11.5px/400 #7A7069
+"150 to go" @225,564 149x26 Poppins 12px/700 #8A7F78 pad 8px 0px 0px
+button @28,613 173x252 Poppins 16px/400 #111111 bg #FFFFFF r 16px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+@28,613 173x112 bgimg url("http://localhost:8799/jl/venue_blume.jpg")
+"1 HR" @90,656 49x26 Poppins 26px/800 #FFFFFF ls -0.5px
+"4,000 PTS" @36,621 73x23 Poppins 11px/800 #111111 ls 0.3px bg #FFFFFF r 9px pad 3px 8px
+"An hour on us" @40,737 149x21 Poppins 14px/700 #111111
+"Book any venue, DJ, photographer or service and we cover an " @40,760 149x60 Poppins 11.5px/400 #7A7069
+"2,150 to go" @40,828 149x26 Poppins 12px/700 #8A7F78 pad 8px 0px 0px
+button @213,613 173x252 Poppins 16px/400 #111111 bg #FFFFFF r 16px shadow rgba(0, 0, 0, 0.06) 0px 1px 4px 0px
+@213,613 173x112 bg #1B1716
+"JL+" @272,652 56x34 Poppins 34px/800 #FFFFFF ls -0.5px
+"5,000 PTS" @221,621 73x23 Poppins 11px/800 #111111 ls 0.3px bg #FFFFFF r 9px pad 3px 8px
+"JoinLinks+ for a month" @225,737 149x42 Poppins 14px/700 #111111
+"Explore Links outside SoCal: New York, Atlanta, the Bay and " @225,781 149x45 Poppins 11.5px/400 #7A7069
+"3,150 to go" @225,828 149x26 Poppins 12px/700 #8A7F78 pad 8px 0px 0px
+"Free tickets work on any event ticketed through JoinLinks. B" @12,866 390x92 Poppins 12px/400 #8A7F78 pad 8px 22px 30px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

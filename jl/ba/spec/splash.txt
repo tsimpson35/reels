@@ -1,0 +1,90 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+image @189,70 36x36 r 0px fit fill
+button @208,116 186x39 Poppins 14px/700 #FFFFFF bg #E0344B r 16px pad 9px 14px gap 12px shadow rgba(224, 52, 75, 0.35) 0px 8px 22px 0px anim npdrop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) transition opacity, transform 0.3s, 0.3s
+"4" @222,125 29x21 Poppins 14px/700 #FFFFFF gap 4px
+"2" @264,125 28x21 Poppins 14px/700 #FFFFFF gap 4px
+"33" @304,125 37x21 Poppins 14px/700 #FFFFFF gap 4px
+"7" @353,125 27x21 Poppins 14px/700 #FFFFFF gap 4px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+"11" @374,67 20x17 Poppins 10px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 4px
+"My" @28,134 20x20 Poppins 13px/700 #111111
+button "Links" @52,134 34x20 Poppins 13px/700 #111111
+button "Communities" @100,134 90x20 Poppins 13px/600 #A8A29E
+button @28,164 276x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @36,172 52x52 r 12px fit cover
+"Chill by the Pool" @100,175 121x23 Poppins 15px/600 #111111
+"Sun 2:00 PM" @100,201 121x20 Poppins 13px/400 #6B6B73
+"Going" @233,183 60x30 Poppins 12px/600 #A5391C bg #F6DED3 r 14px pad 6px 12px
+button @314,164 302x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @322,172 52x52 r 12px fit cover
+"Rooftop Day Party" @386,175 137x23 Poppins 15px/600 #111111
+"Sat Dec 5 · 2:00 PM" @386,201 137x20 Poppins 13px/400 #6B6B73
+"Hosting" @534,183 71x30 Poppins 12px/600 #A5391C bg #F6DED3 r 14px pad 6px 12px
+button "Past Links" @625,164 151x68 Poppins 14px/700 #A5391C bg #FFFFFF r 20px pad 10px 16px gap 8px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+button @418,164 286x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @426,172 52x52 r 12px fit cover
+"Inglewood Bible Study" @490,175 168x23 Poppins 15px/600 #111111
+"Admin · 3 requests" @490,201 168x20 Poppins 13px/600 #A5391C
+"3" @670,187 22x22 Poppins 12px/700 #FFFFFF bg #E0344B r 11px pad 0px 6px
+button @714,164 299x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @722,172 52x52 r 12px fit cover
+"The Saturday Hike Crew" @786,175 181x23 Poppins 15px/600 #111111
+"Admin · 1 requests" @786,201 181x20 Poppins 13px/600 #A5391C
+"1" @980,187 22x22 Poppins 12px/700 #FFFFFF bg #E0344B r 11px pad 0px 6px
+button @1024,164 250x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @1032,172 52x52 r 12px fit cover
+"Sunday Supper Club" @1096,175 170x23 Poppins 15px/600 #111111
+"Admin" @1096,201 170x20 Poppins 13px/400 #6B6B73
+button @1284,164 294x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @1292,172 52x52 r 12px fit cover
+"The Good Company Collec…" @1356,175 214x23 Poppins 15px/600 #111111
+"Member" @1356,201 214x20 Poppins 13px/400 #6B6B73
+button @1587,164 250x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @1595,172 52x52 r 12px fit cover
+"MyGirlfriendsLA" @1659,175 170x23 Poppins 15px/600 #111111
+"Member" @1659,201 170x20 Poppins 13px/400 #6B6B73
+button @1847,164 318x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @1855,172 52x52 r 12px fit cover
+"Inland Empire Community" @1919,175 200x23 Poppins 15px/600 #111111
+"Member · 2 new" @1919,201 200x20 Poppins 13px/600 #A5391C
+"2" @2132,187 22x22 Poppins 12px/700 #FFFFFF bg #E0344B r 11px pad 0px 6px
+button @2176,164 273x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @2184,172 52x52 r 12px fit cover
+"The Blackout Game Night" @2248,175 193x23 Poppins 15px/600 #111111
+"Member" @2248,201 193x20 Poppins 13px/400 #6B6B73
+"What's going on" @28,252 169x23 Poppins 15px/600 #111111
+"in the" @155,252 43x22 Poppins 15px/600 #111111
+button @202,252 123x23 Poppins 15px/700 #A5391C gap 3px
+"Inland Empire" @202,251 107x23 Poppins 15px/700 #A5391C transition opacity, transform 0.18s, 0.18s
+@28,285 290x163 bg #FFFFFF r 20px pad 14px gap 10px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+button @42,299 34x34 Poppins 16px/400 #111111
+image @42,299 34x34 r 50% fit cover
+"Dee" @86,306 27x20 Poppins 14px/700 #111111
+"Who's down for tacos in Leimert after work? 🌮" @42,343 262x55 Poppins 15px/600 #111111
+button @42,407 152x26 Poppins 16px/400 #111111 gap 8px
+@42,407 26x26 r 50% border 2px #FFFFFF
+image @44,409 22x22 r 50% fit cover
+@60,407 26x26 r 50% border 2px #FFFFFF
+image @62,409 22x22 r 50% fit cover
+@78,407 26x26 r 50% border 2px #FFFFFF
+image @80,409 22x22 r 50% fit cover
+"JenniferL" @112,411 61x18 Poppins 13px/700 #111111
+"+5" @177,411 17x18 Poppins 13px/400 #8A7F78
+button @207,411 19x19 Poppins 16px/400 #111111
+button "4" @240,410 31x20 Poppins 13px/400 #111111 gap 4px
+button @285,411 19x19 Poppins 16px/400 #111111
+@330,285 290x163 bg #FFFFFF r 20px pad 14px gap 10px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+button @344,299 34x34 Poppins 16px/400 #111111
+image @344,299 34x34 r 50% fit cover
+"Carla" @388,306 40x20 Poppins 14px/700 #111111
+"Comedy show at the Hollywood Improv Friday. Who's down?" @344,343 262x55 Poppins 15px/600 #111111
+button @344,407 120x26 Poppins 16px/400 #111111 gap 8px
+@344,407 26x26 r 50% border 2px #FFFFFF
+image @346,409 22x22 r 50% fit cover
+@362,407 26x26 r 50% border 2px #FFFFFF
+image @364,409 22x22 r 50% fit cover
+@380,407 26x26 r 50% border 2px #FFFFFF
+image @382,409 22x22 r 50% fit cover
+"Simi" @414,411 29x18 Poppins 13px/700 #111111
+"+6" @447,411 17x18 Poppins 13px/400 #8A7F78
+button @509,411 19x19 Poppins 16px/400 #111111

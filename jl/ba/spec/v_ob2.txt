@@ -1,0 +1,20 @@
+@12,12 390x768 bg #F0ECE9 pad 70px 24px 20px gap 18px
+button @26,82 42x44 Poppins 16px/400 #111111 r 22px
+@36,144 81x4 bg #A5391C r 2px
+@123,144 81x4 bg #A5391C r 2px
+@210,144 81x4 bg #E6E6EA r 2px
+@297,144 81x4 bg #E6E6EA r 2px
+"Who's linking up?" @36,172 342x35 Poppins 30px/700 #111111
+"So your people can find you." @36,225 342x23 Poppins 15px/400 #6B6B73
+button @151,271 112x112 Poppins 16px/400 #111111 bg #F6DED3 r 56px
+@229,349 30x30 bg #A5391C r 15px border 3px #F0ECE9
+"Required. Takes 2 secs" @36,399 342x20 Poppins 13px/400 #8A7F78
+"YOUR NAME" @36,437 342x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px 0px
+@36,488 342x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @53,505 308x25 Poppins 15px/400 #111111 pad 1px 2px
+"HANDLE" @36,564 342x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px 0px
+@36,616 342x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+"@" @53,630 22x30 Poppins 20px/600 #A5391C
+input @87,632 262x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Continue" @36,710 342x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

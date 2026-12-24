@@ -1,0 +1,13 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Saved and liked" @134,74 146x28 Poppins 18px/600 #111111
+button "Saved" @28,122 176x39 Poppins 14px/600 #FFFFFF bg #111111 r 12px pad 9px
+button "Liked" @210,122 176x39 Poppins 14px/600 #111111 bg #FFFFFF r 12px pad 9px
+"Links" @12,165 390x33 Poppins 16.5px/700 #111111 ls 1.3px pad 8px 16px 0px
+"1" @380,177 6x20 Poppins 13px/500 #6B6B73 ls 1.3px
+@28,208 358x120 bg #FFFFFF r 20px pad 10px gap 12px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+image @38,230 76x76 r 14px fit cover
+"Soundroom:002 House Music" @126,218 173x38 Poppins 15px/700 #111111
+"Sat Sep 19th · 7pm (tentative) · Leimert Park" @126,259 173x39 Poppins 13px/400 #6B6B73
+"14 going" @126,301 173x18 Poppins 12px/400 #6B6B73
+button "RSVP" @311,250 65x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

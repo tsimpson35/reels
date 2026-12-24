@@ -1,0 +1,26 @@
+@12,12 390x10166 bg #0B0A0A pad 0px 0px 120px
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"All Links" @78,66 256x44 Poppins 15px/700 #FFFFFF bg #121214@0.4 r 22px border 1px #FFFFFF@0.22 gap 8px backdrop blur(20px) saturate(1.6)
+button @344,66 44x44 Poppins 16px/400 #111111 bg #F6DED3 r 22px
+button "Map" @163,698 88x42 Poppins 14px/700 #111111 bg #FFFFFF r 21px pad 0px 18px 0px 14px gap 6px shadow rgba(0, 0, 0, 0.35) 0px 6px 20px 0px
+"Friday, Sep 11" @139,148 137x32 Poppins 21px/700 #FFFFFF ls -0.2px
+@26,204 362x290 r 22px shadow rgba(0, 0, 0, 0.55) 0px 16px 40px 0px
+image @26,204 362x290 r 0px fit cover
+"Mingle and Plei IE Game Night" @30,508 324x22 Poppins 19px/700 #FFFFFF
+"Mingle and Plei" @30,534 324x20 Poppins 13.5px/400 #FFFFFF
+"Mon Dec 14th · 7pm · Inland Empire" @30,556 324x20 Poppins 13.5px/400 #FFFFFF
+button @364,512 20x27 Poppins 16px/400 #FFFFFF
+button @364,552 20x27 Poppins 16px/400 #FFFFFF
+button "Get tickets" @26,591 362x54 Poppins 16px/600 #111111 bg #FFFFFF r 27px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+"starting at free" @197,606 119x24 Poppins 16px/500 #111111
+@26,671 362x420 r 22px shadow rgba(0, 0, 0, 0.55) 0px 16px 40px 0px
+image @26,671 362x420 r 0px fit cover
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

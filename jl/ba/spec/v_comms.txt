@@ -1,0 +1,45 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Communities" @148,75 117x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+button "Organizer" @127,128 74x23 Poppins 15px/500 #A8A29E
+button "Member" @222,128 65x23 Poppins 15px/700 #111111
+button @28,163 311x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @36,171 52x52 r 12px fit cover
+"The Good Company Collective" @100,174 231x23 Poppins 15px/600 #111111
+"Member" @100,200 231x20 Poppins 13px/400 #6B6B73
+button @349,163 250x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @357,171 52x52 r 12px fit cover
+"MyGirlfriendsLA" @421,174 170x23 Poppins 15px/600 #111111
+"Member" @421,200 170x20 Poppins 13px/400 #6B6B73
+button @609,163 318x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @617,171 52x52 r 12px fit cover
+"Inland Empire Community" @681,174 200x23 Poppins 15px/600 #111111
+"Member · 2 new" @681,200 200x20 Poppins 13px/600 #A5391C
+"2" @894,186 22x22 Poppins 12px/700 #FFFFFF bg #E0344B r 11px pad 0px 6px
+button @938,163 273x68 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 8px gap 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+image @946,171 52x52 r 12px fit cover
+"The Blackout Game Night" @1010,174 193x23 Poppins 15px/600 #111111
+"Member" @1010,200 193x20 Poppins 13px/400 #6B6B73
+@28,251 358x491 bg #FFFFFF r 28px shadow rgba(0, 0, 0, 0.1) 0px 10px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px
+image @28,251 358x250 r 0px fit cover
+"OUTDOORS" @42,265 91x28 Poppins 10.5px/800 #FFFFFF ls 0.9px bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 11px backdrop blur(20px) saturate(1.6)
+image @44,515 46x46 r 23px fit cover
+"Young, bLAck, & Outside" @101,527 237x23 Poppins 19px/700 #111111
+"Greater LA" @44,573 94x25 Poppins 11.5px/600 #6B6258 bg #F1ECE7 r 9px pad 4px 9px
+"1.2k members" @144,573 98x25 Poppins 11.5px/600 #6B6258 bg #F1ECE7 r 9px pad 4px 9px
+"Outdoors" @248,573 72x25 Poppins 11.5px/600 #6B6258 bg #F1ECE7 r 9px pad 4px 9px
+"Helping Black adults across LA make genuine friendships thro" @44,611 326x63 Poppins 14px/400 #59524B
+button "Join" @44,690 158x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Take a look" @212,690 158x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+@28,758 358x491 bg #FFFFFF r 28px shadow rgba(0, 0, 0, 0.1) 0px 10px 30px 0px, rgba(255, 255, 255, 0.6) 0px 1px
+image @28,758 358x250 r 0px fit cover
+"NETWORKING" @42,772 105x28 Poppins 10.5px/800 #FFFFFF ls 0.9px bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 11px backdrop blur(20px) saturate(1.6)
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @112,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @183,771 48x48 Poppins 16px/400 #111111
+@183,776 48x38 bg #A5391C r 19px shadow rgba(165, 57, 28, 0.4) 0px 4px 12px 0px
+button @234,767 68x56 Poppins 16px/400 #111111 gap 3px
+button @305,767 68x56 Poppins 16px/400 #111111 gap 3px
+image @324,779 30x30 r 15px fit cover
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

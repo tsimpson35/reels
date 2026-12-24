@@ -1,0 +1,11 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Your intro" @162,74 89x28 Poppins 18px/600 #111111
+"Shows in People near you. People near you can say hi." @30,120 354x40 Poppins 13.5px/400 #6B6B73
+@30,174 354x165 bg #FFFFFF r 22px shadow rgba(0, 0, 0, 0.07) 0px 4px 18px 0px
+image @46,188 36x36 r 50% fit cover
+"Terence" @92,192 159x28 Poppins 18px/700 #111111
+"· Inglewood" @170,198 81x20 Poppins 14px/500 #8A7F78
+textarea @46,230 322x62 Poppins 15px/400 #111111 bg #F4F1EE r 12px pad 10px 12px
+button "Try a prompt or write your own" @46,303 191x19 Poppins 12.5px/400 #6B6B73
+button "Post my intro" @30,353 354x52 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

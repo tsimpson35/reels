@@ -1,0 +1,26 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Tweak your algorithm" @107,74 200x28 Poppins 18px/600 #111111
+"What are you into?" @32,126 350x28 Poppins 24px/700 #111111 ls -0.4px
+"Type it or pick it. Your feed follows." @32,159 350x22 Poppins 14.5px/400 #6B6B73
+@28,194 358x48 bg #FFFFFF r 22px pad 6px 6px 6px 14px gap 10px shadow rgba(0, 0, 0, 0.07) 0px 4px 18px 0px
+input @72,206 239x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Add" @321,200 59x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button "Hip hop" @28,258 88x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "R&B" @124,258 61x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Afrobeats" @193,258 103x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "House" @305,258 78x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Day parties" @28,308 115x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Brunch" @151,308 84x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Game night" @243,308 119x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Comedy" @28,357 95x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Fitness" @131,357 83x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Hiking" @221,357 77x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Faith" @306,357 68x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Networking" @28,407 115x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Art" @151,407 53x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button "Food" @212,407 68x42 Poppins 14.5px/500 #111111 bg #ECEDF1 r 24px pad 10px 16px
+button @28,468 358x70 Poppins 16px/400 #111111 bg #FFFFFF r 18px pad 14px 16px
+"A little about you" @44,482 235x23 Poppins 15px/600 #111111
+"Optional. Never shown on your profile." @44,505 235x19 Poppins 12.5px/400 #6B6B73
+button "Save" @28,560 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

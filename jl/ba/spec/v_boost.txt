@@ -1,0 +1,36 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Boost" @181,74 51x28 Poppins 18px/600 #111111
+@12,116 390x724 bg #F4F1EE pad 8px 16px 40px
+@28,124 358x76 bg #FFFFFF r 18px pad 10px gap 12px
+image @38,134 56x56 r 12px fit cover
+"Your Link" @106,151 270x19 Poppins 15px/700 #111111
+"WHERE" @32,218 350x18 Poppins 12px/700 #8B8B93 ls 1px
+button @28,244 84x74 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #A5391C pad 12px 6px
+"LA" @36,269 68x23 Poppins 15px/700 #111111
+button @120,244 84x74 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"IE" @128,269 68x23 Poppins 15px/700 #111111
+button @211,244 84x74 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"SD" @219,269 68x23 Poppins 15px/700 #111111
+button @303,244 84x74 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"All SoCal" @311,258 68x46 Poppins 15px/700 #111111
+"HOW LONG" @32,336 350x18 Poppins 12px/700 #8B8B93 ls 1px
+button @28,361 114x68 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"1 day" @36,384 98x23 Poppins 15px/700 #111111
+button @150,361 114x68 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #A5391C pad 12px 6px
+"3 days" @158,375 98x23 Poppins 15px/700 #111111
+"ends day of" @158,398 98x17 Poppins 11.5px/400 #6B6B73
+button @272,361 114x68 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"1 week" @280,384 98x23 Poppins 15px/700 #111111
+"BUDGET" @32,447 350x18 Poppins 12px/700 #8B8B93 ls 1px
+button @28,473 114x51 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"$10" @36,487 98x23 Poppins 15px/700 #111111
+button @150,473 114x51 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #A5391C pad 12px 6px
+"$25" @158,487 98x23 Poppins 15px/700 #111111
+button @272,473 114x51 Poppins 16px/400 #111111 bg #FFFFFF r 16px border 2px #000000@0 pad 12px 6px
+"$50" @280,487 98x23 Poppins 15px/700 #111111
+@28,542 358x74 bg #FFFFFF r 18px pad 14px 16px gap 10px
+"About 2,200 people" @76,556 294x24 Poppins 16px/700 #111111
+"will see it in For You, labeled Promoted" @76,583 294x19 Poppins 12.5px/400 #6B6B73
+button "Boost for $25" @28,632 358x52 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+"Paid with Stripe. Pauses and refunds what's left if people r" @28,692 358x35 Poppins 12px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,36 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Hosting tools" @147,74 119x28 Poppins 18px/600 #111111
+@28,126 358x96 bg #FFFFFF r 20px pad 10px gap 12px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+image @38,136 76x76 r 14px fit cover
+"Rooftop Day Party" @126,153 250x19 Poppins 15px/700 #111111
+"Sat Dec 5th · 2pm" @126,175 250x20 Poppins 13px/400 #6B6B73
+@28,236 358x565 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @29,237 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Text your guests" @95,245 242x24 Poppins 16px/700 #111111
+"Reminders, address, day-of updates" @95,269 242x20 Poppins 13px/400 #6B6B73
+"Show guest list" @95,306 198x24 Poppins 16px/400 #111111
+"Guests can see who is going" @95,330 198x20 Poppins 13px/400 #6B6B73
+button @319,312 50x30 Poppins 16px/400 #111111 bg #A5391C r 15px pad 3px transition background 0.15s
+@342,315 24x24 bg #FFFFFF r 12px shadow rgba(0, 0, 0, 0.2) 0px 1px 3px 0px transition transform 0.15s
+button @29,358 356x80 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Tickets" @95,366 242x24 Poppins 16px/400 #111111
+"Edit prices, ticket types and how many" @95,390 242x39 Poppins 13px/400 #6B6B73
+button @29,438 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Sales" @95,446 242x24 Poppins 16px/400 #111111
+"Revenue and tickets sold" @95,470 242x20 Poppins 13px/400 #6B6B73
+button @29,499 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Stats" @95,507 242x24 Poppins 16px/400 #111111
+"Views, saves, shares, conversion" @95,531 242x20 Poppins 13px/400 #6B6B73
+button @29,559 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Check in guests" @95,567 242x24 Poppins 16px/400 #111111
+"Scan tickets at the door" @95,591 242x20 Poppins 13px/400 #6B6B73
+button @29,620 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Refunds" @95,628 242x24 Poppins 16px/400 #111111
+"No waiting on you" @95,652 242x20 Poppins 13px/400 #6B6B73
+button @29,680 356x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+"Payouts" @95,688 242x24 Poppins 16px/400 #111111
+"Get your money" @95,712 242x20 Poppins 13px/400 #6B6B73
+button @29,741 356x60 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+"Boost this Link" @95,749 242x24 Poppins 16px/400 #111111
+"$50 · top of Home for 3 days" @95,773 242x20 Poppins 13px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

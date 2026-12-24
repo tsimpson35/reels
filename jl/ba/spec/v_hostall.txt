@@ -1,0 +1,21 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Hosting" @172,74 70x28 Poppins 18px/600 #111111
+@28,124 113x80 bg #FFFFFF r 20px pad 14px 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+"1" @40,138 89x33 Poppins 22px/700 #111111
+"Link" @40,171 89x19 Poppins 12.5px/400 #6B6B73
+@151,124 113x80 bg #FFFFFF r 20px pad 14px 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+"38" @163,138 89x33 Poppins 22px/700 #111111
+"going" @163,171 89x19 Poppins 12.5px/400 #6B6B73
+@273,124 113x80 bg #FFFFFF r 20px pad 14px 12px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+"$1,240" @285,138 89x33 Poppins 22px/700 #111111
+"to pay out" @285,171 89x19 Poppins 12.5px/400 #6B6B73
+button @28,216 358x61 Poppins 16px/400 #111111 bg #FFFFFF r 20px border 0px 0px 1px #111111 pad 8px 16px gap 14px shadow rgba(80, 40, 20, 0.07) 0px 4px 16px 0px
+"Payouts" @94,224 244x24 Poppins 16px/400 #111111
+"$305 on the way" @94,248 244x20 Poppins 13px/400 #6B6B73
+"YOUR LINKS" @12,276 390x46 Poppins 13px/600 #6B6B73 ls 1.3px pad 20px 20px 6px
+button @28,332 358x96 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 10px gap 12px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+image @38,342 76x76 r 14px fit cover
+"Rooftop Day Party" @126,349 220x19 Poppins 15px/700 #111111
+"Sat Dec 5 · 2:00 PM" @126,370 220x20 Poppins 13px/400 #6B6B73
+"38 going" @126,393 220x18 Poppins 12px/400 #6B6B73
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

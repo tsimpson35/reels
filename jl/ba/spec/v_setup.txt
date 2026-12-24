@@ -1,0 +1,32 @@
+image @12,12 390x230 r 0px fit cover
+button @24,66 44x44 Poppins 16px/400 #111111 bg #FFFFFF@0.6 r 22px border 1px #FFFFFF@0.75 shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+@12,214 390x662 bg #F0ECE9 r 28px 28px 0px 0px pad 22px 20px 30px gap 10px
+image @32,174 84x84 r 42px fit cover
+"Inglewood Bible Study is live 🎉" @32,268 350x60 Poppins 25px/700 #111111
+"A few quick steps to get people in the door. Skip anything, " @32,338 350x46 Poppins 15px/400 #6B6B73
+@32,406 304x8 bg #ECEDF1 r 4px
+@32,406 304x8 bg #A5391C r 4px transition width 0.3s
+"5 of 5" @346,400 36x20 Poppins 13px/600 #6B6B73
+@32,436 350x343 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+button @33,437 348x80 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+@49,456 40x40 bg #1B7F4B r 20px
+"Add co-leaders" @103,445 230x24 Poppins 16px/600 #6B6B73
+"People who help post Links and approve members" @103,469 230x39 Poppins 13px/400 #6B6B73
+button @33,517 348x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+@49,526 40x40 bg #1B7F4B r 20px
+"Who can join" @103,525 230x24 Poppins 16px/600 #6B6B73
+"You approve requests · 1 question" @103,549 230x20 Poppins 13px/400 #6B6B73
+button @33,577 348x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+@49,587 40x40 bg #1B7F4B r 20px
+"How often you meet" @103,585 230x24 Poppins 16px/600 #6B6B73
+"Weekly" @103,609 230x20 Poppins 13px/400 #6B6B73
+button @33,638 348x61 Poppins 16px/400 #111111 border 0px 0px 1px #111111 pad 8px 16px gap 14px
+@49,647 40x40 bg #1B7F4B r 20px
+"Welcome post" @103,646 230x24 Poppins 16px/600 #6B6B73
+"Announce it on the main feed" @103,670 230x20 Poppins 13px/400 #6B6B73
+button @33,698 348x79 Poppins 16px/400 #111111 pad 8px 16px gap 14px
+@49,718 40x40 bg #1B7F4B r 20px
+"Share it" @103,706 230x24 Poppins 16px/600 #6B6B73
+"Send to friends or post to your Instagram Story" @103,730 230x39 Poppins 13px/400 #6B6B73
+button "Go to your community" @32,796 350x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

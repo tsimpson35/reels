@@ -1,0 +1,7 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Saved and liked" @134,74 146x28 Poppins 18px/600 #111111
+button "Saved" @28,122 176x39 Poppins 14px/600 #FFFFFF bg #111111 r 12px pad 9px
+button "Liked" @210,122 176x39 Poppins 14px/600 #111111 bg #FFFFFF r 12px pad 9px
+"Tap the bookmark on a Link or the heart on a space and it la" @12,165 390x227 Poppins 14px/400 #6B6B73 pad 60px 30px 40px
+"Nothing saved yet" @132,287 150x23 Poppins 16px/700 #111111
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

@@ -1,0 +1,14 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Payouts" @170,74 74x28 Poppins 18px/600 #111111
+"Get set up to sell" @32,134 350x29 Poppins 24px/700 #111111
+"Add your bank once. Money from ticket sales lands there auto" @32,169 350x46 Poppins 15px/400 #6B6B73
+@28,233 358x183 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+"Who you are" @95,242 274x24 Poppins 16px/400 #111111
+"Name and date of birth" @95,266 274x20 Poppins 13px/400 #6B6B73
+"Where money goes" @95,302 274x24 Poppins 16px/400 #111111
+"Bank account or debit card" @95,326 274x20 Poppins 13px/400 #6B6B73
+"Verify it is you" @95,363 274x24 Poppins 16px/400 #111111
+"Photo of your ID" @95,387 274x20 Poppins 13px/400 #6B6B73
+button "Set up with Stripe" @28,433 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+"Takes about 3 minutes. You can post Links before this." @28,483 358x28 Poppins 12px/400 #6B6B73 pad 10px 0px 0px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

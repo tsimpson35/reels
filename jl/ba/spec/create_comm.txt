@@ -1,0 +1,31 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+@12,116 390x792 bg #F0ECE9 pad 14px 16px 40px gap 10px
+button @28,130 358x160 Poppins 16px/400 #111111 r 22px
+image @28,130 358x160 r 0px fit cover
+button @42,254 84x84 Poppins 16px/400 #111111 bg #E6E2DE r 42px border 4px #F4F1EE
+button "Add logo" @138,311 76x20 Poppins 13px/600 #A5391C gap 4px
+button "Change cover" @230,311 110x20 Poppins 13px/600 #A5391C gap 4px
+input @28,348 358x48 Poppins 24px/700 #111111 pad 6px 4px
+@28,406 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @79,423 290x25 Poppins 15px/400 #111111 pad 1px 2px
+@28,474 358x92 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+textarea @79,475 290x90 Poppins 15px/400 #111111 pad 14px 0px
+"WHAT'S IT ABOUT" @28,576 358x34 Poppins 13px/600 #6B6B73 ls 1.3px pad 14px 4px 0px
+button "Outdoors" @28,620 95x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Game Night" @131,620 115x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Faith" @254,620 65x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Fitness" @28,667 79x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Nightlife" @115,667 88x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Networking" @211,667 110x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Food" @28,714 65x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Art" @101,714 50x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "Music" @159,714 71x39 Poppins 14px/500 #111111 bg #ECEDF1 r 24px pad 9px 15px
+button "+ More" @238,714 78x39 Poppins 14px/700 #A5391C r 24px pad 9px 15px shadow rgb(230, 201, 188) 0px 0px 0px 1.5px inset
+"Just the basics for now. Next we'll help you invite people, " @28,763 358x39 Poppins 13px/400 #6B6B73 pad 0px 4px
+button "Start community" @28,818 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s
+"Make a Link, start a community, or list your venue" @89,717 236x56 Poppins 13px/500 #5E554F ls -0.1px bg #FFFFFF r 14px pad 10px 16px shadow rgba(60, 30, 15, 0.08) 0px 1px 2px 0px, rgba(60, 30, 15, 0.18) 0px 8px anim mcIn, mcBob 0.38s, 3.2s cubic-bezier(0.2, 0.9, 0.3, 1.15), ease-in-out
+@83,787 249x41 bg #181310@0.92 r 22px pad 4px gap 2px shadow rgba(255, 255, 255, 0.08) 0px 0px 0px 0.5px inset, rgba(0, 0, 0, 0.24) backdrop blur(12px)
+button "LINK" @87,791 57x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s
+button "COMMUNITY" @146,791 110x33 Poppins 11.5px/800 #111111 ls 0.9px bg #FFFFFF r 18px pad 8px 14px shadow rgba(0, 0, 0, 0.25) 0px 1px 3px 0px transition background, color 0.2s, 0.2s
+button "VENUE" @257,791 70x33 Poppins 11.5px/650 #FFFFFF@0.62 ls 0.9px r 18px pad 8px 14px transition background, color 0.2s, 0.2s

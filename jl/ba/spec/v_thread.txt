@@ -1,0 +1,17 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+button @70,66 278x45 Poppins 16px/400 #111111 gap 10px
+image @70,69 38x38 r 50% fit cover
+"Dee" @118,66 230x24 Poppins 16px/600 #111111
+"Personal chat" @118,93 230x18 Poppins 12px/400 #6B6B73
+button @348,66 42x44 Poppins 16px/400 #111111 r 22px
+@28,125 358x60 bg #FFFFFF r 18px pad 12px 12px 12px 14px gap 11px shadow rgba(80, 40, 20, 0.07) 0px 4px 14px 0px
+@42,137 36x36 bg #F6DED3 r 18px
+"Turn on notifications for this chat only" @89,136 143x37 Poppins 13.5px/700 #111111
+button "Turn on" @257,137 82x36 Poppins 13px/600 #FFFFFF bg #A5391C r 18px pad 0px 16px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+button @350,139 24x32 Poppins 16px/400 #111111 pad 4px
+"Are you pulling up to the hike Saturday?" @26,195 275x62 Poppins 15px/400 #111111 bg #FFFFFF r 20px pad 10px 14px shadow rgba(0, 0, 0, 0.05) 0px 1px 4px 0px
+@24,772 366x58 bg #FFFFFF@0.6 r 29px border 1px #FFFFFF@0.75 pad 0px 6px 0px 18px gap 8px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @43,783 36x36 Poppins 16px/400 #111111 bg #F6DED3 r 18px
+input @87,789 242x25 Poppins 15px/400 #111111 pad 1px 2px
+button @337,778 46x46 Poppins 16px/400 #111111 bg #A5391C r 23px
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

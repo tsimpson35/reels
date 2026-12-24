@@ -1,0 +1,39 @@
+button @24,66 42x44 Poppins 16px/400 #111111 r 22px
+"Get tickets" @158,74 97x28 Poppins 18px/600 #111111
+image @28,122 56x56 r 14px fit cover
+"Oh My Gourd, It's Fall!" @96,127 290x24 Poppins 16px/700 #111111
+"Sat Sep 26th · 12pm · Los Angeles" @96,154 290x20 Poppins 13px/400 #6B6B73
+@28,194 358x183 bg #FFFFFF@0.78 r 20px border 1px #A5391C@0.06 shadow rgba(255, 255, 255, 0.7) 0px 1px 0px 0px inset, rgba(80, 40, 20, 0.06) backdrop blur(16px) saturate(1.3)
+"Free RSVP" @45,203 155x24 Poppins 16px/400 #111111
+"Free" @45,227 155x20 Poppins 13px/400 #6B6B73
+button "−" @214,209 32x32 Poppins 18px/400 #111111 bg #ECEDF1 r 16px
+"0" @258,213 16x24 Poppins 16px/700 #111111
+button "+" @286,209 32x32 Poppins 18px/400 #111111 bg #ECEDF1 r 16px
+"General Admission" @45,264 155x24 Poppins 16px/400 #111111
+"$26.25" @45,288 155x20 Poppins 13px/400 #6B6B73
+"all in" @91,290 27x16 Poppins 11.5px/400 #6B6B73
+button "−" @214,269 32x32 Poppins 18px/400 #111111 bg #ECEDF1 r 16px
+"0" @258,273 16x24 Poppins 16px/700 #111111
+button "+" @286,269 32x32 Poppins 18px/400 #111111 bg #ECEDF1 r 16px
+"VIP 🔒" @45,324 208x24 Poppins 16px/400 #111111
+"$63 · needs a code" @45,348 208x20 Poppins 13px/400 #6B6B73
+"all in" @72,350 27x16 Poppins 11.5px/400 #6B6B73
+button "Enter code" @267,328 102x36 Poppins 13px/600 #A5391C bg #F6DED3 r 18px pad 0px 16px gap 6px transition transform 0.15s
+button @28,387 358x43 Poppins 16px/400 #111111 bg #FFFFFF r 20px pad 10px gap 12px shadow rgba(0, 0, 0, 0.05) 0px 2px 12px 0px
+"Add a coupon code" @38,397 308x23 Poppins 15px/600 #A5391C
+@28,446 358x98 bg #FFFFFF r 18px pad 14px 16px
+"Subtotal" @44,464 55x21 Poppins 13px/400 #6B6B73
+"$0.00" @332,464 38x21 Poppins 14px/400 #111111
+"Total" @44,504 44x26 Poppins 17px/700 #111111
+"$0.00" @321,504 49x26 Poppins 17px/700 #111111
+@28,559 358x44 bg #FDF0E8 r 14px pad 12px 14px gap 8px
+"Up to 24 hrs before the event" @68,571 258x20 Poppins 13.5px/400 #111111
+"Refunds:" @68,572 61x19 Poppins 13.5px/700 #111111
+"Email for your tickets" @32,615 350x20 Poppins 13px/700 #6B6B73
+@28,641 358x58 bg #FFFFFF r 18px border 1px #DDD6D0 pad 0px 16px gap 12px shadow rgba(80, 40, 20, 0.04) 0px 2px 8px 0px
+input @77,657 292x25 Poppins 15px/400 #111111 pad 1px 2px
+"Your tickets and any updates from the host go here too." @32,705 350x18 Poppins 12px/400 #6B6B73
+button @32,736 22x22 Poppins 13px/400 #6B6B73 r 6px border 2px #C9C9CF
+"I agree to the terms of service and privacy policy." @64,736 318x39 Poppins 13px/400 #6B6B73
+"Pick a ticket" @28,793 358x50 Poppins 15px/600 #FFFFFF bg #A5391C r 25px pad 0px 22px gap 6px shadow rgba(165, 57, 28, 0.18) 0px 6px 16px 0px transition transform 0.15s
+@189,70 36x22 bg #141211@0.88 r 22px pad 11px 18px transition opacity 0.2s

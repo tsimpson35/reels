@@ -1,0 +1,90 @@
+button @26,66 42x44 Poppins 16px/400 #111111 r 22px
+"Discover" @170,75 75x26 Poppins 17px/800 #111111 ls -0.2px
+button @346,66 42x44 Poppins 16px/400 #111111 r 22px
+"1" @377,67 17x17 Poppins 10px/700 #FFFFFF bg #E0344B r 9px border 2px #FFFFFF pad 0px 4px
+@28,126 358x48 bg #FFFFFF r 24px pad 0px 16px gap 10px shadow rgba(80, 40, 20, 0.06) 0px 4px 14px 0px
+input @73,138 297x25 Poppins 15px/400 #111111 pad 1px 2px
+button "Links" @75,186 58x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Communities" @141,186 115x36 Poppins 13px/700 #111111 bg #FFFFFF r 20px pad 8px 12px shadow rgba(80, 40, 20, 0.05) 0px 2px 8px 0px
+button "Venues" @265,186 74x36 Poppins 13px/700 #FFFFFF bg #A5391C r 20px pad 8px 12px
+"Affordable" @28,248 103x25 Poppins 16.5px/700 #111111 ls 1.3px
+button "See all" @310,246 76x29 Poppins 12.5px/700 #A5391C bg #A5391C@0.09 r 14px pad 5px 8px 5px 11px gap 2px
+@28,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @28,285 250x180 r 0px fit cover
+"Free" @218,424 50x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"The Nursery Garden" @42,477 222x19 Poppins 15.5px/700 #111111
+"Hyde Park" @42,495 222x20 Poppins 13px/400 #6B6B73
+@290,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @290,285 250x180 r 0px fit cover
+"$55 / hour" @442,424 88x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Studio in Vermont Square" @304,477 222x19 Poppins 15.5px/700 #111111
+"Vermont Square" @304,495 222x20 Poppins 13px/400 #6B6B73
+@552,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @552,285 250x180 r 0px fit cover
+"$55 / hour" @704,424 88x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Creative space in Watts" @566,477 222x19 Poppins 15.5px/700 #111111
+"Watts" @566,495 222x20 Poppins 13px/400 #6B6B73
+@814,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @814,285 250x180 r 0px fit cover
+"$65 / hour" @967,424 87x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Garden space in Gramercy Park" @828,477 222x37 Poppins 15.5px/700 #111111
+"Gramercy Park" @828,514 222x20 Poppins 13px/400 #6B6B73
+@1076,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1076,285 250x180 r 0px fit cover
+"$65 / hour" @1229,424 87x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Studio in Inglewood" @1090,477 222x19 Poppins 15.5px/700 #111111
+"Inglewood" @1090,495 222x20 Poppins 13px/400 #6B6B73
+@1338,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1338,285 250x180 r 0px fit cover
+"$70 / hour" @1492,424 86x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Lounge in Hyde Park" @1352,477 222x19 Poppins 15.5px/700 #111111
+"Hyde Park" @1352,495 222x20 Poppins 13px/400 #6B6B73
+@1600,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1600,285 250x180 r 0px fit cover
+"$85 / hour" @1752,424 88x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Wine room in South LA" @1614,477 222x19 Poppins 15.5px/700 #111111
+"South LA" @1614,495 222x20 Poppins 13px/400 #6B6B73
+@1862,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @1862,285 250x180 r 0px fit cover
+"$85 / hour" @2014,424 88x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Loft in Leimert Park" @1876,477 222x19 Poppins 15.5px/700 #111111
+"Leimert Park" @1876,495 222x20 Poppins 13px/400 #6B6B73
+@2124,285 250x263 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @2124,285 250x180 r 0px fit cover
+"$95 / hour" @2277,424 87x31 Poppins 12.5px/700 #FFFFFF bg #121214@0.4 r 12px border 1px #FFFFFF@0.22 pad 5px 10px backdrop blur(20px) saturate(1.6)
+"Warehouse in Hawthorne" @2138,477 222x19 Poppins 15.5px/700 #111111
+"Hawthorne" @2138,495 222x20 Poppins 13px/400 #6B6B73
+"Our Picks" @28,567 91x25 Poppins 16.5px/700 #111111 ls 1.3px
+"SPONSORED" @299,569 87x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FBEDE6 r 10px pad 3px 9px
+button @28,602 300x190 Poppins 16px/400 #111111 r 20px
+image @28,602 300x190 r 0px fit cover
+"FEATURED" @38,612 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Bombay Lounge" @42,740 272x19 Poppins 16px/800 #FFFFFF
+"Inglewood · From $200 / hour" @42,761 272x19 Poppins 12.5px/400 #FFFFFF
+button @340,602 300x190 Poppins 16px/400 #111111 r 20px
+image @340,602 300x190 r 0px fit cover
+"FEATURED" @350,612 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"House of Blume" @354,740 272x19 Poppins 16px/800 #FFFFFF
+"Inglewood · From $125 / hour" @354,761 272x19 Poppins 12.5px/400 #FFFFFF
+button @652,602 300x190 Poppins 16px/400 #111111 r 20px
+image @652,602 300x190 r 0px fit cover
+"FEATURED" @662,612 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"The Nursery Garden" @666,740 272x19 Poppins 16px/800 #FFFFFF
+"Hyde Park" @666,761 272x19 Poppins 12.5px/400 #FFFFFF
+button @964,602 300x190 Poppins 16px/400 #111111 r 20px
+image @964,602 300x190 r 0px fit cover
+"FEATURED" @974,612 75x22 Poppins 10.5px/800 #A5391C ls 0.5px bg #FFFFFF r 10px pad 3px 9px
+"Fragrance of Elegance" @978,740 272x19 Poppins 16px/800 #FFFFFF
+"Inglewood · From $125 / hour" @978,761 272x19 Poppins 12.5px/400 #FFFFFF
+"Birthdays" @28,814 94x25 Poppins 16.5px/700 #111111 ls 1.3px
+button "See all" @310,812 76x29 Poppins 12.5px/700 #A5391C bg #A5391C@0.09 r 14px pad 5px 8px 5px 11px gap 2px
+@28,851 250x244 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @28,851 250x180 r 0px fit cover
+@290,851 250x244 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @290,851 250x180 r 0px fit cover
+@552,851 250x244 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @552,851 250x180 r 0px fit cover
+@814,851 250x244 bg #FFFFFF r 24px shadow rgba(0, 0, 0, 0.1) 0px 8px 24px 0px
+image @814,851 250x180 r 0px fit cover
+@28,760 358x70 bg #FFFFFF@0.6 r 35px border 1px #FFFFFF@0.75 pad 0px 10px shadow rgba(0, 0, 0, 0.12) 0px 8px 30px 0px, rgba(255, 255, 255, 0.9) 0px 1px backdrop blur(22px) saturate(1.8)
+button @41,767 68x56 Poppins 16px/400 #111111 gap 3px
