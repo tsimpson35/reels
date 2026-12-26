@@ -3178,3 +3178,4 @@ try{S.theme='dark';applyTheme()}catch(e){document.documentElement.setAttribute('
 (function(){if(!matchMedia('(pointer:coarse)').matches||innerWidth>640)return;const p=document.querySelector('.phone');if(!p)return;document.documentElement.classList.add('rh-full');let lock=0;const fit=()=>{const vv=window.visualViewport||{width:innerWidth,height:innerHeight,offsetTop:0};lock=1;Object.assign(p.style,{transform:'none',marginBottom:'0',transformOrigin:'',position:'fixed',left:'0',top:(vv.offsetTop||0)+'px',width:vv.width+'px',height:vv.height+'px'});lock=0};
 new MutationObserver(()=>{if(!lock)fit()}).observe(p,{attributes:true,attributeFilter:['style']});fit();if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit)}addEventListener('resize',fit);})();
 </script>
+<style>#screen:not(:has(#rh-tg)) #cmp.composer{right:16px!important}</style>
