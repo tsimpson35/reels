@@ -2914,15 +2914,21 @@ const _th=V.thread;V.thread=function(id){if(id!==MK)return _th.call(this,id);ens
  // pinned next step, same markup as v3's "Turn on notifications for this chat" card
  const pin=(icn,t,sub,b)=>`<div style="margin:8px 16px 0;background:var(--card,#fff);border-radius:18px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 4px 14px rgba(80,40,20,.07)"><span style="flex:0 0 36px;height:36px;border-radius:18px;background:#F6DED3;display:flex;align-items:center;justify-content:center">${ic(icn,19,O,2.2)}</span><span style="flex:1;min-width:0;font-size:13.5px;line-height:1.35"><b>${t}</b><br><span class="s13">${sub}</span></span>${b||''}</div>`;
  const s=M.step;let p='';
- if(s===0)p=g()?pin('clock','Waiting on the venue','Bombay Lounge looks over your request.'):pin('cal','Ready to show the space?','Next step: site visit or booking',`<button class="btn sm" onclick="MKA.visit()">Schedule a visit</button>`);
- if(s===1&&g())p=pin('cal','Ready to see the space?',"Pick one of Priya's times below.");
- if(s===2&&!g())p=pin('pin','Site visit set','Thu, Jan 7 · 6:00 PM',`<button class="btn sm" onclick="MKA.quote(0)">Send payment link</button>`);
- if((s===3||s===5)&&g())p=pin('wallet','Ready to book?',$((s===5?Q2:Q1).dep)+' deposit holds Sat, Jan 16',`<button class="btn sm" onclick="MKA.review()">Review and pay</button>`);
- if(s===6&&g())p=pin('check','Booked · Sat, Jan 16',$(Q2.bal)+' balance due Jan 2');
+ const B=(t,f)=>`<button class="btn sm" onclick="${f}">${t}</button>`;const sec=x=>`<div style="text-align:center;margin:-4px 16px 10px;font-size:13px;color:#8A7F78">${x}</div>`;const L=(t,f)=>`<a href="javascript:void 0" onclick="${f}" style="color:inherit;text-decoration:underline">${t}</a>`;
+ if(g()){
+  if(s===0)p=pin('clock','Waiting on the venue','Bombay Lounge looks over your request.');
+  if(s===1)p=pin('cal','Ready to see the space?',"Pick one of Priya's times below.");
+  if(s===3||s===5)p=pin('wallet','Ready to book?',$((s===5?Q2:Q1).dep)+' deposit holds Sat, Jan 16',B('Review and pay','MKA.review()'));
+  if(s===6)p=pin('check','Booked · Sat, Jan 16',$(Q2.bal)+' balance due Jan 2');
+ }else{
+  if(s===0)p=pin('cal','New request','Send Terence a price to book',B('Send payment link','MKA.quote(0)'))+sec(L('Schedule a visit first','MKA.visit()')+' · '+L('Not a fit','MKA.decline()'));
+  if(s===1)p=pin('clock','Waiting on Terence','He picks one of your visit times.');
+  if(s===2)p=pin('pin','Site visit set','Thu, Jan 7 · 6:00 PM',B('Send payment link','MKA.quote(0)'))+sec(L('Reschedule visit','MKA.visit()'));
+  if(s===3||s===5)p=pin('wallet','Payment link sent','Waiting on Terence to pay')+sec(L('Change the offer','MKA.quote(1)'));
+  if(s===4)p=pin('swap','Terence countered','$175/hr · 4 hrs',B('Send new offer','MKA.quote(1)'));
+  if(s>=6)p=pin('check','Booked · Sat, Jan 16',s>=7?'Paid in full':$(Q2.bal)+' balance due Jan 2');
+ }
  h=h.replace('<div class="bubbles"',p+'<div class="bubbles"');
- // host quick actions (no v3 equivalent): a row of v3 .btn.sm chips at the end of the log
- if(!g()&&s<6){const c=(t,f)=>`<button class="btn sm grey" style="flex:0 0 auto" onclick="${f}">${t}</button>`;
-  h=h.slice(0,-6)+`<div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:6px;align-self:stretch">${c(s>=3?'Revise offer':'Send payment link',`MKA.quote(${s>=3?1:0})`)+c('Counter','MKA.quote(1)')+c(s>=2?'Reschedule visit':'Schedule a visit','MKA.visit()')+c('Not a fit','MKA.decline()')}</div></div>`;}
  return h;};
 
 // ---- sheets, built like v3 bookSheet / stripeSheet
@@ -3375,9 +3381,10 @@ const T=[
  ['Guest','Submit an offer','Date, how long, your best offer, and what you are throwing. Sending it opens a chat with the venue.',async()=>{MKnav([['home'],['venues']]);await W(80);clk('[data-act="book"]');}],
  ['Guest','It lands in your Inbox','The request becomes a normal chat thread with the venue. No separate marketplace inbox.',async()=>{MKsetRole('guest');MKjump(0)}],
  ['Host','Owner sees it in Activity too','The request shows under Needs you in Activity, and in Messages as the chat. Both open the same thread.',async()=>{MKnav([['home'],['inbox','Activity']],'host')}],
+ ['Host','Owner opens the request','From a text or push notification, the owner lands right here. One main button: Send payment link. Schedule a visit or Not a fit are small links under it.',async()=>{MKsetRole('host');MKjump(0)}],
  ['Host','Host proposes a walkthrough','The venue offers up to 3 times to see the space.',async()=>{MKsetRole('host');MKjump(1)}],
  ['Guest','Pick a time','Tap one time. Contact info is shared once it is set.',async()=>{MKsetRole('guest');MKjump(2)}],
- ['Host','Visit done: tap Send payment link',"In the venue's chat, the pinned Site visit set banner (or the chip under the messages) has Send payment link.",async()=>{MKsetRole('host');MKjump(2)}],
+ ['Host','Visit done: tap Send payment link',"One main button at the top of the chat: Send payment link. Rescheduling is a small link under it.",async()=>{MKsetRole('host');MKjump(2)}],
  ['Host','Fill in the booking','Rate, hours, deposit, how long the link is good for. Shows their 10% fee and payout. Tap Send payment link.',async()=>{MKsetRole('host');MKjump(2);await W(120);MKA.quote(0)}],
  ['Host','Host sends the quote','A payment-link card in the chat: amount, date, valid until.',async()=>{MKsetRole('host');MKjump(3)}],
  ['Guest','Counter if you want','Guest can counter. The old link shows Deactivated.',async()=>{MKsetRole('guest');MKjump(4)}],
