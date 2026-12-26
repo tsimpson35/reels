@@ -3399,7 +3399,7 @@ const T=[
  ['Host','Edit listing','Same fields as listing it, prefilled.',async()=>MKjump(13)],
  ['Host','Hours & availability','Set when the space can be booked. That is the whole loop.',async()=>MKjump(14)],
 ];
-let i=0,play=true,tm=null;function stop(){play=false;clearTimeout(tm)}function start(){play=true}function tick(){clearTimeout(tm);if(play&&box.style.display!=='none')tm=setTimeout(()=>{if(i<T.length-1)show(i+1);else stop(),show(i)},4500)}
+let i=0,play=true,tm=null;function stop(){play=false;clearTimeout(tm)}function start(){play=true}function tick(){clearTimeout(tm);if(play&&box.style.display!=='none')tm=setTimeout(()=>{if(i<T.length-1)show(i+1);else stop(),show(i)},2500)}
 const box=document.createElement('div');box.id='gtour';
 box.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;width:min(420px,92vw);background:#141111;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:-apple-system,system-ui,sans-serif';
 const tb=document.createElement('button');tb.textContent='▶ Guided tour';tb.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;display:none;height:40px;padding:0 16px;border-radius:20px;border:0;background:#F0875F;color:#fff;font-weight:600;cursor:pointer';
