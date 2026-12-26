@@ -3370,7 +3370,7 @@ if(typeof RH_TUT!=='undefined'){const keep=RH_TUT.filter(s=>!/hlist/.test(s[0]))
  c.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.stopPropagation();b.click();}},true);}
  setInterval(fix,300);})();
 </script>
-<script>
+<style>@media (max-width:600px){#gtour{padding:10px 14px!important;bottom:10px!important;border-radius:14px!important}#gtour .gtrow{display:none!important}#gtour .gtnav{display:inline!important}#gtour #gtt{font-size:15px!important;margin:3px 0 1px!important}#gtour .gtbody{font-size:12.5px!important}#gtour .gtbar{margin:8px 0 0!important}}</style><script>
 (function(){
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 const clk=sel=>{const e=document.querySelector('#screen '+sel);e&&e.click();return !!e};
@@ -3399,25 +3399,25 @@ const T=[
  ['Host','Edit listing','Same fields as listing it, prefilled.',async()=>MKjump(13)],
  ['Host','Hours & availability','Set when the space can be booked. That is the whole loop.',async()=>MKjump(14)],
 ];
-let i=0;
+let i=0,play=true,tm=null;function stop(){play=false;clearTimeout(tm)}function start(){play=true}function tick(){clearTimeout(tm);if(play&&box.style.display!=='none')tm=setTimeout(()=>{if(i<T.length-1)show(i+1);else stop(),show(i)},4500)}
 const box=document.createElement('div');box.id='gtour';
 box.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;width:min(420px,92vw);background:#141111;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:-apple-system,system-ui,sans-serif';
 const tb=document.createElement('button');tb.textContent='▶ Guided tour';tb.style.cssText='position:fixed;right:18px;bottom:18px;z-index:9999;display:none;height:40px;padding:0 16px;border-radius:20px;border:0;background:#F0875F;color:#fff;font-weight:600;cursor:pointer';
 async function show(n){i=Math.max(0,Math.min(T.length-1,n));const [who,t,b,run]=T[i];
- box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.75"><span><b style="color:${who==='Host'?'#5CBE88':'#F0875F'}">${who}</b> · Step ${i+1} of ${T.length}</span><span id="gtx" style="cursor:pointer;font-size:16px">✕</span></div>
- <div id="gtt" style="font-size:17px;font-weight:700;margin:6px 0 3px">${t}</div><div style="font-size:14px;line-height:1.4;opacity:.85">${b}</div>
- <div style="height:4px;background:#333;border-radius:2px;margin:12px 0"><div style="height:4px;width:${(i+1)/T.length*100}%;background:#F0875F;border-radius:2px"></div></div>
- <div style="display:flex;gap:8px"><button id="gtb" style="flex:1;justify-content:center;text-align:center;display:flex;align-items:center;height:42px;border-radius:12px;border:1px solid #444;background:none;color:#fff;font-size:15px;cursor:pointer" ${i?'':'disabled'}>Back</button><button id="gtn" style="flex:2;justify-content:center;text-align:center;display:flex;align-items:center;height:42px;border-radius:12px;border:0;background:#F0875F;color:#fff;font-size:15px;font-weight:600;cursor:pointer">${i===T.length-1?'Start over':'Next'}</button></div>`;
- box.querySelector('#gtb').onclick=()=>show(i-1);box.querySelector('#gtn').onclick=()=>show(i===T.length-1?0:i+1);box.querySelector('#gtx').onclick=()=>{box.style.display='none';tb.style.display='block';sides(0)};
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.75"><span><b style="color:${who==='Host'?'#5CBE88':'#F0875F'}">${who}</b> · Step ${i+1} of ${T.length}</span><span><span class="gtnav" id="gtpv" style="display:none;cursor:pointer;margin-right:12px;font-size:16px">‹</span><span class="gtnav" id="gtnx" style="display:none;cursor:pointer;margin-right:12px;font-size:16px">›</span><span id="gtp" style="cursor:pointer;margin-right:14px;font-weight:600;color:#F0875F">${play?'❚❚ Pause':'▶ Play'}</span><span id="gtx" style="cursor:pointer;font-size:16px">✕</span></span></div>
+ <div id="gtt" style="font-size:17px;font-weight:700;margin:6px 0 3px">${t}</div><div class="gtbody" style="font-size:14px;line-height:1.4;opacity:.85">${b}</div>
+ <div class="gtbar" style="height:4px;background:#333;border-radius:2px;margin:12px 0"><div style="height:4px;width:${(i+1)/T.length*100}%;background:#F0875F;border-radius:2px"></div></div>
+ <div class="gtrow" style="display:flex;gap:8px"><button id="gtb" style="flex:1;justify-content:center;text-align:center;display:flex;align-items:center;height:42px;border-radius:12px;border:1px solid #444;background:none;color:#fff;font-size:15px;cursor:pointer" ${i?'':'disabled'}>Back</button><button id="gtn" style="flex:2;justify-content:center;text-align:center;display:flex;align-items:center;height:42px;border-radius:12px;border:0;background:#F0875F;color:#fff;font-size:15px;font-weight:600;cursor:pointer">${i===T.length-1?'Start over':'Next'}</button></div>`;
+ box.querySelector('#gtb').onclick=()=>{stop();show(i-1)};box.querySelector('#gtn').onclick=()=>{stop();show(i===T.length-1?0:i+1)};box.querySelector('#gtpv').onclick=()=>{stop();show(i-1)};box.querySelector('#gtnx').onclick=()=>{stop();show(i===T.length-1?0:i+1)};box.querySelector('#gtp').onclick=()=>{play?stop():start();show(i)};box.querySelector('#gtx').onclick=()=>{stop();box.style.display='none';tb.style.display='block';sides(0)};
  sides(1);place();
- try{await run()}catch(e){console.warn('tour',e)}}
+ try{await run()}catch(e){console.warn('tour',e)}tick();}
 function sides(h){document.querySelectorAll('.wrap > .side').forEach(e=>e.style.display=h?'none':'');}
 function place(){const sc=document.querySelector('#screen');if(!sc)return;const r=sc.getBoundingClientRect();
  if(innerWidth-r.right>=380){Object.assign(box.style,{left:(r.right+28)+'px',top:(r.top+60)+'px',bottom:'auto',transform:'none',width:'340px'});}
  else if(r.left>=380){Object.assign(box.style,{left:(r.left-368)+'px',top:(r.top+60)+'px',bottom:'auto',transform:'none',width:'340px'});}
  else{Object.assign(box.style,{left:'50%',top:'auto',bottom:'12px',transform:'translateX(-50%)',width:'min(380px,94vw)'});}}
 addEventListener('resize',place);
-tb.onclick=()=>{tb.style.display='none';box.style.display='block';show(i)};
+tb.onclick=()=>{tb.style.display='none';box.style.display='block';start();show(0)};
 document.addEventListener('keydown',e=>{if(box.style.display==='none')return;if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
 window.MKtour=show;
 const go=()=>{if(typeof MKjump!=='function'||!document.querySelector('#screen'))return setTimeout(go,300);document.body.appendChild(box);document.body.appendChild(tb);document.getElementById('jltour')?.remove();show(0)};setTimeout(go,1200);
