@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JoinLinks · Replies prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0d0b0a;font-family:Poppins,sans-serif;color:#F2ECE8;display:flex;justify-content:center;gap:40px;padding:24px;flex-wrap:wrap}
+.side{max-width:300px;padding-top:30px;font-size:14px;line-height:1.5;color:#B5AAA3}.side h1{color:#fff;font-size:22px;margin:0 0 6px}.side b{color:#E0683A}.side ol{padding-left:18px}.side li{margin-bottom:8px}
+.side button{margin-top:10px;background:#2a2321;color:#fff;border:0;border-radius:18px;padding:9px 16px;font:600 13px Poppins;cursor:pointer}
+.ph{width:390px;height:800px;border-radius:44px;overflow:hidden;position:relative;background:linear-gradient(#3a2016 0,#1c1412 22%,#151110 100%);box-shadow:0 0 0 10px #1b1716}
+.top{position:absolute;top:0;left:0;right:0;height:92px;display:flex;align-items:flex-end;gap:10px;padding:0 16px 10px;background:rgba(28,20,18,.92);z-index:3;border-bottom:1px solid #2e2825}
+.top img{width:36px;height:36px;border-radius:50%;object-fit:cover}.top b{font-size:15px;display:block}.top span{font-size:11.5px;color:#9a8c83}
+#list{position:absolute;top:92px;bottom:70px;left:0;right:0;overflow-y:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;scrollbar-width:none}
+.row{display:flex;gap:8px;align-items:flex-end}.row.me{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.nm{font-size:12.5px;color:#E0683A;font-weight:700;margin:0 0 3px 4px}
+.b{background:#2a2321;border-radius:20px;padding:10px 14px;font-size:14.5px;line-height:1.4;max-width:270px;user-select:none;cursor:pointer;transition:background .3s,box-shadow .3s}
+.me .b{background:#B4512B;color:#fff}
+.b.flash{background:#5a3524!important;box-shadow:0 0 0 2px #E0683A}
+.q{border-left:3px solid #E0683A;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px;margin-bottom:6px;cursor:pointer}
+.me .q{border-color:#fff;background:rgba(0,0,0,.18)}
+.q i{font-style:normal;font-size:12.5px;font-weight:700;color:#E0683A;display:block}.me .q i{color:#FFE2D3}
+.q span,.rb span{font-size:13px;line-height:1.35;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cnt{font-size:12.5px;color:#E0683A;font-weight:700;margin:4px 0 0 42px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cnt img{width:18px;height:18px;border-radius:50%;object-fit:cover;margin-right:-10px;box-shadow:0 0 0 2px #151110}
+.day{text-align:center;font-size:11.5px;color:#8a7d74;margin:4px 0}
+#bot{position:absolute;left:0;right:0;bottom:0;background:#1a1513;border-top:1px solid #2e2825;padding:10px 14px 18px;z-index:3}
+.rb{display:none;gap:10px;align-items:flex-start;margin-bottom:8px}.rb.on{display:flex}
+.rb>div{flex:1;border-left:3px solid #E0683A;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 10px}
+.rb i{font-style:normal;font-size:12.5px;font-weight:700;color:#E0683A;display:block}
+.x{background:none;border:0;color:#8a7d74;font-size:18px;cursor:pointer;padding:2px 4px}
+.inp{display:flex;gap:8px}.inp input{flex:1;height:42px;border-radius:21px;border:0;background:#2a211d;color:#fff;padding:0 16px;font:14px Poppins;outline:none}
+.inp button{width:42px;height:42px;border-radius:50%;border:0;background:#C2542D;color:#fff;font-size:18px;cursor:pointer}
+#menu{position:absolute;inset:0;z-index:8;display:none;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}#menu.on{display:block}
+#menu .card{position:absolute;left:24px;right:24px}
+#menu .opts{background:#2a2321;border-radius:16px;overflow:hidden;width:220px;margin-top:10px}
+#menu .opts div{padding:13px 16px;font-size:15px;border-top:1px solid #3a322e;cursor:pointer}#menu .opts div:first-child{border:0}
+#menu .opts .red{color:#ff6b5e}
+#chain{position:absolute;inset:0;z-index:7;display:none}#chain.on{display:block}
+#chain .bg{position:absolute;inset:0;background:rgba(10,8,7,.72);backdrop-filter:blur(18px)}
+#chain .hd{position:absolute;top:56px;left:0;right:0;text-align:center;font-size:13px;color:#B5AAA3}
+#chain .hd button{position:absolute;right:18px;top:-4px}
+#clist{position:absolute;top:90px;bottom:80px;left:0;right:0;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+#cbot{position:absolute;left:14px;right:14px;bottom:20px}
+.toast{position:absolute;top:100px;left:50%;transform:translateX(-50%);background:#E0683A;color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:14px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style></head><body>
+<div class="side"><h1>Replies prototype</h1>Tap through it like the real app.
+<ol><li><b>Press and hold</b> (or right-click) any message, then tap <b>Reply</b>. The bar shows the whole message, up to 3 lines.</li>
+<li>Type and send. Your reply quotes the name and up to 3 lines.</li>
+<li><b>Tap a quote</b> in any reply. The chat jumps up to the original and flashes it orange.</li>
+<li><b>Tap "3 replies"</b> under Lyssa's message to see the whole chain over the blurred chat. You can reply from there too.</li></ol>
+<button onclick="reset()">Reset</button></div>
+<div class="ph" id="ph">
+<div class="top"><span style="font-size:22px;color:#fff;margin-right:2px">‹</span><img src="ch_bible.jpg"><div><b>Inglewood Bible Study</b><span>Community chat · 48 members</span></div></div>
+<div id="list"></div>
+<div id="bot"><div class="rb" id="rb"><div><i id="rbn"></i><span id="rbt"></span></div><button class="x" onclick="cancelReply()">✕</button></div>
+<div class="inp"><input id="msg" placeholder="Message" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">↑</button></div></div>
+<div id="chain"><div class="bg" onclick="closeChain()"></div><div class="hd"><span id="chn"></span><button class="x" onclick="closeChain()">✕</button></div><div id="clist"></div>
+<div id="cbot"><div class="inp"><input id="cmsg" onkeydown="if(event.key==='Enter')csend()"><button onclick="csend()">↑</button></div></div></div>
+<div id="menu" onclick="if(event.target.id==='menu')closeMenu()"><div class="card" id="mcard"></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const P={carla:['Carla','av_carla.jpg'],lyssa:['Lyssa','av_lyssa.jpg'],erin:['Erin','av_erin.jpg'],dee:['Dee','dee0.jpg'],jen:['Jennifer','av_jen.jpg'],me:['You','']};
+const START=()=>[
+ {id:1,by:'carla',t:"Good morning y'all! Bible study is at 7 tonight at my place. Doors open at 6:30, bring a snack if you can 🙏🏿",day:'Saturday'},
+ {id:2,by:'jen',t:'I can bring fruit!'},
+ {id:3,by:'lyssa',t:"Who's down for brunch Sunday after service? Thinking Hilltop Coffee at 11, then we can walk the Leimert Park market after. Bring a friend!",day:'Today'},
+ {id:4,by:'erin',t:'11 works for me',re:3},
+ {id:5,by:'carla',t:'Anybody tried the new spot on Crenshaw?'},
+ {id:6,by:'dee',t:"bet I'll grab a table, I'm bringing Kiana too",re:3},
+ {id:7,by:'jen',t:'Not yet but I heard the wings are crazy'},
+ {id:8,by:'erin',t:"Carla what should I bring tonight? I can do drinks",re:1},
+ {id:9,by:'me',t:'yesss count me in',re:3},
+ {id:10,by:'dee',t:'Also who has the study guide for chapter 4?'}];
+let M=START(),replyTo=null,nid=100,chainId=null;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const get=id=>M.find(m=>m.id===id);
+const kids=id=>M.filter(m=>m.re===id);
+function quote(m){const p=get(m.re);if(!p)return '';return `<div class="q" onclick="event.stopPropagation();jump(${p.id})"><i>${p.by==='me'?'You':P[p.by][0]}</i><span>${esc(p.t)}</span></div>`}
+function bubble(m,inChain){const me=m.by==='me';
+ const b=`<div class="b" id="${inChain?'c':'m'}${m.id}" data-id="${m.id}">${!inChain?quote(m):''}${esc(m.t)}</div>`;
+ const body=me?b:`<div>${`<div class="nm">${P[m.by][0]}</div>`}${b}</div>`;
+ let h=(m.day&&!inChain?`<div class="day">${m.day}</div>`:'')+`<div class="row${me?' me':''}">${me?'':`<img class="av" src="${P[m.by][1]}">`}${body}</div>`;
+ const k=kids(m.id);if(k.length&&!inChain)h+=`<div class="cnt" onclick="openChain(${m.id})">${[...new Set(k.map(x=>x.by))].slice(0,3).map(b=>b==='me'?'':`<img src="${P[b][1]}">`).join('')}<span style="margin-left:${k.length?14:0}px">${k.length} ${k.length===1?'reply':'replies'}</span></div>`;
+ return h}
+function render(keep){const L=document.getElementById('list'),y=L.scrollTop;L.innerHTML=M.map(m=>bubble(m)).join('');bindPress(L);if(keep)L.scrollTop=y;else L.scrollTop=L.scrollHeight}
+function bindPress(root){root.querySelectorAll('.b').forEach(el=>{let t;const id=+el.dataset.id;
+ el.oncontextmenu=e=>{e.preventDefault();openMenu(id,el)};
+ el.onpointerdown=()=>{t=setTimeout(()=>{openMenu(id,el)},450)};el.onpointerup=el.onpointerleave=()=>clearTimeout(t)})}
+function openMenu(id,el){if(navigator.vibrate)navigator.vibrate(18);const m=get(id),ph=document.getElementById('ph').getBoundingClientRect(),r=el.getBoundingClientRect();
+ const c=document.getElementById('mcard');c.style.top=Math.min(r.top-ph.top,460)+'px';
+ c.innerHTML=`<div class="row${m.by==='me'?' me':''}" style="pointer-events:none"><div class="b" style="${m.by==='me'?'background:#B4512B':''}">${esc(m.t)}</div></div><div class="opts" style="${m.by==='me'?'margin-left:auto':''}"><div onclick="startReply(${id})">Reply</div><div onclick="copyMsg(${id})">Copy</div><div class="red" onclick="closeMenu()">Report</div></div>`;
+ document.getElementById('menu').classList.add('on')}
+function closeMenu(){document.getElementById('menu').classList.remove('on')}
+function copyMsg(id){navigator.clipboard&&navigator.clipboard.writeText(get(id).t);closeMenu();toast('Copied')}
+function startReply(id){closeMenu();replyTo=id;const m=get(id);document.getElementById('rbn').textContent='Replying to '+(m.by==='me'?'yourself':P[m.by][0]);document.getElementById('rbt').textContent=m.t;document.getElementById('rb').classList.add('on');document.getElementById('msg').focus()}
+function cancelReply(){replyTo=null;document.getElementById('rb').classList.remove('on')}
+function send(){const i=document.getElementById('msg');if(!i.value.trim())return;M.push({id:nid++,by:'me',t:i.value.trim(),re:replyTo||undefined});i.value='';cancelReply();render()}
+function jump(id){closeChain();const el=document.getElementById('m'+id);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300)}
+function openChain(id){chainId=id;const p=get(id);document.getElementById('chn').textContent=kids(id).length+' replies';document.getElementById('cmsg').placeholder='Reply to '+P[p.by][0]+'…';
+ const C=document.getElementById('clist');C.innerHTML=[p,...kids(id)].map(m=>bubble(m,true)).join('');document.getElementById('chain').classList.add('on');C.scrollTop=C.scrollHeight}
+function closeChain(){document.getElementById('chain').classList.remove('on');chainId=null}
+function csend(){const i=document.getElementById('cmsg');if(!i.value.trim())return;M.push({id:nid++,by:'me',t:i.value.trim(),re:chainId});i.value='';render();openChain(chainId)}
+function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1200)}
+function reset(){M=START();cancelReply();closeChain();closeMenu();render()}
+render();
+</script></body></html>
