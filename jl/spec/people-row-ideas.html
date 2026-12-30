@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>My People row ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1a1411;font-family:Poppins,sans-serif;color:#f3ece6;padding:28px}
+h1{font-size:20px;margin:0 0 4px}p.s{color:#a89a90;margin:0 0 22px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:22px}
+.box{background:#211a16;border-radius:18px;padding:14px}
+.lab{font-size:11px;letter-spacing:.08em;color:#d0623a;font-weight:600;margin-bottom:8px;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:16px;background:#2c2521;border:1px solid #3d3430}
+.av{display:flex}.av img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #2c2521;margin-left:-10px}.av img:first-child{margin-left:0}
+.t{flex:1;min-width:0}.t b{display:block;font-size:15px}.t span{display:block;font-size:12.5px;color:#a89a90;line-height:1.35}
+.t span em{font-style:normal;color:#f3ece6;font-weight:500}.dot{display:inline-block;font-style:normal;width:7px;height:7px;border-radius:50%;background:#d0623a;margin-right:5px;vertical-align:1px}
+.ch{color:#7d716a;font-size:20px}.pick{outline:2px solid #d0623a;outline-offset:3px}
+.note{font-size:11.5px;color:#7d716a;margin-top:8px}
+</style></head><body>
+<h1>My People row: ideas</h1><p class="s">Same row, different second line. Orange outline = my pick.</p>
+<div class="grid" id="g"></div>
+<script>
+const A=['av_carla.jpg','av_lyssa.jpg','av_erin.jpg'];
+const R=[
+['Your profile · live counts','My People','<em>24</em> friends · <em>3</em> communities · <em>6</em> saved',1,'Real numbers, changes for everyone.'],
+['Your profile · names','My People','Jelani, Carla and 22 others · 3 communities',0,'Faces + names feel personal.'],
+['Your profile · what\'s happening','My People','<i class="dot"></i>3 friends are going out this weekend',0,'Gives a reason to tap. Falls back to counts when nothing is up.'],
+['Your profile · new activity','My People','<i class="dot"></i>2 new people joined your communities',0,'Only when there\'s something new.'],
+['Your profile · plain (new account)','My People','Your friends, your communities, your saves',0,'Fallback before they have friends.'],
+['Your profile · short','My People','Who you roll with',0,'Cleanest, no numbers.'],
+['Someone else · mutuals','Dee\'s People','<em>5</em> mutual friends · <em>2</em> communities in common',1,'Shows why you\'d care about Dee.'],
+['Someone else · names','Dee\'s People','You both know Jelani and 4 others',0,'Closer to how IG does mutuals.'],
+['Someone else · no overlap','Dee\'s People','<em>41</em> friends · <em>4</em> communities',0,'When you share nothing.'],
+];
+document.getElementById('g').innerHTML=R.map(r=>`<div class="box"><div class="lab">${r[0]}</div><div class="row ${r[3]?'pick':''}"><div class="av">${A.map(a=>`<img src="${a}">`).join('')}</div><div class="t"><b>${r[1]}</b><span>${r[2]}</span></div><div class="ch">›</div></div><div class="note">${r[4]}</div></div>`).join('');
+</script></body></html>

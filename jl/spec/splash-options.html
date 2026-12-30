@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Splash options · logo only</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b0908;color:#F3EEE9;font-family:Poppins,sans-serif;padding:28px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#A39A94;font-size:14px;margin-bottom:22px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.lbl{font-weight:700;font-size:15px}.d{font-size:12.5px;color:#A39A94;max-width:200px;text-align:center;line-height:1.4}
+.ph{position:relative;width:210px;height:440px;border-radius:32px;overflow:hidden;background:#0E0B0A;box-shadow:0 0 0 6px #1d1917}
+.rp{height:32px;padding:0 14px;border-radius:16px;border:0;background:#2A2422;color:#F3EEE9;font:600 12.5px Poppins;cursor:pointer}
+.c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.logo{position:relative;width:92px;height:92px}
+@keyframes pop{0%{transform:scale(0) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+/* 1 glow */
+.g1 .glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(229,104,52,.55),transparent 65%);animation:glow 2s ease-out both}
+@keyframes glow{0%{transform:scale(.2);opacity:0}50%{opacity:1}100%{transform:scale(1.2);opacity:.45}}
+.g1 .logo{animation:pop .6s .25s cubic-bezier(.2,1.4,.4,1) both}
+/* 2 breathe */
+.g2 .glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(229,104,52,.5),transparent 65%);animation:br 1.6s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.8);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.g2 .logo{animation:fade .5s both, lb 1.6s ease-in-out infinite}
+@keyframes lb{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+/* 3 ripple */
+.g3 .ring{position:absolute;width:92px;height:92px;border-radius:50%;box-shadow:0 0 0 2px rgba(229,104,52,.8);animation:rip 1.8s ease-out infinite}
+.g3 .ring:nth-child(2){animation-delay:.6s}.g3 .ring:nth-child(3){animation-delay:1.2s}
+@keyframes rip{from{transform:scale(.9);opacity:1}to{transform:scale(3.4);opacity:0}}
+.g3 .logo{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}
+/* 4 link halves */
+.g4 .h{position:absolute;width:92px;height:92px;background:url(logo.png) center/contain no-repeat}
+.g4 .top{clip-path:inset(0 0 50% 0);animation:dn .8s .1s cubic-bezier(.6,0,.2,1.2) both}
+.g4 .bot{clip-path:inset(50% 0 0 0);animation:up .8s .1s cubic-bezier(.6,0,.2,1.2) both}
+@keyframes dn{from{transform:translate(-40px,-140px) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:translate(40px,140px) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.g4 .glow{position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(229,104,52,.5),transparent 65%);animation:fade .6s .85s both}
+/* 5 shine */
+.g5 .glow{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(229,104,52,.35),transparent 65%);animation:fade 1s both}
+.g5 .wrap{position:relative;width:92px;height:92px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.g5 .wrap img{width:100%;height:100%}
+.g5 .sh{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:sh .9s .7s ease-in-out both}
+@keyframes sh{from{left:-60%}to{left:130%}}
+/* 6 warm wash */
+.g6{background:#0E0B0A}
+.g6 .wash{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#5a2a17 0,#2a1710 40%,#0E0B0A 75%);animation:fade 1.2s both}
+.g6 .logo{animation:pop .6s .3s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 10px 24px rgba(229,104,52,.45))}
+
+/* backgrounds */
+.bg .glow{position:absolute;width:300px;height:300px;border-radius:50%;animation:glow 2s ease-out both}
+.bg .logo{animation:pop .6s .25s cubic-bezier(.2,1.4,.4,1) both}
+.wlogo{filter:brightness(0) invert(1)}
+h2{font-size:18px;margin:34px 0 4px}
+.sun .logo,.sun .h,.sun .wrap{width:60px!important;height:60px!important}
+.sun .logo,.sun .wrap img,.sun .h{filter:brightness(0) invert(1)}
+.sun .ring{width:60px;height:60px;box-shadow:0 0 0 2px rgba(255,220,200,.8)}
+.sun .glow{background:radial-gradient(circle,rgba(255,190,140,.45),transparent 65%)!important;width:220px!important;height:220px!important}
+.sun .wrap{-webkit-mask-size:contain;mask-size:contain}
+</style></head><body>
+<h1>Splash options: logo only</h1><div class="sub">No name, no tagline. Just the logo on dark. Tap Replay to watch again.</div>
+<h2>Sunset, smaller logo, every motion</h2><div class="sub">Orange fading into deep plum, white logo at 60px.</div><div class="row" id="row4"></div><h2>Espresso, every motion</h2><div class="sub">Deep warm brown #2A1710 with the orange logo.</div><div class="row" id="row3"></div><h2>Background colors (glow pop)</h2><div class="sub">Same glow pop, different backgrounds.</div><div class="row" id="row2"></div><h2>Motion options (on dark)</h2><div class="row" id="row"></div>
+<script>
+const L='<img class="logo" src="logo.png" alt="">';
+const O=[
+ ['g1','1. Glow pop','The one you liked. Glow blooms, logo pops in. Nothing else.',`<div class="c"><div class="glow"></div>${L}</div>`],
+ ['g2','2. Breathing','Glow and logo pulse slowly, like it is loading. Good if the app takes a second.',`<div class="c"><div class="glow"></div>${L}</div>`],
+ ['g3','3. Ripple','Orange rings ripple out from the logo, like a ping going out to your area.',`<div class="c"><div class="ring"></div><div class="ring"></div><div class="ring"></div>${L}</div>`],
+ ['g4','4. Link together','The two halves of the logo swing in and lock together, then the glow. The logo literally links up.',`<div class="c"><div class="glow"></div><div class="h top"></div><div class="h bot"></div></div>`],
+ ['g5','5. Shine','Logo pops in and a light sweep shines across it. Feels premium.',`<div class="c"><div class="glow"></div><div class="wrap"><img src="logo.png" alt=""><div class="sh"></div></div></div>`],
+ ['g6','6. Warm wash','Same warm brown fade as the app background, logo floats in with a soft glow under it.',`<div class="wash"></div><div class="c">${L}</div>`]
+];
+const B=[
+ ['Espresso','Deep warm brown, same family as the app. Orange logo pops.','background:#2A1710','rgba(229,104,52,.55)',''],
+ ['Brown to orange','Brown at the bottom warming to orange at the top, like the app header.','background:linear-gradient(180deg,#B8461F 0%,#5A2414 45%,#24140E 100%)','rgba(255,170,120,.45)',''],
+ ['JL orange','Solid brand orange with a white logo. Loudest and most on-brand.','background:#C2542D','rgba(255,220,190,.55)','wlogo'],
+ ['Rust','Darker burnt orange, white logo. Bold but easier on the eyes at night.','background:#7A2E16','rgba(255,150,100,.45)','wlogo'],
+ ['Cream','Warm off-white with the orange logo. Light and clean.','background:#F4EDE6','rgba(229,104,52,.35)',''],
+ ['Sunset','Orange fading into a deep plum. Warm evening, going-out feel.','background:linear-gradient(160deg,#D9642F 0%,#8E3A3A 50%,#3A1C2E 100%)','rgba(255,190,140,.5)','wlogo']
+];
+document.getElementById('row2').innerHTML=B.map(([t,d,bg,gl,lc],i)=>`<div class="col"><div class="ph bg" id="q${i}" style="${bg}"><div class="c"><div class="glow" style="background:radial-gradient(circle,${gl},transparent 65%)"></div><img class="logo ${lc}" src="logo.png" alt=""></div></div><div class="lbl">${t}</div><div class="d">${d}</div><button class="rp" onclick="rq(${i})">Replay</button></div>`).join('');
+function rq(i){const p=document.getElementById('q'+i);const h=p.innerHTML;p.innerHTML='';void p.offsetWidth;p.innerHTML=h;}
+document.getElementById('row').innerHTML=O.map(([k,t,d,h],i)=>`<div class="col"><div class="ph ${k}" id="p${i}">${h}</div><div class="lbl">${t}</div><div class="d">${d}</div><button class="rp" onclick="rp(${i})">Replay</button></div>`).join('');
+document.getElementById('row3').innerHTML=O.map(([k,t,d,h],i)=>`<div class="col"><div class="ph ${k}" id="e${i}" style="background:radial-gradient(120% 80% at 50% 45%,#3A2016 0,#2A1710 55%,#1E110B 100%)">${h.replace('<div class="wash"></div>','')}</div><div class="lbl">${t}</div><button class="rp" onclick="re(${i})">Replay</button></div>`).join('');
+document.getElementById('row4').innerHTML=O.map(([k,t,d,h],i)=>`<div class="col"><div class="ph ${k} sun" id="s${i}" style="background:linear-gradient(160deg,#D9642F 0%,#8E3A3A 50%,#3A1C2E 100%)">${h.replace('<div class="wash"></div>','')}</div><div class="lbl">${t}</div><button class="rp" onclick="rs(${i})">Replay</button></div>`).join('');
+function rs(i){const p=document.getElementById('s'+i);const h=p.innerHTML;p.innerHTML='';void p.offsetWidth;p.innerHTML=h;}
+function re(i){const p=document.getElementById('e'+i);const h=p.innerHTML;p.innerHTML='';void p.offsetWidth;p.innerHTML=h;}
+function rp(i){const p=document.getElementById('p'+i);const h=p.innerHTML;p.innerHTML='';void p.offsetWidth;p.innerHTML=h;}
+</script></body></html>
