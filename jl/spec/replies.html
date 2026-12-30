@@ -22,6 +22,13 @@ body{margin:0;background:#0d0b0a;font-family:Poppins,sans-serif;color:#F2ECE8;di
 .q span,.rb span{font-size:13px;line-height:1.35;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cnt{font-size:12.5px;color:#E0683A;font-weight:700;margin:4px 0 0 42px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .cnt img{width:18px;height:18px;border-radius:50%;object-fit:cover;margin-right:-10px;box-shadow:0 0 0 2px #151110}
+
+.rx{display:flex;gap:4px;margin:-8px 0 0 10px;position:relative;z-index:1}.me .rx{justify-content:flex-end;margin:-8px 10px 0 0}
+.rx span{background:#2a2321;box-shadow:0 0 0 2px #151110;border-radius:12px;padding:1px 7px;font-size:12px;cursor:pointer}.rx span.mine{background:#4a2f22}
+#menu .emo{display:inline-flex;gap:4px;background:#2a2321;border-radius:26px;padding:6px 8px;margin-bottom:8px}
+#menu .emo span{font-size:24px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;transition:transform .15s}
+#menu .emo span:hover{transform:scale(1.25)}#menu .emo span.on{background:#4a2f22}
+#menu .emo .plus{font-size:20px;color:#B5AAA3;background:#3a322e}
 .day{text-align:center;font-size:11.5px;color:#8a7d74;margin:4px 0}
 #bot{position:absolute;left:0;right:0;bottom:0;background:#1a1513;border-top:1px solid #2e2825;padding:10px 14px 18px;z-index:3}
 .rb{display:none;gap:10px;align-items:flex-start;margin-bottom:8px}.rb.on{display:flex}
@@ -47,7 +54,7 @@ body{margin:0;background:#0d0b0a;font-family:Poppins,sans-serif;color:#F2ECE8;di
 <div class="side"><h1>Replies prototype</h1>Tap through it like the real app.
 <ol><li><b>Press and hold</b> (or right-click) any message, then tap <b>Reply</b>. The bar shows the whole message, up to 3 lines.</li>
 <li>Type and send. Your reply quotes the name and up to 3 lines.</li>
-<li><b>Tap a quote</b> in any reply. The chat jumps up to the original and flashes it orange.</li>
+<li>The menu has <b>emoji reactions</b> on top. Tap one to react, tap it again to take it back. <b>Double-tap</b> a message to heart it.</li><li><b>Tap a quote</b> in any reply. The chat jumps up to the original and flashes it orange.</li>
 <li><b>Tap "3 replies"</b> under Lyssa's message to see the whole chain over the blurred chat. You can reply from there too.</li></ol>
 <button onclick="reset()">Reset</button></div>
 <div class="ph" id="ph">
@@ -63,12 +70,12 @@ body{margin:0;background:#0d0b0a;font-family:Poppins,sans-serif;color:#F2ECE8;di
 <script>
 const P={carla:['Carla','av_carla.jpg'],lyssa:['Lyssa','av_lyssa.jpg'],erin:['Erin','av_erin.jpg'],dee:['Dee','dee0.jpg'],jen:['Jennifer','av_jen.jpg'],me:['You','']};
 const START=()=>[
- {id:1,by:'carla',t:"Good morning y'all! Bible study is at 7 tonight at my place. Doors open at 6:30, bring a snack if you can 🙏🏿",day:'Saturday'},
+ {id:1,rx:{'🙏🏿':['jen','erin','dee']},by:'carla',t:"Good morning y'all! Bible study is at 7 tonight at my place. Doors open at 6:30, bring a snack if you can 🙏🏿",day:'Saturday'},
  {id:2,by:'jen',t:'I can bring fruit!'},
- {id:3,by:'lyssa',t:"Who's down for brunch Sunday after service? Thinking Hilltop Coffee at 11, then we can walk the Leimert Park market after. Bring a friend!",day:'Today'},
+ {id:3,rx:{'❤️':['erin','dee'],'😂':['jen']},by:'lyssa',t:"Who's down for brunch Sunday after service? Thinking Hilltop Coffee at 11, then we can walk the Leimert Park market after. Bring a friend!",day:'Today'},
  {id:4,by:'erin',t:'11 works for me',re:3},
  {id:5,by:'carla',t:'Anybody tried the new spot on Crenshaw?'},
- {id:6,by:'dee',t:"bet I'll grab a table, I'm bringing Kiana too",re:3},
+ {id:6,rx:{'👍🏿':['lyssa']},by:'dee',t:"bet I'll grab a table, I'm bringing Kiana too",re:3},
  {id:7,by:'jen',t:'Not yet but I heard the wings are crazy'},
  {id:8,by:'erin',t:"Carla what should I bring tonight? I can do drinks",re:1},
  {id:9,by:'me',t:'yesss count me in',re:3},
@@ -80,18 +87,21 @@ const kids=id=>M.filter(m=>m.re===id);
 function quote(m){const p=get(m.re);if(!p)return '';return `<div class="q" onclick="event.stopPropagation();jump(${p.id})"><i>${p.by==='me'?'You':P[p.by][0]}</i><span>${esc(p.t)}</span></div>`}
 function bubble(m,inChain){const me=m.by==='me';
  const b=`<div class="b" id="${inChain?'c':'m'}${m.id}" data-id="${m.id}">${!inChain?quote(m):''}${esc(m.t)}</div>`;
- const body=me?b:`<div>${`<div class="nm">${P[m.by][0]}</div>`}${b}</div>`;
+ const rx=m.rx&&Object.keys(m.rx).filter(k=>m.rx[k].length).length?`<div class="rx">${Object.entries(m.rx).filter(([k,v])=>v.length).map(([k,v])=>`<span class="${v.includes('me')?'mine':''}" onclick="event.stopPropagation();react(${m.id},'${k}')">${k}${v.length>1?' '+v.length:''}</span>`).join('')}</div>`:'';
+ const body=me?`<div>${b}${rx}</div>`:`<div><div class="nm">${P[m.by][0]}</div>${b}${rx}</div>`;
  let h=(m.day&&!inChain?`<div class="day">${m.day}</div>`:'')+`<div class="row${me?' me':''}">${me?'':`<img class="av" src="${P[m.by][1]}">`}${body}</div>`;
  const k=kids(m.id);if(k.length&&!inChain)h+=`<div class="cnt" onclick="openChain(${m.id})">${[...new Set(k.map(x=>x.by))].slice(0,3).map(b=>b==='me'?'':`<img src="${P[b][1]}">`).join('')}<span style="margin-left:${k.length?14:0}px">${k.length} ${k.length===1?'reply':'replies'}</span></div>`;
  return h}
 function render(keep){const L=document.getElementById('list'),y=L.scrollTop;L.innerHTML=M.map(m=>bubble(m)).join('');bindPress(L);if(keep)L.scrollTop=y;else L.scrollTop=L.scrollHeight}
 function bindPress(root){root.querySelectorAll('.b').forEach(el=>{let t;const id=+el.dataset.id;
- el.oncontextmenu=e=>{e.preventDefault();openMenu(id,el)};
+ el.ondblclick=e=>{e.preventDefault();react(id,'❤️')};el.oncontextmenu=e=>{e.preventDefault();openMenu(id,el)};
  el.onpointerdown=()=>{t=setTimeout(()=>{openMenu(id,el)},450)};el.onpointerup=el.onpointerleave=()=>clearTimeout(t)})}
 function openMenu(id,el){if(navigator.vibrate)navigator.vibrate(18);const m=get(id),ph=document.getElementById('ph').getBoundingClientRect(),r=el.getBoundingClientRect();
  const c=document.getElementById('mcard');c.style.top=Math.min(r.top-ph.top,460)+'px';
- c.innerHTML=`<div class="row${m.by==='me'?' me':''}" style="pointer-events:none"><div class="b" style="${m.by==='me'?'background:#B4512B':''}">${esc(m.t)}</div></div><div class="opts" style="${m.by==='me'?'margin-left:auto':''}"><div onclick="startReply(${id})">Reply</div><div onclick="copyMsg(${id})">Copy</div><div class="red" onclick="closeMenu()">Report</div></div>`;
+ const E=['❤️','😂','😮','😢','🙏🏿','👍🏿'];const mine=k=>(m.rx&&m.rx[k]||[]).includes('me');
+ c.innerHTML=`<div style="${m.by==='me'?'text-align:right':''}"><div class="emo">${E.map(k=>`<span class="${mine(k)?'on':''}" onclick="react(${id},'${k}');closeMenu()">${k}</span>`).join('')}<span class="plus" onclick="closeMenu();toast('Full emoji keyboard opens')">+</span></div></div><div class="row${m.by==='me'?' me':''}" style="pointer-events:none"><div class="b" style="${m.by==='me'?'background:#B4512B':''}">${esc(m.t)}</div></div><div class="opts" style="${m.by==='me'?'margin-left:auto':''}"><div onclick="startReply(${id})">Reply</div><div onclick="copyMsg(${id})">Copy</div><div class="red" onclick="closeMenu()">Report</div></div>`;
  document.getElementById('menu').classList.add('on')}
+function react(id,k){const m=get(id);m.rx=m.rx||{};for(const x in m.rx){if(x!==k)m.rx[x]=m.rx[x].filter(u=>u!=='me')}const a=m.rx[k]=m.rx[k]||[];a.includes('me')?a.splice(a.indexOf('me'),1):a.push('me');render(true);if(chainId)openChain(chainId)}
 function closeMenu(){document.getElementById('menu').classList.remove('on')}
 function copyMsg(id){navigator.clipboard&&navigator.clipboard.writeText(get(id).t);closeMenu();toast('Copied')}
 function startReply(id){closeMenu();replyTo=id;const m=get(id);document.getElementById('rbn').textContent='Replying to '+(m.by==='me'?'yourself':P[m.by][0]);document.getElementById('rbt').textContent=m.t;document.getElementById('rb').classList.add('on');document.getElementById('msg').focus()}
